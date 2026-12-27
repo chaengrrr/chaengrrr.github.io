@@ -1,1 +1,740 @@
-placeholder
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>입사일 기준 연차 발생일수 계산기 | 실무 도구함</title>
+  <meta name="description" content="입사일과 기준일을 입력하면 근로기준법 제60조 기준 입사일 기준 연차 발생일수(1년 미만 월 1일·최대 11일, 1년 이상 15일, 3년 이상 2년마다 1일 가산·최대 25일)와 근속기간, 다음 연차 발생 예정일, 연도별 발생 표를 계산하는 무료 계산기입니다.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chaengrrr.github.io/annual-leave/">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="실무 도구함">
+  <meta property="og:title" content="입사일 기준 연차 발생일수 계산기 | 실무 도구함">
+  <meta property="og:description" content="입사일·기준일로 근속기간과 연차 발생일수, 다음 연차 발생 예정일, 연도별 발생 표를 계산하는 무료 계산기.">
+  <meta property="og:url" content="https://chaengrrr.github.io/annual-leave/">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="입사일 기준 연차 발생일수 계산기">
+  <meta name="twitter:description" content="근로기준법 제60조 기준 입사일 기준 연차 발생일수·다음 발생 예정일·연도별 표 계산">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f4ed8'/%3E%3Ctext x='50' y='72' font-size='58' font-weight='700' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif'%3ET%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/common.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "입사일 기준 연차 발생일수 계산기",
+    "url": "https://chaengrrr.github.io/annual-leave/",
+    "description": "입사일과 기준일을 입력하면 근로기준법 제60조 기준 입사일 기준 연차 발생일수와 다음 연차 발생 예정일, 연도별 발생 표를 계산하는 무료 참고용 계산기",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "입사 1년 미만 근로자는 연차가 어떻게 발생하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "근로기준법 제60조 제2항에 따라 계속하여 근로한 기간이 1년 미만인 근로자는 1개월 개근 시 1일의 유급휴가를 받습니다. 최초 1년 동안 최대 11일이 발생하며, 이 휴가는 최초 1년의 근로가 끝날 때까지 사용하지 않으면 소멸합니다(제60조 제7항)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "1년간 출근율이 80% 미만이면 연차는 며칠인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1년간 80% 이상 출근한 근로자에게는 15일이 발생하지만(제60조 제1항), 80% 미만 출근한 근로자는 1개월 개근 시 1일의 유급휴가만 받습니다(제60조 제2항). 이 계산기는 1년 이상 근속 시 80% 이상 출근한 것으로 가정해 계산합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "3년 이상 근속 시 연차 가산은 어떻게 계산하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "근로기준법 제60조 제4항에 따라 3년 이상 계속하여 근로한 근로자에게는 최초 1년을 초과하는 계속근로 연수 매 2년에 대하여 1일을 가산합니다. 총 휴가 일수는 25일을 한도로 합니다. 예를 들어 4년차는 16일, 6년차는 17일이고, 22년차에 25일이 됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "회계연도 기준과 입사일 기준은 어떻게 다른가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "입사일 기준은 입사일로부터 1년이 지날 때마다 연차가 발생합니다. 회계연도 기준은 1월 1일부터 12월 31일을 한 해로 보고 매년 1월 1일에 일괄 부여하며, 입사 첫해에는 재직기간에 비례해 월할로 부여하는 경우가 많습니다. 회사가 취업규칙 등으로 회계연도 기준을 정했더라도 근로기준법보다 불리하면 근로기준법 기준이 적용됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "연차 규정이 적용되지 않는 경우도 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "상시 5명 미만 사업장은 근로기준법 제11조에 따라 이 법이 적용되지 않으며, 4주를 평균하여 1주 소정근로시간이 15시간 미만인 초단시간 근로자는 제18조 제3항에 따라 연차 유급휴가(제60조) 규정이 적용되지 않습니다. 단시간 근로자는 통상 근로자에 비례하여 연차를 부여합니다(제18조 제2항)."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">🧰</span> 실무 도구함</a>
+      <a class="topbar-link" href="../index.html">← 도구함 홈으로</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="hero-badge">급여·정산 · 연차·근속 · 무료</p>
+      <h1>입사일 기준 연차 발생일수 계산기</h1>
+      <p class="hero-lead">입사일과 기준일을 입력하면 근로기준법 제60조 기준으로 근속 연수·월수, 기준일 시점에 발생한 연차 일수, 다음 연차 발생 예정일과 연도별 발생 표를 보여 줍니다. 입력값은 브라우저에서만 계산되며 서버로 전송되지 않습니다.</p>
+      <ul class="hero-facts" aria-label="계산기 요약">
+        <li><span>기준 법령</span><strong>근로기준법 제60조</strong></li>
+        <li><span>연차 한도</span><strong>최대 25일</strong></li>
+        <li><span>결과 성격</span><strong>참고용 계산</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <main class="wrap" id="main">
+    <noscript>
+      <p class="alert alert-warn">이 계산기는 JavaScript를 사용합니다. 브라우저에서 JavaScript를 허용해 주세요. 근로기준법 제60조 요약과 계산 규칙은 아래 설명 섹션에서 확인할 수 있습니다.</p>
+    </noscript>
+
+    <div class="calc-layout">
+      <section class="card" id="calculator" aria-labelledby="calc-heading">
+        <h2 class="card-title" id="calc-heading">입사일·기준일 입력</h2>
+
+        <div class="fields">
+          <div class="field">
+            <label for="hire-date">입사일</label>
+            <div class="input-wrap">
+              <input id="hire-date" name="hireDate" type="date" value="2024-03-01" autocomplete="off">
+            </div>
+            <p class="field-hint">최초로 근로를 시작한 날(채용일)입니다.</p>
+          </div>
+          <div class="field">
+            <label for="asof-date">기준일</label>
+            <div class="input-wrap">
+              <input id="asof-date" name="asofDate" type="date" value="2026-12-28" autocomplete="off">
+            </div>
+            <button type="button" class="inline-btn" id="today-asof">오늘 날짜로</button>
+            <p class="field-hint">연차 발생일수를 확인하려는 날짜입니다. 기본값은 오늘입니다.</p>
+          </div>
+        </div>
+
+        <p class="calc-note small" style="margin-top: 14px;">예시 값이 미리 채워져 있습니다. 본인 입사일과 기준일로 바꿔 보세요. 1년 이상 근속 시에는 「1년간 80% 이상 출근」을 가정하고, 입사일로부터 1년이 되는 날에 그 해 연차가 발생하는 것으로 계산합니다.</p>
+
+        <div class="share">
+          <button type="button" class="btn btn-secondary" id="copy-link">결과 링크 복사</button>
+          <span class="share-status" id="copy-status" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section class="card result" aria-labelledby="result-heading">
+        <h2 class="card-title" id="result-heading">연차 발생일수 계산 결과</h2>
+
+        <div id="result-alert" class="alert" role="status" aria-live="polite"></div>
+
+        <div class="hero-number">
+          <p class="hero-label">기준일 시점 발생 연차</p>
+          <p class="hero-value" id="leave-value">—</p>
+          <p class="hero-sub" id="leave-sub">—</p>
+        </div>
+
+        <dl class="rows">
+          <div class="row"><dt>근속기간</dt><dd id="out-tenure">—</dd></div>
+          <div class="row"><dt>총 근속일수</dt><dd id="out-days">—</dd></div>
+          <div class="row" id="row-service-year"><dt>현재 근속연도</dt><dd id="out-service-year">—</dd></div>
+          <div class="row" id="row-base"><dt>기본 연차 (제60조 제1항)</dt><dd id="out-base">—</dd></div>
+          <div class="row" id="row-added"><dt>가산 연차 (제60조 제4항)</dt><dd id="out-added">—</dd></div>
+          <div class="row" id="row-months"><dt>1개월 개근 월수 (제60조 제2항)</dt><dd id="out-months">—</dd></div>
+          <div class="row row-strong"><dt>기준일 시점 발생 연차</dt><dd id="out-leave">—</dd></div>
+          <div class="row"><dt>다음 연차 발생 예정일</dt><dd id="out-next-date">—</dd></div>
+          <div class="row"><dt>다음 발생 연차</dt><dd id="out-next-leave">—</dd></div>
+          <div class="row" id="row-first-anniv"><dt>입사 1주년 (15일 발생 예정)</dt><dd id="out-first-anniv">—</dd></div>
+          <div class="row"><dt>누적 발생 연차 (참고)</dt><dd id="out-cumulative">—</dd></div>
+        </dl>
+
+        <p class="calc-note" id="calc-note"></p>
+        <p class="calc-note small">참고용 계산입니다. 실제 연차는 출근율(80% 기준), 회사의 회계연도·연차 부여 규정, 연차 사용촉진, 입퇴사 시점 등에 따라 달라질 수 있습니다.</p>
+      </section>
+    </div>
+
+    <section class="card prose" aria-labelledby="table-heading" style="margin-top: 16px;">
+      <h2 id="table-heading">연도별 연차 발생 표 (입사일 기준)</h2>
+      <p class="muted small">입사일 <strong id="table-hire">—</strong> 기준으로 근속연도별 발생 일수를 정리한 표입니다. 「현재」 표시는 기준일이 속한 근속연도입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">근속연도별 연차 발생 일수 표</caption>
+          <thead>
+            <tr><th scope="col">근속연도</th><th scope="col">기간</th><th scope="col">발생 시점</th><th scope="col">발생 일수</th></tr>
+          </thead>
+          <tbody id="leave-table-body">
+            <tr><td colspan="4" class="muted">입사일을 선택하면 표가 표시됩니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">1년차는 1개월 개근 시 1일(최대 11일)이며, 2년차부터는 1년간 80% 이상 출근을 가정한 15일입니다. 3년 이상 근속 시 최초 1년을 초과하는 계속근로 연수 매 2년마다 1일을 가산하며 총 25일을 한도로 합니다(근로기준법 제60조 제4항).</p>
+    </section>
+
+    <section class="card prose" aria-labelledby="law-heading">
+      <h2 id="law-heading">근로기준법 제60조 요약</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">근로기준법 제60조 연차 유급휴가 조문 요약</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">조문</th><th scope="col">내용 요약</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1년 이상·80% 이상 출근</th>
+              <td>제60조 제1항</td>
+              <td>사용자는 1년간 80퍼센트 이상 출근한 근로자에게 15일의 유급휴가를 주어야 합니다.</td>
+            </tr>
+            <tr>
+              <th scope="row">1년 미만 또는 80% 미만 출근</th>
+              <td>제60조 제2항</td>
+              <td>계속하여 근로한 기간이 1년 미만인 근로자 또는 1년간 80퍼센트 미만 출근한 근로자에게 1개월 개근 시 1일의 유급휴가를 주어야 합니다(최초 1년 동안 최대 11일).</td>
+            </tr>
+            <tr>
+              <th scope="row">3년 이상 근속 가산</th>
+              <td>제60조 제4항</td>
+              <td>3년 이상 계속하여 근로한 근로자에게는 제1항에 따른 휴가에 최초 1년을 초과하는 계속 근로 연수 매 2년에 대하여 1일을 가산한 유급휴가를 주어야 합니다. 가산휴가를 포함한 총 휴가 일수는 25일을 한도로 합니다.</td>
+            </tr>
+            <tr>
+              <th scope="row">출근으로 보는 기간</th>
+              <td>제60조 제6항</td>
+              <td>업무상 부상·질병 휴업, 임신 중 여성의 출산전후휴가 등 휴업, 육아휴직, 육아기 근로시간 단축 사용분, 임신기 근로시간 단축 사용분은 출근한 것으로 봅니다.</td>
+            </tr>
+            <tr>
+              <th scope="row">유효기간·소멸</th>
+              <td>제60조 제7항</td>
+              <td>연차는 1년간(1년 미만 근로자의 월별 연차는 최초 1년의 근로가 끝날 때까지) 행사하지 않으면 소멸합니다. 다만 사용자의 귀책사유로 사용하지 못한 경우에는 그러하지 아니합니다.</td>
+            </tr>
+            <tr>
+              <th scope="row">적용 제외</th>
+              <td>제11조, 제18조 제3항</td>
+              <td>상시 5명 미만 사업장에는 근로기준법이 적용되지 않고, 4주를 평균하여 1주 소정근로시간이 15시간 미만인 근로자에게는 제55조와 제60조를 적용하지 않습니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-line">법령 원문: <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95" target="_blank" rel="noopener noreferrer">국가법령정보센터 — 근로기준법 제60조(시행 2026.12.10., 법률 제21784호)</a> · <a href="https://www.moel.go.kr/" target="_blank" rel="noopener noreferrer">고용노동부</a></p>
+      <p class="muted small">위 요약은 이해를 돕기 위한 정리이며 법률 자문이 아닙니다. 최종 확인: 2026년 12월 28일.</p>
+    </section>
+
+    <section class="card prose" aria-labelledby="rule-heading">
+      <h2 id="rule-heading">계산 규칙과 간이 가정</h2>
+      <ol class="steps">
+        <li><strong>근속기간</strong> = 기준일 − 입사일. 「N년 M개월 D일」은 입사일 기준 기념일(주년·월 기념일)로 계산하며, 월말(예: 1월 31일 입사)은 해당 월의 마지막 날로 맞춥니다.</li>
+        <li><strong>1년 미만</strong> = 기준일까지 개근한 것으로 보고, 완료된 개월 수 × 1일(최대 11일).</li>
+        <li><strong>1년 이상</strong> = 입사일로부터 1년이 되는 날 15일 발생. 3년 이상 근속 시 <strong>15일 + floor((근속연도 − 2) ÷ 2)</strong>일, 최대 25일.
+          <span class="muted">(근속연도 n: n=2 → 15일, n=3 → 15일, n=4 → 16일, n=6 → 17일, …, n=22 → 25일)</span></li>
+        <li><strong>다음 연차 발생 예정일</strong> = 1년 미만이면 다음 달 기념일(1일 추가, 12개월째에는 15일), 1년 이상이면 다음 주년(입사일 + 현재 근속연수 + 1년).</li>
+        <li><strong>누적 발생 연차(참고)</strong> = 최초 1년 미만 최대 11일 + 2년차부터 현재 근속연도까지의 발생 일수 합계. 실제로는 각 연도의 연차가 1년이 지나면 소멸하므로 참고용 숫자입니다.</li>
+      </ol>
+      <ul class="fine">
+        <li>연차는 1년간의 근로를 마친 날의 다음 날에 발생한다는 해석이 있어, 이 계산기는 입사일로부터 1년이 되는 날에 발생하는 것으로 단순화했습니다. 하루 차이가 있을 수 있습니다.</li>
+        <li><strong>1년간 출근율 80% 미만</strong>인 경우 1년 이상 근속자도 15일이 아니라 1개월 개근 시 1일(최대 11일)만 발생합니다(제60조 제2항). 이 계산기는 80% 이상 출근을 가정합니다.</li>
+        <li><strong>초단시간 근로자(4주 평균 1주 소정근로시간 15시간 미만)</strong>와 <strong>상시 5명 미만 사업장</strong>은 연차 규정이 적용되지 않거나 근로기준법 적용 대상이 아닙니다. <strong>단시간 근로자</strong>는 통상 근로자에 비례하여 연차를 부여합니다(제18조 제2항).</li>
+        <li>회사가 <strong>회계연도 기준</strong>(1월 1일~12월 31일)으로 연차를 부여할 수 있습니다. 이 경우 입사 첫해 연차를 재직기간에 비례해 월할 부여하고 매년 1월 1일에 일괄 부여하므로, 입사일 기준 계산 결과와 부여 시점·일수가 달라질 수 있습니다.</li>
+      </ul>
+    </section>
+
+    <section class="card prose" aria-labelledby="compare-heading">
+      <h2 id="compare-heading">회계연도 기준 vs 입사일 기준 차이</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">회계연도 기준과 입사일 기준 연차 비교</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">입사일 기준</th><th scope="col">회계연도 기준</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">발생 시점</th><td>입사일로부터 1년이 되는 날(매년 입사 기념일)</td><td>매년 1월 1일 일괄 부여</td></tr>
+            <tr><th scope="row">입사 첫해</th><td>1개월 개근 시 1일(최대 11일)</td><td>재직기간에 비례해 월할로 부여하는 경우가 많음(예: 15일 × 재직월수 ÷ 12)</td></tr>
+            <tr><th scope="row">특징</th><td>근로기준법의 원칙적인 기준. 입사일만 알면 계산 가능</td><td>회사 관리 편의를 위해 취업규칙·단체협약으로 정하는 방식. 회사 규정이 근로기준법보다 불리하면 근로기준법 기준이 적용됨</td></tr>
+            <tr><th scope="row">이 계산기</th><td>입사일 기준으로 계산</td><td>회계연도 기준은 계산하지 않음(회사 규정 확인 필요)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">회계연도 기준의 첫해 월할 계산 방식·반올림 기준은 회사마다 다르므로, 정확한 일수는 회사 취업규칙이나 인사 담당자에게 확인해 주세요.</p>
+    </section>
+
+    <section class="card prose" aria-labelledby="examples-heading">
+      <h2 id="examples-heading">계산 예시</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">연차 발생일수 계산 예시</caption>
+          <thead>
+            <tr><th scope="col">입사일</th><th scope="col">기준일</th><th scope="col">근속기간</th><th scope="col">기준일 시점 발생 연차</th><th scope="col">다음 연차 발생 예정일</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">2024-03-01</th><td>2026-12-28</td><td>2년 9개월 27일</td><td>3년차 · <strong>15일</strong></td><td>2027-03-01 · 16일</td></tr>
+            <tr><th scope="row">2023-03-01</th><td>2026-12-28</td><td>3년 9개월 27일</td><td>4년차 · <strong>16일</strong>(가산 1일)</td><td>2027-03-01 · 16일</td></tr>
+            <tr><th scope="row">2026-08-01</th><td>2026-12-28</td><td>4개월 27일</td><td>1년차 · <strong>4일</strong>(개근 4개월)</td><td>2027-01-01 · 5일</td></tr>
+            <tr><th scope="row">2026-12-01</th><td>2026-12-28</td><td>0개월 27일</td><td>1년차 · <strong>0일</strong></td><td>2027-01-01 · 1일</td></tr>
+            <tr><th scope="row">2005-01-01</th><td>2026-12-28</td><td>21년 11개월 27일</td><td>22년차 · <strong>25일</strong>(한도)</td><td>2027-01-01 · 25일</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">예시는 위 계산 규칙에 따른 결과입니다. 1년 이상 근속 시 1년간 80% 이상 출근을 가정합니다.</p>
+    </section>
+
+    <section class="card prose" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">자주 묻는 질문</h2>
+      <details>
+        <summary>입사 1년 미만 근로자는 연차가 어떻게 발생하나요?</summary>
+        <p>근로기준법 제60조 제2항에 따라 계속하여 근로한 기간이 1년 미만인 근로자는 1개월 개근 시 1일의 유급휴가를 받습니다. 최초 1년 동안 최대 11일이 발생하며, 이 휴가는 최초 1년의 근로가 끝날 때까지 사용하지 않으면 소멸합니다(제60조 제7항).</p>
+      </details>
+      <details>
+        <summary>1년간 출근율이 80% 미만이면 연차는 며칠인가요?</summary>
+        <p>1년간 80% 이상 출근한 근로자에게는 15일이 발생하지만(제60조 제1항), 80% 미만 출근한 근로자는 1개월 개근 시 1일의 유급휴가만 받습니다(제60조 제2항). 이 계산기는 1년 이상 근속 시 80% 이상 출근한 것으로 가정해 계산합니다.</p>
+      </details>
+      <details>
+        <summary>3년 이상 근속 시 연차 가산은 어떻게 계산하나요?</summary>
+        <p>근로기준법 제60조 제4항에 따라 3년 이상 계속하여 근로한 근로자에게는 최초 1년을 초과하는 계속근로 연수 매 2년에 대하여 1일을 가산합니다. 총 휴가 일수는 25일을 한도로 합니다. 예를 들어 4년차는 16일, 6년차는 17일이고, 22년차에 25일이 됩니다.</p>
+      </details>
+      <details>
+        <summary>회계연도 기준과 입사일 기준은 어떻게 다른가요?</summary>
+        <p>입사일 기준은 입사일로부터 1년이 지날 때마다 연차가 발생합니다. 회계연도 기준은 1월 1일부터 12월 31일을 한 해로 보고 매년 1월 1일에 일괄 부여하며, 입사 첫해에는 재직기간에 비례해 월할로 부여하는 경우가 많습니다. 회사가 취업규칙 등으로 회계연도 기준을 정했더라도 근로기준법보다 불리하면 근로기준법 기준이 적용됩니다.</p>
+      </details>
+      <details>
+        <summary>연차 규정이 적용되지 않는 경우도 있나요?</summary>
+        <p>상시 5명 미만 사업장은 근로기준법 제11조에 따라 이 법이 적용되지 않으며, 4주를 평균하여 1주 소정근로시간이 15시간 미만인 초단시간 근로자는 제18조 제3항에 따라 연차 유급휴가(제60조) 규정이 적용되지 않습니다. 단시간 근로자는 통상 근로자에 비례하여 연차를 부여합니다(제18조 제2항).</p>
+      </details>
+    </section>
+
+    <section class="card prose" aria-labelledby="related-heading">
+      <h2 id="related-heading">실무 도구함의 다른 도구</h2>
+      <ul class="links">
+        <li><a href="../net-pay/index.html">2027 4대보험·월급 실수령액 간이 계산기</a> — 2027년 4대보험 요율로 공제액과 예상 실수령액 계산</li>
+        <li><a href="../severance-calc/index.html">퇴직금·미사용 연차수당 간이 계산기</a> — 미사용 연차 일수로 연차수당 계산</li>
+        <li><a href="../workdays/index.html">날짜·D-day·실근무일수 계산기</a> — 기간별 실근무일수와 날짜 ± N일, D-day 계산</li>
+        <li><a href="../wage/index.html">2027 최저임금 계산기</a> — 시급·주휴수당·월 예상 급여 계산</li>
+      </ul>
+      <p class="muted small"><a href="../index.html">도구함 전체 보기 →</a></p>
+    </section>
+
+    <p class="disclaimer" style="margin-bottom: 16px;"><strong>면책 안내:</strong> 이 계산기는 근로기준법 제60조를 바탕으로 한 <strong>참고용 도구</strong>이며 법률·노무 자문이 아닙니다. 실제 연차 발생일수는 출근율, 회사의 회계연도·연차 규정, 연차 사용촉진, 입퇴사 시점·휴직 기간 등에 따라 달라질 수 있으므로 고용노동부(1350)나 노무 전문가에게 확인해 주세요.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-links"><a href="../index.html">도구함 홈</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../sitemap.xml">sitemap.xml</a></p>
+      <p class="small">실무 도구함 · 입력값은 브라우저에서만 계산되며 서버로 전송되지 않습니다.</p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ===== PURE LOGIC START ===== */
+    var MAX_YEARS = 100;
+    var MAX_LEAVE = 25;
+
+    function parseDateUTC(str) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str || '');
+      if (!m) return null;
+      var y = Number(m[1]);
+      var mo = Number(m[2]);
+      var d = Number(m[3]);
+      var t = Date.UTC(y, mo - 1, d);
+      var dt = new Date(t);
+      if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+      return t;
+    }
+    function dayNum(t) { return Math.round(t / 86400000); }
+    function isoUTC(t) { return new Date(t).toISOString().slice(0, 10); }
+    function addDaysUTC(t, d) { return t + d * 86400000; }
+    function addMonthsUTC(t, months) {
+      var dt = new Date(t);
+      var total = dt.getUTCFullYear() * 12 + dt.getUTCMonth() + months;
+      var y = Math.floor(total / 12);
+      var m = total - y * 12;
+      var lastDay = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+      var d = Math.min(dt.getUTCDate(), lastDay);
+      return Date.UTC(y, m, d);
+    }
+    function addYearsUTC(t, years) { return addMonthsUTC(t, years * 12); }
+
+    /* n번째 근속연도(n >= 2)에 발생하는 연차 일수: 15일 + 최초 1년 초과 매 2년 1일, 최대 25일 */
+    function leaveForServiceYear(n) {
+      if (n < 2) return 0;
+      var days = 15 + Math.floor((n - 2) / 2);
+      return Math.min(MAX_LEAVE, days);
+    }
+
+    function computeAnnualLeave(hireStr, asofStr) {
+      var tHire = parseDateUTC(hireStr);
+      var tAs = parseDateUTC(asofStr);
+      if (tHire === null || tAs === null) return { error: 'date' };
+      if (dayNum(tAs) < dayNum(tHire)) return { error: 'order' };
+      var totalDays = dayNum(tAs) - dayNum(tHire);
+      if (totalDays > 365 * MAX_YEARS) return { error: 'range' };
+
+      var years = 0;
+      while (years < MAX_YEARS && dayNum(addYearsUTC(tHire, years + 1)) <= dayNum(tAs)) years += 1;
+
+      var monthsInYear = 0;
+      while (monthsInYear < 11 && dayNum(addMonthsUTC(tHire, years * 12 + monthsInYear + 1)) <= dayNum(tAs)) monthsInYear += 1;
+
+      var anchor = addMonthsUTC(tHire, years * 12 + monthsInYear);
+      var remDays = dayNum(tAs) - dayNum(anchor);
+
+      var r = {
+        hire: hireStr,
+        asof: asofStr,
+        totalDays: totalDays,
+        years: years,
+        months: monthsInYear,
+        days: remDays
+      };
+
+      if (years === 0) {
+        var monthsCompleted = monthsInYear; /* 0..11 */
+        var nextT = addMonthsUTC(tHire, monthsCompleted + 1);
+        r.underOneYear = true;
+        r.serviceYear = 1;
+        r.monthsCompleted = monthsCompleted;
+        r.entitlement = Math.min(monthsCompleted, 11);
+        r.baseLeave = 0;
+        r.addedLeave = 0;
+        r.periodStart = hireStr;
+        r.periodEnd = isoUTC(addDaysUTC(addYearsUTC(tHire, 1), -1));
+        r.nextDate = isoUTC(nextT);
+        r.nextDays = dayNum(nextT) - dayNum(tAs);
+        r.nextIsFirstAnniversary = (monthsCompleted + 1 >= 12);
+        r.nextEntitlement = r.nextIsFirstAnniversary ? 15 : r.entitlement + 1;
+        r.firstAnniversary = isoUTC(addYearsUTC(tHire, 1));
+        r.firstAnniversaryDays = dayNum(addYearsUTC(tHire, 1)) - dayNum(tAs);
+        r.cumulative = r.entitlement;
+        return r;
+      }
+
+      var n = years + 1;
+      var nextT2 = addYearsUTC(tHire, years + 1);
+      var cum = 11;
+      for (var k = 2; k <= n; k += 1) cum += leaveForServiceYear(k);
+
+      r.underOneYear = false;
+      r.serviceYear = n;
+      r.monthsCompleted = 0;
+      r.entitlement = leaveForServiceYear(n);
+      r.baseLeave = 15;
+      r.addedLeave = r.entitlement - 15;
+      r.periodStart = isoUTC(addYearsUTC(tHire, n - 1));
+      r.periodEnd = isoUTC(addDaysUTC(addYearsUTC(tHire, n), -1));
+      r.nextDate = isoUTC(nextT2);
+      r.nextDays = dayNum(nextT2) - dayNum(tAs);
+      r.nextServiceYear = n + 1;
+      r.nextEntitlement = leaveForServiceYear(n + 1);
+      r.firstAnniversary = isoUTC(addYearsUTC(tHire, 1));
+      r.firstAnniversaryDays = null;
+      r.cumulative = cum;
+      return r;
+    }
+
+    /* 연도별 표 데이터: 근속연도 1~22 (22년차에 25일 한도 도달) */
+    function buildLeaveTable(hireStr) {
+      var tHire = parseDateUTC(hireStr);
+      if (tHire === null) return [];
+      var rows = [];
+      for (var n = 1; n <= 22; n += 1) {
+        var start = addYearsUTC(tHire, n - 1);
+        var end = addDaysUTC(addYearsUTC(tHire, n), -1);
+        if (n === 1) {
+          rows.push({ year: 1, start: isoUTC(start), end: isoUTC(end), grantDate: '', days: 11, label: '1개월 개근 시 1일 (최대 11일)', base: 0, added: 0 });
+        } else {
+          var d = leaveForServiceYear(n);
+          rows.push({ year: n, start: isoUTC(start), end: isoUTC(end), grantDate: isoUTC(start), days: d, label: d + '일', base: 15, added: d - 15 });
+        }
+      }
+      return rows;
+    }
+    /* ===== PURE LOGIC END ===== */
+
+    /* ---------- DOM ---------- */
+    var hireEl = document.getElementById('hire-date');
+    var asofEl = document.getElementById('asof-date');
+    var todayBtn = document.getElementById('today-asof');
+    var alertEl = document.getElementById('result-alert');
+    var copyBtn = document.getElementById('copy-link');
+    var copyStatus = document.getElementById('copy-status');
+    var tableBody = document.getElementById('leave-table-body');
+    var tableHire = document.getElementById('table-hire');
+
+    var out = {
+      leaveValue: document.getElementById('leave-value'),
+      leaveSub: document.getElementById('leave-sub'),
+      tenure: document.getElementById('out-tenure'),
+      days: document.getElementById('out-days'),
+      serviceYear: document.getElementById('out-service-year'),
+      base: document.getElementById('out-base'),
+      added: document.getElementById('out-added'),
+      months: document.getElementById('out-months'),
+      leave: document.getElementById('out-leave'),
+      nextDate: document.getElementById('out-next-date'),
+      nextLeave: document.getElementById('out-next-leave'),
+      firstAnniv: document.getElementById('out-first-anniv'),
+      cumulative: document.getElementById('out-cumulative'),
+      note: document.getElementById('calc-note'),
+      rowServiceYear: document.getElementById('row-service-year'),
+      rowBase: document.getElementById('row-base'),
+      rowAdded: document.getElementById('row-added'),
+      rowMonths: document.getElementById('row-months'),
+      rowFirstAnniv: document.getElementById('row-first-anniv')
+    };
+
+    var nf = new Intl.NumberFormat('ko-KR');
+    var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+    function dateWithWeekday(str) {
+      var t = parseDateUTC(str);
+      if (t === null) return str;
+      return str + ' (' + WEEKDAYS[new Date(t).getUTCDay()] + ')';
+    }
+    function setAlert(kind, title, text) {
+      alertEl.className = 'alert alert-' + kind;
+      alertEl.textContent = '';
+      var strong = document.createElement('strong');
+      strong.textContent = title + ' ';
+      alertEl.appendChild(strong);
+      alertEl.appendChild(document.createTextNode(text));
+    }
+    function clearAlert() {
+      alertEl.className = 'alert';
+      alertEl.textContent = '';
+    }
+    function setDash() {
+      out.leaveValue.textContent = '—';
+      out.leaveSub.textContent = '입사일과 기준일을 확인해 주세요.';
+      ['tenure', 'days', 'serviceYear', 'base', 'added', 'months', 'leave', 'nextDate', 'nextLeave', 'firstAnniv', 'cumulative'].forEach(function (k) {
+        out[k].textContent = '—';
+      });
+      out.note.textContent = '';
+    }
+    function todayStr() {
+      var d = new Date();
+      var mm = String(d.getMonth() + 1);
+      var dd = String(d.getDate());
+      if (mm.length < 2) mm = '0' + mm;
+      if (dd.length < 2) dd = '0' + dd;
+      return d.getFullYear() + '-' + mm + '-' + dd;
+    }
+    function clearChildren(el) {
+      while (el.firstChild) el.removeChild(el.firstChild);
+    }
+
+    function renderTable(r) {
+      tableHire.textContent = hireEl.value || '—';
+      var rows = buildLeaveTable(hireEl.value);
+      clearChildren(tableBody);
+      if (rows.length === 0) {
+        var tr0 = document.createElement('tr');
+        var td0 = document.createElement('td');
+        td0.colSpan = 4;
+        td0.className = 'muted';
+        td0.textContent = '입사일을 선택하면 표가 표시됩니다.';
+        tr0.appendChild(td0);
+        tableBody.appendChild(tr0);
+        return;
+      }
+      var current = r && !r.error ? r.serviceYear : 0;
+      rows.forEach(function (row) {
+        var tr = document.createElement('tr');
+        var th = document.createElement('th');
+        th.scope = 'row';
+        th.textContent = row.year + '년차' + (row.year === current ? ' (현재)' : '');
+        var tdPeriod = document.createElement('td');
+        tdPeriod.textContent = row.start + ' ~ ' + row.end;
+        var tdGrant = document.createElement('td');
+        tdGrant.textContent = row.year === 1 ? '입사 후 매월 기념일 (1개월 개근)' : row.grantDate;
+        var tdDays = document.createElement('td');
+        if (row.year === 1) {
+          tdDays.textContent = row.label;
+        } else {
+          tdDays.textContent = row.days + '일' + (row.added > 0 ? ' (가산 +' + row.added + '일)' : '');
+        }
+        if (row.year === current) {
+          [th, tdPeriod, tdGrant, tdDays].forEach(function (cell) { cell.style.fontWeight = '800'; });
+        }
+        tr.appendChild(th);
+        tr.appendChild(tdPeriod);
+        tr.appendChild(tdGrant);
+        tr.appendChild(tdDays);
+        tableBody.appendChild(tr);
+      });
+      if (current > 22) {
+        var trMore = document.createElement('tr');
+        var thMore = document.createElement('th');
+        thMore.scope = 'row';
+        thMore.textContent = '23년차 이후 (현재)';
+        var tdMore = document.createElement('td');
+        tdMore.colSpan = 3;
+        tdMore.textContent = '25일 한도 유지 (근로기준법 제60조 제4항)';
+        trMore.appendChild(thMore);
+        trMore.appendChild(tdMore);
+        tableBody.appendChild(trMore);
+      }
+    }
+
+    function render() {
+      var r = computeAnnualLeave(hireEl.value, asofEl.value);
+
+      if (r.error === 'date') {
+        setAlert('warn', '날짜 확인', '입사일과 기준일을 모두 선택해 주세요.');
+        setDash();
+        renderTable(null);
+        return;
+      }
+      if (r.error === 'order') {
+        setAlert('warn', '날짜 확인', '기준일은 입사일과 같거나 그 이후여야 합니다.');
+        setDash();
+        renderTable(null);
+        return;
+      }
+      if (r.error === 'range') {
+        setAlert('warn', '기간 확인', '입사일과 기준일의 차이가 100년을 넘습니다. 날짜를 확인해 주세요.');
+        setDash();
+        renderTable(null);
+        return;
+      }
+
+      var tenureText = (r.years > 0 ? r.years + '년 ' : '') + r.months + '개월 ' + r.days + '일';
+      out.tenure.textContent = tenureText;
+      out.days.textContent = nf.format(r.totalDays) + '일';
+      out.leaveValue.textContent = r.entitlement + '일';
+      out.leave.textContent = r.entitlement + '일';
+
+      if (r.underOneYear) {
+        setAlert('info', '입사 1년 미만', '1개월 개근 시 1일이 발생합니다(최대 11일). 기준일까지 개근한 것으로 가정하고 완료된 개월 수로 계산했습니다.');
+        out.serviceYear.textContent = '1년차 (' + r.periodStart + ' ~ ' + r.periodEnd + ')';
+        out.base.textContent = '해당 없음 (1년 미만)';
+        out.added.textContent = '해당 없음 (3년 미만)';
+        out.months.textContent = r.monthsCompleted + '개월 × 1일 = ' + r.entitlement + '일 (최대 11일)';
+        out.leaveSub.textContent = '근속 ' + tenureText + ' · 1년 미만 · 완료된 개월 ' + r.monthsCompleted + '개월';
+        out.nextDate.textContent = dateWithWeekday(r.nextDate) + ' · ' + (r.nextDays === 0 ? '오늘' : 'D−' + nf.format(r.nextDays));
+        out.nextLeave.textContent = r.nextIsFirstAnniversary
+          ? '15일 (입사 1주년 · 1년간 80% 이상 출근 가정)'
+          : r.nextEntitlement + '일 (1개월 개근 시 1일 추가)';
+        out.firstAnniv.textContent = dateWithWeekday(r.firstAnniversary) + ' · D−' + nf.format(r.firstAnniversaryDays) + ' · 15일 예정';
+        out.cumulative.textContent = r.cumulative + '일';
+        out.note.textContent = '완료된 개월 = ' + r.monthsCompleted + '개월 · 발생 연차 = ' + r.entitlement + '일 · 다음 발생일 = ' + r.nextDate + ' (D−' + r.nextDays + ') · 입사 1주년 = ' + r.firstAnniversary;
+        out.rowServiceYear.hidden = false;
+        out.rowBase.hidden = true;
+        out.rowAdded.hidden = true;
+        out.rowMonths.hidden = false;
+        out.rowFirstAnniv.hidden = false;
+      } else {
+        if (r.addedLeave > 0) {
+          setAlert('ok', '3년 이상 근속 가산 적용', '최초 1년을 초과하는 계속근로 연수 매 2년에 1일을 가산해 ' + r.entitlement + '일이 발생합니다(한도 25일).');
+        } else {
+          setAlert('ok', '1년 이상 근속', '1년간 80% 이상 출근한 것으로 가정해 ' + r.entitlement + '일이 발생합니다.');
+        }
+        out.serviceYear.textContent = r.serviceYear + '년차 (' + r.periodStart + ' ~ ' + r.periodEnd + ')';
+        out.base.textContent = r.baseLeave + '일';
+        out.added.textContent = r.addedLeave > 0
+          ? '+' + r.addedLeave + '일 (3년 이상 · 최초 1년 초과 ' + (r.serviceYear - 2) + '년 → ' + Math.floor((r.serviceYear - 2) / 2) + '회 × 1일)'
+          : '0일 (3년 미만)';
+        out.months.textContent = '해당 없음 (1년 이상)';
+        out.leaveSub.textContent = '근속 ' + tenureText + ' · ' + r.serviceYear + '번째 근속연도 · 1년간 80% 이상 출근 가정';
+        out.nextDate.textContent = dateWithWeekday(r.nextDate) + ' · D−' + nf.format(r.nextDays);
+        out.nextLeave.textContent = r.nextEntitlement + '일' + (r.nextEntitlement === MAX_LEAVE ? ' (한도)' : (r.nextEntitlement > r.entitlement ? ' (가산 포함)' : ''));
+        out.firstAnniv.textContent = dateWithWeekday(r.firstAnniversary) + ' · 15일 (경과)';
+        out.cumulative.textContent = r.cumulative + '일 (최초 1년 11일 + 2년차~' + r.serviceYear + '년차 합계)';
+        out.note.textContent = '근속 ' + r.years + '년 → ' + r.serviceYear + '년차 · 발생 일수 = 15일 + floor((' + r.serviceYear + ' − 2) ÷ 2) = ' + r.entitlement + '일 · 다음 발생일 = ' + r.nextDate + ' (' + r.nextEntitlement + '일)';
+        out.rowServiceYear.hidden = false;
+        out.rowBase.hidden = false;
+        out.rowAdded.hidden = false;
+        out.rowMonths.hidden = true;
+        out.rowFirstAnniv.hidden = true;
+      }
+
+      renderTable(r);
+      syncUrl();
+    }
+
+    function buildShareUrl() {
+      var url = new URL(location.href);
+      url.hash = '';
+      var p = new URLSearchParams();
+      p.set('hire', hireEl.value || '');
+      p.set('asof', asofEl.value || '');
+      url.search = p.toString();
+      return url.toString();
+    }
+    function syncUrl() {
+      try {
+        history.replaceState(null, '', buildShareUrl());
+      } catch (e) { /* file:// 등에서 주소 갱신이 막히면 무시 */ }
+    }
+    function applyQuery() {
+      var p = new URLSearchParams(location.search);
+      var raw;
+      raw = p.get('hire');
+      if (raw !== null && parseDateUTC(raw) !== null) hireEl.value = raw;
+      raw = p.get('asof');
+      if (raw !== null && parseDateUTC(raw) !== null) asofEl.value = raw;
+    }
+
+    var copyTimer = null;
+    function fallbackCopy(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '0';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return !!ok;
+      } catch (e) {
+        return false;
+      }
+    }
+    copyBtn.addEventListener('click', function () {
+      var text = buildShareUrl();
+      var done = function (ok) {
+        copyStatus.textContent = ok ? '결과 링크를 복사했습니다.' : '복사가 차단되었습니다. 주소창의 URL을 복사해 주세요.';
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () { copyStatus.textContent = ''; }, 4000);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+      } else {
+        done(fallbackCopy(text));
+      }
+    });
+
+    todayBtn.addEventListener('click', function () {
+      asofEl.value = todayStr();
+      render();
+    });
+    [hireEl, asofEl].forEach(function (el) {
+      el.addEventListener('input', render);
+      el.addEventListener('change', render);
+    });
+
+    applyQuery();
+    if (!new URLSearchParams(location.search).get('asof')) asofEl.value = todayStr();
+    render();
+  })();
+  </script>
+</body>
+</html>
