@@ -1,1 +1,1042 @@
-placeholder
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>날짜·D-day·실근무일수 계산기 | 실무 도구함</title>
+  <meta name="description" content="기간별 총 일수·평일·주말·2026~2027년 대한민국 관공서 공휴일(대체공휴일 포함) 제외 실근무일수 계산, 기준일 ± N일(달력일·영업일) 계산, D-day 계산을 한곳에서 할 수 있는 무료 정적 계산기입니다.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chaengrrr.github.io/workdays/">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="실무 도구함">
+  <meta property="og:title" content="날짜·D-day·실근무일수 계산기 | 실무 도구함">
+  <meta property="og:description" content="기간별 실근무일수(평일·주말·2026~2027 공휴일 제외), 날짜 ± N일(영업일), D-day를 계산하는 무료 계산기.">
+  <meta property="og:url" content="https://chaengrrr.github.io/workdays/">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="날짜·D-day·실근무일수 계산기">
+  <meta name="twitter:description" content="기간별 실근무일수·날짜 ± N일·D-day 계산 무료 도구">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f4ed8'/%3E%3Ctext x='50' y='72' font-size='58' font-weight='700' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif'%3ET%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/common.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "날짜·D-day·실근무일수 계산기",
+    "url": "https://chaengrrr.github.io/workdays/",
+    "description": "기간별 총 일수·평일·주말·2026~2027년 대한민국 관공서 공휴일 제외 실근무일수, 기준일 ± N일(달력일·영업일), D-day를 계산하는 무료 참고용 계산기",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "실근무일수는 어떻게 계산하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "기간 안의 월요일~금요일(평일) 수에서 평일에 해당하는 관공서 공휴일(대체공휴일 포함)을 뺀 일수입니다. 토요일·일요일은 평일에서 제외되어 있으므로 주말과 겹친 공휴일은 실근무일수에 영향을 주지 않습니다. 공휴일 제외 옵션을 끄면 평일 수 그대로가 실근무일수가 됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "이 계산기의 공휴일은 어떤 날짜까지 반영되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2026년과 2027년의 관공서 공휴일·대체공휴일만 반영합니다. 2026년은 노동절(5월 1일)·제헌절(7월 17일) 공휴일 지정과 6월 3일 전국동시지방선거일이 반영된 22일, 2027년은 설날 대체공휴일 등이 포함된 24일입니다. 임시공휴일은 2026년 12월 28일 기준 지정된 바가 없어 반영하지 않았고, 2028년 이후는 공휴일 데이터가 없어 평일만 계산합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "영업일 기준으로 날짜를 더하거나 뺄 때 기준일이 주말·공휴일이면 어떻게 계산하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "더하기는 기준일의 다음 날부터, 빼기는 기준일의 이전 날부터 거꾸로 세어 N번째 영업일(월~금요일 중 공휴일이 아닌 날)을 구합니다. 기준일이 주말이나 공휴일이어도 기준일 자체는 세지 않습니다. N이 0이면 기준일 그대로입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "D-day는 어떻게 표시되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "목표일이 기준일보다 뒤면 D−남은일수, 같으면 D-day, 지났으면 D+지난일수로 표시합니다. 함께 기준일 다음 날부터 목표일까지의 평일 수와 공휴일 제외 영업일 수도 보여 줍니다."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">🧰</span> 실무 도구함</a>
+      <a class="topbar-link" href="../index.html">← 도구함 홈으로</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="hero-badge">생활 관리 · 날짜·근무일 · 무료</p>
+      <h1>날짜·D-day·실근무일수 계산기</h1>
+      <p class="hero-lead">기간별 총 일수와 평일·주말, 2026~2027년 대한민국 관공서 공휴일(대체공휴일 포함)을 뺀 실근무일수를 계산하고, 기준일에서 달력일·영업일을 더하거나 빼고, 목표일까지의 D-day를 확인합니다. 입력값은 브라우저에서만 계산되며 서버로 전송되지 않습니다.</p>
+      <ul class="hero-facts" aria-label="계산기 요약">
+        <li><span>탭 구성</span><strong>기간 · ±N일 · D-day</strong></li>
+        <li><span>공휴일 데이터</span><strong>2026~2027년</strong></li>
+        <li><span>결과 성격</span><strong>참고용 계산</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <main class="wrap" id="main">
+    <noscript>
+      <p class="alert alert-warn">이 계산기는 JavaScript를 사용합니다. 브라우저에서 JavaScript를 허용해 주세요. 공휴일 목록과 계산 규칙은 아래 설명 섹션에서 확인할 수 있습니다.</p>
+    </noscript>
+
+    <div class="tabs" role="tablist" aria-label="계산 종류">
+      <button type="button" class="tab is-active" id="tab-period" role="tab" aria-selected="true" aria-controls="panel-period">① 기간·실근무일수</button>
+      <button type="button" class="tab" id="tab-add" role="tab" aria-selected="false" aria-controls="panel-add" tabindex="-1">② 날짜 ± N일</button>
+      <button type="button" class="tab" id="tab-dday" role="tab" aria-selected="false" aria-controls="panel-dday" tabindex="-1">③ D-day</button>
+    </div>
+
+    <!-- ① 기간 · 실근무일수 -->
+    <div class="calc-layout" id="panel-period" role="tabpanel" aria-labelledby="tab-period">
+      <section class="card" aria-labelledby="period-input-heading">
+        <h2 class="card-title" id="period-input-heading">기간 입력</h2>
+
+        <div class="fields">
+          <div class="field">
+            <label for="p-start">시작일</label>
+            <div class="input-wrap">
+              <input id="p-start" type="date" value="2027-01-01" autocomplete="off">
+            </div>
+          </div>
+          <div class="field">
+            <label for="p-end">종료일</label>
+            <div class="input-wrap">
+              <input id="p-end" type="date" value="2027-12-31" autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <div class="toggles">
+          <label class="toggle" for="p-include-start">
+            <span class="toggle-copy">
+              <strong>시작일 포함</strong>
+              <small>켜면 시작일도 기간에 포함하고, 끄면 시작일 다음 날부터 셉니다.</small>
+            </span>
+            <span class="switch">
+              <input id="p-include-start" type="checkbox" role="switch" checked>
+              <span class="slider" aria-hidden="true"></span>
+            </span>
+          </label>
+          <label class="toggle" for="p-exclude-holidays">
+            <span class="toggle-copy">
+              <strong>관공서 공휴일 제외 (2026~2027년)</strong>
+              <small>대체공휴일 포함. 임시공휴일과 2028년 이후는 반영하지 않습니다.</small>
+            </span>
+            <span class="switch">
+              <input id="p-exclude-holidays" type="checkbox" role="switch" checked>
+              <span class="slider" aria-hidden="true"></span>
+            </span>
+          </label>
+        </div>
+
+        <p class="calc-note small" style="margin-top: 14px;">예시 값은 2027년 한 해(1월 1일~12월 31일)입니다. 시작일과 종료일을 바꿔 보세요.</p>
+      </section>
+
+      <section class="card result" aria-labelledby="period-result-heading">
+        <h2 class="card-title" id="period-result-heading">기간 계산 결과</h2>
+
+        <div id="p-alert" class="alert" role="status" aria-live="polite"></div>
+
+        <div class="hero-number">
+          <p class="hero-label">실근무일수 (평일 − 평일 공휴일)</p>
+          <p class="hero-value" id="p-working">—</p>
+          <p class="hero-sub" id="p-working-sub">—</p>
+        </div>
+
+        <dl class="rows">
+          <div class="row"><dt>총 일수</dt><dd id="p-total">—</dd></div>
+          <div class="row"><dt>평일 (월~금)</dt><dd id="p-weekdays">—</dd></div>
+          <div class="row"><dt>주말 (토·일)</dt><dd id="p-weekend">—</dd></div>
+          <div class="row"><dt>평일 공휴일 (공휴일·대체공휴일)</dt><dd id="p-holidays">—</dd></div>
+          <div class="row"><dt>주말과 겹친 공휴일</dt><dd id="p-holidays-weekend">—</dd></div>
+          <div class="row"><dt>휴무일수 (주말 + 평일 공휴일)</dt><dd id="p-rest">—</dd></div>
+          <div class="row row-strong"><dt>실근무일수</dt><dd id="p-working-row">—</dd></div>
+        </dl>
+
+        <p class="calc-note" id="p-note"></p>
+        <p class="calc-note small" id="p-holiday-list"></p>
+      </section>
+    </div>
+
+    <!-- ② 날짜 ± N일 -->
+    <div class="calc-layout" id="panel-add" role="tabpanel" aria-labelledby="tab-add" hidden>
+      <section class="card" aria-labelledby="add-input-heading">
+        <h2 class="card-title" id="add-input-heading">기준일·N 입력</h2>
+
+        <div class="fields">
+          <div class="field">
+            <label for="a-base">기준일</label>
+            <div class="input-wrap">
+              <input id="a-base" type="date" value="2027-12-24" autocomplete="off">
+            </div>
+            <button type="button" class="inline-btn" id="a-today">오늘 날짜로</button>
+          </div>
+          <div class="field">
+            <label for="a-n">N (일수)</label>
+            <div class="input-wrap">
+              <input id="a-n" type="number" inputmode="numeric" min="0" max="100000" step="1" value="3" autocomplete="off">
+              <span class="unit" aria-hidden="true">일</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <p class="field-label" style="margin: 0 0 8px;">빼기 / 더하기</p>
+          <div class="radio-row" role="radiogroup" aria-label="더하기 또는 빼기">
+            <label class="radio-pill">
+              <input type="radio" id="a-dir-plus" name="addDir" value="plus" checked>
+              <span>더하기 (+)</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" id="a-dir-minus" name="addDir" value="minus">
+              <span>빼기 (−)</span>
+            </label>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <p class="field-label" style="margin: 0 0 8px;">셈 단위</p>
+          <div class="radio-row" role="radiogroup" aria-label="셈 단위">
+            <label class="radio-pill">
+              <input type="radio" id="a-unit-calendar" name="addUnit" value="calendar" checked>
+              <span>달력일 (모든 날)</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" id="a-unit-business" name="addUnit" value="business">
+              <span>영업일 (평일)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="toggles">
+          <label class="toggle" for="a-exclude-holidays">
+            <span class="toggle-copy">
+              <strong>영업일 계산 시 관공서 공휴일 제외 (2026~2027년)</strong>
+              <small>끄면 토·일요일만 빼고 평일을 모두 셉니다. 달력일 계산에는 영향이 없습니다.</small>
+            </span>
+            <span class="switch">
+              <input id="a-exclude-holidays" type="checkbox" role="switch" checked>
+              <span class="slider" aria-hidden="true"></span>
+            </span>
+          </label>
+        </div>
+
+        <p class="calc-note small" style="margin-top: 14px;">영업일은 기준일의 다음 날(빼기는 이전 날)부터 세어 N번째 영업일을 구합니다. N이 0이면 기준일 그대로입니다.</p>
+      </section>
+
+      <section class="card result" aria-labelledby="add-result-heading">
+        <h2 class="card-title" id="add-result-heading">날짜 계산 결과</h2>
+
+        <div id="a-alert" class="alert" role="status" aria-live="polite"></div>
+
+        <div class="hero-number">
+          <p class="hero-label" id="a-hero-label">계산 결과 날짜</p>
+          <p class="hero-value" id="a-result">—</p>
+          <p class="hero-sub" id="a-result-sub">—</p>
+        </div>
+
+        <dl class="rows">
+          <div class="row"><dt>기준일</dt><dd id="a-out-base">—</dd></div>
+          <div class="row"><dt>셈 방식</dt><dd id="a-out-mode">—</dd></div>
+          <div class="row"><dt>결과 날짜</dt><dd id="a-out-date">—</dd></div>
+          <div class="row"><dt>요일</dt><dd id="a-out-weekday">—</dd></div>
+          <div class="row"><dt>결과 날짜의 성격</dt><dd id="a-out-kind">—</dd></div>
+          <div class="row"><dt>달력일 차이</dt><dd id="a-out-cal">—</dd></div>
+          <div class="row"><dt>거쳐 간 주말</dt><dd id="a-out-weekend">—</dd></div>
+          <div class="row"><dt>거쳐 간 평일 공휴일</dt><dd id="a-out-holidays">—</dd></div>
+        </dl>
+
+        <p class="calc-note" id="a-note"></p>
+      </section>
+    </div>
+
+    <!-- ③ D-day -->
+    <div class="calc-layout" id="panel-dday" role="tabpanel" aria-labelledby="tab-dday" hidden>
+      <section class="card" aria-labelledby="dday-input-heading">
+        <h2 class="card-title" id="dday-input-heading">목표일 입력</h2>
+
+        <div class="fields">
+          <div class="field">
+            <label for="d-target">목표일</label>
+            <div class="input-wrap">
+              <input id="d-target" type="date" value="2027-01-01" autocomplete="off">
+            </div>
+          </div>
+          <div class="field">
+            <label for="d-today">기준일 (오늘)</label>
+            <div class="input-wrap">
+              <input id="d-today" type="date" value="2026-12-28" autocomplete="off">
+            </div>
+            <button type="button" class="inline-btn" id="d-today-btn">오늘 날짜로</button>
+          </div>
+        </div>
+
+        <div class="toggles">
+          <label class="toggle" for="d-exclude-holidays">
+            <span class="toggle-copy">
+              <strong>영업일 계산 시 관공서 공휴일 제외 (2026~2027년)</strong>
+              <small>남은 영업일(평일 − 평일 공휴일)을 계산할 때 적용합니다.</small>
+            </span>
+            <span class="switch">
+              <input id="d-exclude-holidays" type="checkbox" role="switch" checked>
+              <span class="slider" aria-hidden="true"></span>
+            </span>
+          </label>
+        </div>
+
+        <p class="calc-note small" style="margin-top: 14px;">기준일(오늘)은 처음 열 때 오늘 날짜로 맞춰집니다. 목표일을 바꾸면 D-day가 바로 계산됩니다.</p>
+      </section>
+
+      <section class="card result" aria-labelledby="dday-result-heading">
+        <h2 class="card-title" id="dday-result-heading">D-day 계산 결과</h2>
+
+        <div id="d-alert" class="alert" role="status" aria-live="polite"></div>
+
+        <div class="hero-number">
+          <p class="hero-label">목표일까지</p>
+          <p class="hero-value" id="d-value">—</p>
+          <p class="hero-sub" id="d-sub">—</p>
+        </div>
+
+        <dl class="rows">
+          <div class="row"><dt>목표일</dt><dd id="d-out-target">—</dd></div>
+          <div class="row"><dt>기준일 (오늘)</dt><dd id="d-out-today">—</dd></div>
+          <div class="row"><dt>달력일 차이</dt><dd id="d-out-diff">—</dd></div>
+          <div class="row"><dt>남은 주 (7일 = 1주)</dt><dd id="d-out-weeks">—</dd></div>
+          <div class="row"><dt>평일 수 (남은/지난)</dt><dd id="d-out-weekdays">—</dd></div>
+          <div class="row"><dt>주말 수 (남은/지난)</dt><dd id="d-out-weekend">—</dd></div>
+          <div class="row"><dt>평일 공휴일 수</dt><dd id="d-out-holidays">—</dd></div>
+          <div class="row row-strong"><dt>영업일 수 (공휴일 제외)</dt><dd id="d-out-work">—</dd></div>
+        </dl>
+
+        <p class="calc-note" id="d-note"></p>
+      </section>
+    </div>
+
+    <section class="card prose" aria-labelledby="holiday-heading" style="margin-top: 16px;">
+      <h2 id="holiday-heading">2026~2027년 관공서 공휴일 (하드코딩한 공식 날짜)</h2>
+      <p class="muted small">아래 날짜만 공휴일로 반영합니다. 출처는 우주항공청 「2026·2027년 월력요항」, 한국천문연구원 달력자료, 「관공서의 공휴일에 관한 규정」(2026.4.30. 개정, 노동절·제헌절 공휴일 지정)입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">2026~2027년 관공서 공휴일 목록</caption>
+          <thead>
+            <tr><th scope="col">연도</th><th scope="col">날짜 (요일) — 공휴일명</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">2026년 (22일)</th>
+              <td>1/1(목) 1월 1일 · 2/16(월)~2/18(수) 설날 연휴(설날 2/17) · 3/1(일) 3·1절 · 3/2(월) 대체공휴일(3·1절) · 5/1(금) 노동절 · 5/5(화) 어린이날 · 5/24(일) 부처님오신날 · 5/25(월) 대체공휴일(부처님오신날) · 6/3(수) 전국동시지방선거 · 6/6(토) 현충일 · 7/17(금) 제헌절 · 8/15(토) 광복절 · 8/17(월) 대체공휴일(광복절) · 9/24(목)~9/26(토) 추석 연휴(추석 9/25) · 10/3(토) 개천절 · 10/5(월) 대체공휴일(개천절) · 10/9(금) 한글날 · 12/25(금) 기독탄신일</td>
+            </tr>
+            <tr>
+              <th scope="row">2027년 (24일)</th>
+              <td>1/1(금) 1월 1일 · 2/6(토)~2/8(월) 설날 연휴(설날 2/7) · 2/9(화) 대체공휴일(설날) · 3/1(월) 3·1절 · 5/1(토) 노동절 · 5/3(월) 대체공휴일(노동절) · 5/5(수) 어린이날 · 5/13(목) 부처님오신날 · 6/6(일) 현충일 · 7/17(토) 제헌절 · 7/19(월) 대체공휴일(제헌절) · 8/15(일) 광복절 · 8/16(월) 대체공휴일(광복절) · 9/14(화)~9/16(목) 추석 연휴(추석 9/15) · 10/3(일) 개천절 · 10/4(월) 대체공휴일(개천절) · 10/9(토) 한글날 · 10/11(월) 대체공휴일(한글날) · 12/25(토) 기독탄신일 · 12/27(월) 대체공휴일(기독탄신일)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-line">공식 출처: <a href="https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/view.do?plcyBrfNo=431" target="_blank" rel="noopener noreferrer">우주항공청 — 「2027년 월력요항」 발표(2026.6.29.)</a> · <a href="https://astro.kasi.re.kr/kor/life/post/calendarData?bbs_uniq_id=calendarData&search_year=2027" target="_blank" rel="noopener noreferrer">한국천문연구원 — 2027년 달력자료</a> · <a href="https://astro.kasi.re.kr/kor/life/post/calendarData?bbs_uniq_id=calendarData&search_year=2026" target="_blank" rel="noopener noreferrer">한국천문연구원 — 2026년 달력자료</a> · <a href="https://www.gov.kr/portal/ntnadmNews/4732472" target="_blank" rel="noopener noreferrer">인사혁신처 — 올해부터 노동절·제헌절 공휴일로(2026.4.29.)</a> · <a href="https://www.law.go.kr/LSW/lsInfoR.do?efYd=20260511&lsiSeq=285779" target="_blank" rel="noopener noreferrer">국가법령정보센터 — 관공서의 공휴일에 관한 규정</a></p>
+      <ul class="fine">
+        <li><strong>임시공휴일:</strong> 2026·2027년 모두 2026년 12월 28일 기준 지정된 바가 없어 반영하지 않았습니다. 정부가 임시공휴일을 지정하면 실제 휴무일과 달라질 수 있습니다.</li>
+        <li><strong>선거일:</strong> 2026년 6월 3일 제9회 전국동시지방선거일은 「관공서의 공휴일에 관한 규정」 제2조 제10호의2에 따른 공휴일로 반영했습니다. 2027년에는 임기만료 선거일이 없습니다(3월 3일 조합장선거는 임기만료 선거 공휴일에 해당하지 않아 반영하지 않았습니다).</li>
+        <li><strong>2028년 이후:</strong> 월력요항이 발표되지 않아 공휴일 데이터가 없습니다. 해당 기간은 평일만 계산하고 안내 문구를 표시합니다.</li>
+        <li>관공서 공휴일 기준이므로 회사 창립일·근로자의 날(5월 1일은 노동절로 포함)·회사 휴무일 등은 반영되지 않습니다.</li>
+      </ul>
+    </section>
+
+    <section class="card prose" aria-labelledby="rule-heading">
+      <h2 id="rule-heading">계산 규칙</h2>
+      <h3>① 기간·실근무일수</h3>
+      <ol class="steps">
+        <li><strong>총 일수</strong> = 종료일 − 시작일 + 1(시작일 포함), 시작일을 포함하지 않으면 종료일 − 시작일</li>
+        <li><strong>평일</strong> = 기간 안의 월요일~금요일 수, <strong>주말</strong> = 토요일·일요일 수</li>
+        <li><strong>평일 공휴일</strong> = 평일(월~금)에 해당하는 관공서 공휴일 수(대체공휴일 포함)</li>
+        <li><strong>실근무일수</strong> = 평일 − 평일 공휴일 (공휴일 제외 옵션을 끄면 평일 그대로)</li>
+      </ol>
+      <h3>② 날짜 ± N일</h3>
+      <ol class="steps">
+        <li><strong>달력일</strong> = 기준일에서 모든 날을 세어 N일 뒤(앞)의 날짜. N=0이면 기준일</li>
+        <li><strong>영업일</strong> = 기준일의 다음 날(빼기는 이전 날)부터 하루씩 나아가며 평일(공휴일 제외 옵션이 켜져 있으면 공휴일도 제외)을 셀 때 N번째인 날짜. N=0이면 기준일</li>
+      </ol>
+      <h3>③ D-day</h3>
+      <ol class="steps">
+        <li><strong>달력일 차이</strong> = 목표일 − 기준일. 양수면 D−N, 0이면 D-day, 음수면 D+N</li>
+        <li><strong>영업일 수</strong> = 기준일 다음 날부터 목표일까지(지난 경우는 목표일 다음 날부터 기준일까지)의 평일에서 평일 공휴일을 뺀 수</li>
+      </ol>
+      <p class="muted small">날짜 계산은 시간대·서머타임의 영향을 받지 않도록 UTC의 날짜(일) 단위로 처리합니다.</p>
+    </section>
+
+    <section class="card prose" aria-labelledby="examples-heading">
+      <h2 id="examples-heading">계산 예시</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">날짜·실근무일수 계산 예시</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">입력</th><th scope="col">결과</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">① 기간 (2027년 한 해)</th>
+              <td>2027-01-01 ~ 2027-12-31 · 시작일 포함 · 공휴일 제외</td>
+              <td>총 365일 · 평일 261일 · 주말 104일 · 평일 공휴일 15일 · <strong>실근무일수 246일</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">① 기간 (2026년 한 해)</th>
+              <td>2026-01-01 ~ 2026-12-31 · 시작일 포함 · 공휴일 제외</td>
+              <td>총 365일 · 평일 261일 · 주말 104일 · 평일 공휴일 16일 · <strong>실근무일수 245일</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">② 영업일 더하기</th>
+              <td>2027-12-24(금) + 3영업일 (공휴일 제외)</td>
+              <td>12/25(토)·12/26(일)·12/27(월, 대체공휴일)을 건너뛰고 <strong>2027-12-30(목)</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">③ D-day</th>
+              <td>기준일 2026-12-28 · 목표일 2027-01-01</td>
+              <td><strong>D−4</strong> · 남은 평일 4일 · 남은 영업일 3일(1/1은 공휴일로 제외)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">예시는 위 공식에 따른 결과이며 임시공휴일은 반영하지 않았습니다.</p>
+    </section>
+
+    <section class="card prose" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">자주 묻는 질문</h2>
+      <details>
+        <summary>실근무일수는 어떻게 계산하나요?</summary>
+        <p>기간 안의 월요일~금요일(평일) 수에서 평일에 해당하는 관공서 공휴일(대체공휴일 포함)을 뺀 일수입니다. 토요일·일요일은 평일에서 제외되어 있으므로 주말과 겹친 공휴일은 실근무일수에 영향을 주지 않습니다. 공휴일 제외 옵션을 끄면 평일 수 그대로가 실근무일수가 됩니다.</p>
+      </details>
+      <details>
+        <summary>이 계산기의 공휴일은 어떤 날짜까지 반영되나요?</summary>
+        <p>2026년과 2027년의 관공서 공휴일·대체공휴일만 반영합니다. 2026년은 노동절(5월 1일)·제헌절(7월 17일) 공휴일 지정과 6월 3일 전국동시지방선거일이 반영된 22일, 2027년은 설날 대체공휴일 등이 포함된 24일입니다. 임시공휴일은 2026년 12월 28일 기준 지정된 바가 없어 반영하지 않았고, 2028년 이후는 공휴일 데이터가 없어 평일만 계산합니다.</p>
+      </details>
+      <details>
+        <summary>영업일 기준으로 날짜를 더하거나 뺄 때 기준일이 주말·공휴일이면 어떻게 계산하나요?</summary>
+        <p>더하기는 기준일의 다음 날부터, 빼기는 기준일의 이전 날부터 거꾸로 세어 N번째 영업일(월~금요일 중 공휴일이 아닌 날)을 구합니다. 기준일이 주말이나 공휴일이어도 기준일 자체는 세지 않습니다. N이 0이면 기준일 그대로입니다.</p>
+      </details>
+      <details>
+        <summary>D-day는 어떻게 표시되나요?</summary>
+        <p>목표일이 기준일보다 뒤면 D−남은일수, 같으면 D-day, 지났으면 D+지난일수로 표시합니다. 함께 기준일 다음 날부터 목표일까지의 평일 수와 공휴일 제외 영업일 수도 보여 줍니다.</p>
+      </details>
+    </section>
+
+    <section class="card prose" aria-labelledby="related-heading">
+      <h2 id="related-heading">실무 도구함의 다른 도구</h2>
+      <ul class="links">
+        <li><a href="../annual-leave/index.html">입사일 기준 연차 발생일수 계산기</a> — 근속기간과 연차 발생일수, 다음 발생 예정일 계산</li>
+        <li><a href="../net-pay/index.html">2027 4대보험·월급 실수령액 간이 계산기</a> — 2027년 4대보험 공제액과 예상 실수령액 계산</li>
+        <li><a href="../severance-calc/index.html">퇴직금·미사용 연차수당 간이 계산기</a> — 재직일수와 임금으로 퇴직금 간이 추정</li>
+        <li><a href="../wage/index.html">2027 최저임금 계산기</a> — 시급·주휴수당·월 예상 급여 계산</li>
+      </ul>
+      <p class="muted small"><a href="../index.html">도구함 전체 보기 →</a> · 최종 확인: 2026년 12월 28일</p>
+    </section>
+
+    <p class="disclaimer" style="margin-bottom: 16px;"><strong>면책 안내:</strong> 이 계산기는 관공서 공휴일 기준의 <strong>참고용 도구</strong>입니다. 임시공휴일, 회사 휴무일, 근무 형태(교대제·주 4일제 등)에 따라 실제 근무일은 달라질 수 있으므로 회사 인사 규정과 정부 공지를 함께 확인해 주세요.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-links"><a href="../index.html">도구함 홈</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../sitemap.xml">sitemap.xml</a></p>
+      <p class="small">실무 도구함 · 입력값은 브라우저에서만 계산되며 서버로 전송되지 않습니다.</p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ===== PURE LOGIC START ===== */
+    /* 2026~2027년 대한민국 관공서 공휴일 (우주항공청 월력요항 · 한국천문연구원 달력자료 · 관공서의 공휴일에 관한 규정) */
+    var HOLIDAYS = {
+      '2026-01-01': '1월 1일',
+      '2026-02-16': '설날 연휴',
+      '2026-02-17': '설날',
+      '2026-02-18': '설날 연휴',
+      '2026-03-01': '3·1절',
+      '2026-03-02': '대체공휴일(3·1절)',
+      '2026-05-01': '노동절',
+      '2026-05-05': '어린이날',
+      '2026-05-24': '부처님오신날',
+      '2026-05-25': '대체공휴일(부처님오신날)',
+      '2026-06-03': '전국동시지방선거',
+      '2026-06-06': '현충일',
+      '2026-07-17': '제헌절',
+      '2026-08-15': '광복절',
+      '2026-08-17': '대체공휴일(광복절)',
+      '2026-09-24': '추석 연휴',
+      '2026-09-25': '추석',
+      '2026-09-26': '추석 연휴',
+      '2026-10-03': '개천절',
+      '2026-10-05': '대체공휴일(개천절)',
+      '2026-10-09': '한글날',
+      '2026-12-25': '기독탄신일',
+      '2027-01-01': '1월 1일',
+      '2027-02-06': '설날 연휴',
+      '2027-02-07': '설날',
+      '2027-02-08': '설날 연휴',
+      '2027-02-09': '대체공휴일(설날)',
+      '2027-03-01': '3·1절',
+      '2027-05-01': '노동절',
+      '2027-05-03': '대체공휴일(노동절)',
+      '2027-05-05': '어린이날',
+      '2027-05-13': '부처님오신날',
+      '2027-06-06': '현충일',
+      '2027-07-17': '제헌절',
+      '2027-07-19': '대체공휴일(제헌절)',
+      '2027-08-15': '광복절',
+      '2027-08-16': '대체공휴일(광복절)',
+      '2027-09-14': '추석 연휴',
+      '2027-09-15': '추석',
+      '2027-09-16': '추석 연휴',
+      '2027-10-03': '개천절',
+      '2027-10-04': '대체공휴일(개천절)',
+      '2027-10-09': '한글날',
+      '2027-10-11': '대체공휴일(한글날)',
+      '2027-12-25': '기독탄신일',
+      '2027-12-27': '대체공휴일(기독탄신일)'
+    };
+    var HOLIDAY_YEARS = { 2026: true, 2027: true };
+    var MAX_RANGE_DAYS = 36600; /* 약 100년 */
+    var MAX_N = 100000;
+
+    function parseDateUTC(str) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str || '');
+      if (!m) return null;
+      var y = Number(m[1]);
+      var mo = Number(m[2]);
+      var d = Number(m[3]);
+      var t = Date.UTC(y, mo - 1, d);
+      var dt = new Date(t);
+      if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+      return t;
+    }
+    function dayNum(t) { return Math.round(t / 86400000); }
+    function isoUTC(t) { return new Date(t).toISOString().slice(0, 10); }
+    function addDaysUTC(t, d) { return t + d * 86400000; }
+    function dowUTC(t) { return new Date(t).getUTCDay(); }
+    function isWeekendDow(dow) { return dow === 0 || dow === 6; }
+    function holidayName(t) {
+      var k = isoUTC(t);
+      return Object.prototype.hasOwnProperty.call(HOLIDAYS, k) ? HOLIDAYS[k] : null;
+    }
+    function isHoliday(t) { return holidayName(t) !== null; }
+    function isBusinessDay(t, excludeHolidays) {
+      if (isWeekendDow(dowUTC(t))) return false;
+      if (excludeHolidays && isHoliday(t)) return false;
+      return true;
+    }
+    function yearSupported(y) { return !!HOLIDAY_YEARS[y]; }
+
+    /* ① 기간 계산 */
+    function computePeriod(startStr, endStr, includeStart, excludeHolidays) {
+      var s = parseDateUTC(startStr);
+      var e = parseDateUTC(endStr);
+      if (s === null || e === null) return { error: 'date' };
+      if (dayNum(e) < dayNum(s)) return { error: 'order' };
+      var totalDays = dayNum(e) - dayNum(s) + (includeStart ? 1 : 0);
+      if (totalDays > MAX_RANGE_DAYS) return { error: 'range' };
+
+      var from = includeStart ? s : addDaysUTC(s, 1);
+      var weekdays = 0;
+      var weekend = 0;
+      var holidayWeekday = 0;
+      var holidayWeekend = 0;
+      var holidayList = [];
+      var t = from;
+      while (dayNum(t) <= dayNum(e)) {
+        var dow = dowUTC(t);
+        var hName = holidayName(t);
+        if (isWeekendDow(dow)) {
+          weekend += 1;
+          if (hName !== null) holidayWeekend += 1;
+        } else {
+          weekdays += 1;
+          if (hName !== null) {
+            holidayWeekday += 1;
+            holidayList.push({ date: isoUTC(t), name: hName });
+          }
+        }
+        t = addDaysUTC(t, 1);
+      }
+
+      var y0 = new Date(s).getUTCFullYear();
+      var y1 = new Date(e).getUTCFullYear();
+      var unsupported = false;
+      for (var y = y0; y <= y1; y += 1) {
+        if (!yearSupported(y)) unsupported = true;
+      }
+
+      var workingDays = excludeHolidays ? weekdays - holidayWeekday : weekdays;
+      return {
+        totalDays: totalDays,
+        weekdays: weekdays,
+        weekend: weekend,
+        holidayWeekday: holidayWeekday,
+        holidayWeekend: holidayWeekend,
+        holidayList: holidayList,
+        workingDays: workingDays,
+        restDays: weekend + (excludeHolidays ? holidayWeekday : 0),
+        unsupported: unsupported
+      };
+    }
+
+    /* ② 날짜 ± N일 */
+    function addByDays(baseStr, n, dir, unit, excludeHolidays) {
+      var base = parseDateUTC(baseStr);
+      if (base === null) return { error: 'date' };
+      if (!(Number.isFinite(n) && n >= 0 && n <= MAX_N && Math.floor(n) === n)) return { error: 'n' };
+      if (dir !== 'plus' && dir !== 'minus') return { error: 'dir' };
+      if (unit !== 'calendar' && unit !== 'business') return { error: 'unit' };
+
+      var sign = dir === 'minus' ? -1 : 1;
+      var target;
+      var weekendCrossed = 0;
+      var holidayCrossed = 0;
+      var businessCrossed = 0;
+
+      if (unit === 'calendar') {
+        target = addDaysUTC(base, sign * n);
+        var t = base;
+        for (var i = 0; i < n; i += 1) {
+          t = addDaysUTC(t, sign);
+          if (isWeekendDow(dowUTC(t))) weekendCrossed += 1;
+          else if (isHoliday(t)) holidayCrossed += 1;
+        }
+      } else {
+        var cur = base;
+        var count = 0;
+        var guard = 0;
+        while (count < n) {
+          cur = addDaysUTC(cur, sign);
+          guard += 1;
+          if (guard > 400000) return { error: 'range' };
+          if (isWeekendDow(dowUTC(cur))) {
+            weekendCrossed += 1;
+          } else if (excludeHolidays && isHoliday(cur)) {
+            holidayCrossed += 1;
+          } else {
+            businessCrossed += 1;
+            count += 1;
+          }
+        }
+        target = cur;
+      }
+
+      var y0 = new Date(Math.min(base, target)).getUTCFullYear();
+      var y1 = new Date(Math.max(base, target)).getUTCFullYear();
+      var unsupported = false;
+      for (var yy = y0; yy <= y1; yy += 1) {
+        if (!yearSupported(yy)) unsupported = true;
+      }
+
+      return {
+        target: isoUTC(target),
+        weekday: dowUTC(target),
+        calendarDiff: Math.abs(dayNum(target) - dayNum(base)),
+        weekendCrossed: weekendCrossed,
+        holidayCrossed: holidayCrossed,
+        businessCrossed: businessCrossed,
+        targetIsWeekend: isWeekendDow(dowUTC(target)),
+        targetHoliday: holidayName(target),
+        targetYear: new Date(target).getUTCFullYear(),
+        baseYear: new Date(base).getUTCFullYear(),
+        unsupported: unsupported
+      };
+    }
+
+    /* ③ D-day */
+    function computeDday(todayStr, targetStr, excludeHolidays) {
+      var base = parseDateUTC(todayStr);
+      var target = parseDateUTC(targetStr);
+      if (base === null || target === null) return { error: 'date' };
+      var diff = dayNum(target) - dayNum(base);
+      if (Math.abs(diff) > MAX_RANGE_DAYS) return { error: 'range' };
+
+      var label;
+      if (diff > 0) label = 'D−' + diff;
+      else if (diff === 0) label = 'D-day';
+      else label = 'D+' + (-diff);
+
+      var weekdays = 0;
+      var weekend = 0;
+      var holidayWeekday = 0;
+      var workDays = 0;
+      if (diff !== 0) {
+        var sign = diff > 0 ? 1 : -1;
+        var t = base;
+        for (var i = 0; i < Math.abs(diff); i += 1) {
+          t = addDaysUTC(t, sign);
+          if (isWeekendDow(dowUTC(t))) weekend += 1;
+          else {
+            weekdays += 1;
+            if (isHoliday(t)) holidayWeekday += 1;
+            else workDays += 1;
+          }
+        }
+      }
+
+      var y0 = new Date(Math.min(base, target)).getUTCFullYear();
+      var y1 = new Date(Math.max(base, target)).getUTCFullYear();
+      var unsupported = false;
+      for (var yy = y0; yy <= y1; yy += 1) {
+        if (!yearSupported(yy)) unsupported = true;
+      }
+
+      return {
+        diff: diff,
+        absDiff: Math.abs(diff),
+        label: label,
+        past: diff < 0,
+        weekday: dowUTC(target),
+        weekdays: weekdays,
+        weekend: weekend,
+        holidayWeekday: holidayWeekday,
+        workDays: excludeHolidays ? workDays : weekdays,
+        holidayList: null,
+        unsupported: unsupported
+      };
+    }
+    /* ===== PURE LOGIC END ===== */
+
+    /* ---------- DOM ---------- */
+    var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+    var nf = new Intl.NumberFormat('ko-KR');
+
+    function weekdayName(dow) { return WEEKDAYS[dow] + '요일'; }
+    function dateWithWeekday(iso) {
+      var t = parseDateUTC(iso);
+      if (t === null) return iso;
+      return iso + ' (' + WEEKDAYS[dowUTC(t)] + ')';
+    }
+    function todayStr() {
+      var d = new Date();
+      var mm = String(d.getMonth() + 1);
+      var dd = String(d.getDate());
+      if (mm.length < 2) mm = '0' + mm;
+      if (dd.length < 2) dd = '0' + dd;
+      return d.getFullYear() + '-' + mm + '-' + dd;
+    }
+    function setAlert(el, kind, title, text) {
+      el.className = 'alert alert-' + kind;
+      el.textContent = '';
+      var strong = document.createElement('strong');
+      strong.textContent = title + ' ';
+      el.appendChild(strong);
+      el.appendChild(document.createTextNode(text));
+    }
+    function clearAlert(el) {
+      el.className = 'alert';
+      el.textContent = '';
+    }
+
+    /* 탭 */
+    var tabs = [document.getElementById('tab-period'), document.getElementById('tab-add'), document.getElementById('tab-dday')];
+    var panels = [document.getElementById('panel-period'), document.getElementById('panel-add'), document.getElementById('panel-dday')];
+
+    function selectTab(idx) {
+      tabs.forEach(function (tab, i) {
+        var on = i === idx;
+        tab.classList.toggle('is-active', on);
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.setAttribute('tabindex', on ? '0' : '-1');
+        panels[i].hidden = !on;
+      });
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { selectTab(i); });
+      tab.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          var next = e.key === 'ArrowRight' ? (i + 1) % tabs.length : (i + tabs.length - 1) % tabs.length;
+          selectTab(next);
+          tabs[next].focus();
+        }
+      });
+    });
+
+    /* ① 기간 */
+    var pStart = document.getElementById('p-start');
+    var pEnd = document.getElementById('p-end');
+    var pIncludeStart = document.getElementById('p-include-start');
+    var pExcludeHolidays = document.getElementById('p-exclude-holidays');
+    var pAlert = document.getElementById('p-alert');
+    var pOut = {
+      working: document.getElementById('p-working'),
+      workingSub: document.getElementById('p-working-sub'),
+      total: document.getElementById('p-total'),
+      weekdays: document.getElementById('p-weekdays'),
+      weekend: document.getElementById('p-weekend'),
+      holidays: document.getElementById('p-holidays'),
+      holidaysWeekend: document.getElementById('p-holidays-weekend'),
+      rest: document.getElementById('p-rest'),
+      workingRow: document.getElementById('p-working-row'),
+      note: document.getElementById('p-note'),
+      holidayList: document.getElementById('p-holiday-list')
+    };
+
+    function periodDash() {
+      ['working', 'workingSub', 'total', 'weekdays', 'weekend', 'holidays', 'holidaysWeekend', 'rest', 'workingRow'].forEach(function (k) {
+        pOut[k].textContent = '—';
+      });
+      pOut.note.textContent = '';
+      pOut.holidayList.textContent = '';
+    }
+
+    function renderPeriod() {
+      var r = computePeriod(pStart.value, pEnd.value, pIncludeStart.checked, pExcludeHolidays.checked);
+      if (r.error === 'date') {
+        setAlert(pAlert, 'warn', '날짜 확인', '시작일과 종료일을 모두 선택해 주세요.');
+        periodDash();
+        return;
+      }
+      if (r.error === 'order') {
+        setAlert(pAlert, 'warn', '날짜 확인', '종료일은 시작일과 같거나 그 이후여야 합니다.');
+        periodDash();
+        return;
+      }
+      if (r.error === 'range') {
+        setAlert(pAlert, 'warn', '기간 확인', '기간이 약 100년을 넘습니다. 날짜를 확인해 주세요.');
+        periodDash();
+        return;
+      }
+
+      var includeTxt = pIncludeStart.checked ? '시작일 포함' : '시작일 미포함';
+      if (r.totalDays === 0) {
+        setAlert(pAlert, 'warn', '기간 0일', '시작일과 종료일이 같고 시작일을 포함하지 않아 계산할 날이 없습니다.');
+      } else if (r.unsupported) {
+        setAlert(pAlert, 'info', '공휴일 데이터 범위 밖', '2026~2027년이 아닌 날짜가 포함되어 해당 기간은 공휴일을 반영하지 않았습니다(평일만 계산).');
+      } else if (pExcludeHolidays.checked) {
+        setAlert(pAlert, 'ok', '공휴일 제외 적용', '2026~2027년 관공서 공휴일(대체공휴일 포함, 임시공휴일 미반영)을 뺀 실근무일수입니다.');
+      } else {
+        setAlert(pAlert, 'info', '공휴일 제외 꺼짐', '평일(월~금) 수 그대로를 실근무일수로 표시합니다.');
+      }
+
+      pOut.total.textContent = nf.format(r.totalDays) + '일 (' + includeTxt + ')';
+      pOut.weekdays.textContent = nf.format(r.weekdays) + '일';
+      pOut.weekend.textContent = nf.format(r.weekend) + '일';
+      pOut.holidays.textContent = nf.format(r.holidayWeekday) + '일';
+      pOut.holidaysWeekend.textContent = nf.format(r.holidayWeekend) + '일';
+      pOut.rest.textContent = nf.format(r.restDays) + '일';
+      pOut.working.textContent = nf.format(r.workingDays) + '일';
+      pOut.workingRow.textContent = nf.format(r.workingDays) + '일';
+      pOut.workingSub.textContent = pStart.value + ' ~ ' + pEnd.value + ' · 총 ' + nf.format(r.totalDays) + '일 중 ' + (pExcludeHolidays.checked ? '평일 ' + nf.format(r.weekdays) + '일 − 평일 공휴일 ' + nf.format(r.holidayWeekday) + '일' : '평일 ' + nf.format(r.weekdays) + '일(공휴일 제외 꺼짐)');
+      pOut.note.textContent = '평일 ' + nf.format(r.weekdays) + '일 − 평일 공휴일 ' + nf.format(r.holidayWeekday) + '일 = ' + nf.format(r.workingDays) + '일 · 주말 ' + nf.format(r.weekend) + '일 · 휴무일수 ' + nf.format(r.restDays) + '일';
+
+      if (r.holidayList.length === 0) {
+        pOut.holidayList.textContent = '기간 안에 평일 공휴일이 없습니다.';
+      } else if (r.holidayList.length <= 40) {
+        pOut.holidayList.textContent = '기간 내 평일 공휴일(' + r.holidayList.length + '일): ' + r.holidayList.map(function (h) { return h.date + ' ' + h.name; }).join(' · ');
+      } else {
+        pOut.holidayList.textContent = '기간 내 평일 공휴일이 ' + r.holidayList.length + '일 있습니다(목록 생략).';
+      }
+    }
+
+    /* ② 날짜 ± N일 */
+    var aBase = document.getElementById('a-base');
+    var aN = document.getElementById('a-n');
+    var aTodayBtn = document.getElementById('a-today');
+    var aExcludeHolidays = document.getElementById('a-exclude-holidays');
+    var aDirEls = Array.prototype.slice.call(document.querySelectorAll('input[name="addDir"]'));
+    var aUnitEls = Array.prototype.slice.call(document.querySelectorAll('input[name="addUnit"]'));
+    var aAlert = document.getElementById('a-alert');
+    var aOut = {
+      heroLabel: document.getElementById('a-hero-label'),
+      result: document.getElementById('a-result'),
+      resultSub: document.getElementById('a-result-sub'),
+      base: document.getElementById('a-out-base'),
+      mode: document.getElementById('a-out-mode'),
+      date: document.getElementById('a-out-date'),
+      weekday: document.getElementById('a-out-weekday'),
+      kind: document.getElementById('a-out-kind'),
+      cal: document.getElementById('a-out-cal'),
+      weekend: document.getElementById('a-out-weekend'),
+      holidays: document.getElementById('a-out-holidays'),
+      note: document.getElementById('a-note')
+    };
+
+    function radioValue(els, fallback) {
+      for (var i = 0; i < els.length; i += 1) {
+        if (els[i].checked) return els[i].value;
+      }
+      return fallback;
+    }
+    function addDash() {
+      ['result', 'resultSub', 'base', 'mode', 'date', 'weekday', 'kind', 'cal', 'weekend', 'holidays'].forEach(function (k) {
+        aOut[k].textContent = '—';
+      });
+      aOut.note.textContent = '';
+    }
+
+    function renderAdd() {
+      var dir = radioValue(aDirEls, 'plus');
+      var unit = radioValue(aUnitEls, 'calendar');
+      var n = Number(String(aN.value).trim());
+      if (aN.value === '' || !Number.isFinite(n)) {
+        setAlert(aAlert, 'warn', 'N 확인', 'N은 0 이상의 정수로 입력해 주세요.');
+        addDash();
+        return;
+      }
+      var r = addByDays(aBase.value, n, dir, unit, aExcludeHolidays.checked);
+      if (r.error === 'date') {
+        setAlert(aAlert, 'warn', '날짜 확인', '기준일을 선택해 주세요.');
+        addDash();
+        return;
+      }
+      if (r.error === 'n') {
+        setAlert(aAlert, 'warn', 'N 확인', 'N은 0 이상 100,000 이하의 정수로 입력해 주세요.');
+        addDash();
+        return;
+      }
+      if (r.error === 'range') {
+        setAlert(aAlert, 'warn', '범위 초과', '계산 범위를 넘었습니다. N을 줄여 주세요.');
+        addDash();
+        return;
+      }
+
+      var isBiz = unit === 'business';
+      var dirTxt = dir === 'plus' ? '더하기 (+)' : '빼기 (−)';
+      var unitTxt = isBiz ? ('영업일 (평일' + (aExcludeHolidays.checked ? ' − 공휴일' : '') + ')') : '달력일 (모든 날)';
+
+      if (r.unsupported) {
+        setAlert(aAlert, 'info', '공휴일 데이터 범위 밖', '2026~2027년이 아닌 날짜가 포함되어 해당 부분은 공휴일을 반영하지 않았습니다.');
+      } else if (isBiz) {
+        setAlert(aAlert, 'ok', '영업일 계산', '기준일 ' + (dir === 'plus' ? '다음 날' : '이전 날') + '부터 ' + nf.format(n) + '번째 영업일을 구했습니다.');
+      } else {
+        setAlert(aAlert, 'info', '달력일 계산', '모든 날을 세어 ' + nf.format(n) + '일 ' + (dir === 'plus' ? '뒤' : '앞') + '의 날짜입니다.');
+      }
+
+      aOut.heroLabel.textContent = n === 0 ? '기준일 그대로' : ('기준일 ' + (dir === 'plus' ? '+' : '−') + nf.format(n) + (isBiz ? '영업일' : '일') + ' 결과');
+      aOut.result.textContent = r.target;
+      aOut.resultSub.textContent = weekdayName(r.weekday) + (n === 0 ? ' · N이 0이라 기준일과 같습니다' : ' · 달력일 ' + (dir === 'plus' ? '+' : '−') + nf.format(r.calendarDiff) + '일');
+      aOut.base.textContent = dateWithWeekday(aBase.value);
+      aOut.mode.textContent = dirTxt + ' · ' + unitTxt + ' · N=' + nf.format(n);
+      aOut.date.textContent = dateWithWeekday(r.target);
+      aOut.weekday.textContent = weekdayName(r.weekday);
+      aOut.kind.textContent = r.targetHoliday !== null
+        ? '공휴일 — ' + r.targetHoliday + (r.targetIsWeekend ? ' (주말)' : '')
+        : (r.targetIsWeekend ? '주말(토·일)' : '평일(영업일)');
+      aOut.cal.textContent = nf.format(r.calendarDiff) + '일';
+      aOut.weekend.textContent = nf.format(r.weekendCrossed) + '일';
+      aOut.holidays.textContent = nf.format(r.holidayCrossed) + '일' + (isBiz && !aExcludeHolidays.checked ? ' (공휴일 제외 꺼짐)' : '');
+      aOut.note.textContent = isBiz
+        ? '기준일 ' + aBase.value + ' → ' + (dir === 'plus' ? '다음 날' : '이전 날') + '부터 ' + nf.format(n) + '번째 영업일 = ' + r.target + ' (' + WEEKDAYS[r.weekday] + ') · 경과 달력일 ' + nf.format(r.calendarDiff) + '일 · 주말 ' + nf.format(r.weekendCrossed) + '일 · 평일 공휴일 ' + nf.format(r.holidayCrossed) + '일'
+        : '기준일 ' + aBase.value + ' ' + (dir === 'plus' ? '+' : '−') + ' ' + nf.format(n) + '일 = ' + r.target + ' (' + WEEKDAYS[r.weekday] + ') · 경과 중 주말 ' + nf.format(r.weekendCrossed) + '일 · 평일 공휴일 ' + nf.format(r.holidayCrossed) + '일';
+    }
+
+    /* ③ D-day */
+    var dTarget = document.getElementById('d-target');
+    var dToday = document.getElementById('d-today');
+    var dTodayBtn = document.getElementById('d-today-btn');
+    var dExcludeHolidays = document.getElementById('d-exclude-holidays');
+    var dAlert = document.getElementById('d-alert');
+    var dOut = {
+      value: document.getElementById('d-value'),
+      sub: document.getElementById('d-sub'),
+      target: document.getElementById('d-out-target'),
+      today: document.getElementById('d-out-today'),
+      diff: document.getElementById('d-out-diff'),
+      weeks: document.getElementById('d-out-weeks'),
+      weekdays: document.getElementById('d-out-weekdays'),
+      weekend: document.getElementById('d-out-weekend'),
+      holidays: document.getElementById('d-out-holidays'),
+      work: document.getElementById('d-out-work'),
+      note: document.getElementById('d-note')
+    };
+
+    function ddayDash() {
+      ['value', 'sub', 'target', 'today', 'diff', 'weeks', 'weekdays', 'weekend', 'holidays', 'work'].forEach(function (k) {
+        dOut[k].textContent = '—';
+      });
+      dOut.note.textContent = '';
+    }
+
+    function renderDday() {
+      var r = computeDday(dToday.value, dTarget.value, dExcludeHolidays.checked);
+      if (r.error === 'date') {
+        setAlert(dAlert, 'warn', '날짜 확인', '목표일과 기준일을 모두 선택해 주세요.');
+        ddayDash();
+        return;
+      }
+      if (r.error === 'range') {
+        setAlert(dAlert, 'warn', '기간 확인', '목표일과 기준일의 차이가 약 100년을 넘습니다.');
+        ddayDash();
+        return;
+      }
+
+      if (r.unsupported) {
+        setAlert(dAlert, 'info', '공휴일 데이터 범위 밖', '2026~2027년이 아닌 날짜가 포함되어 해당 부분은 공휴일을 반영하지 않았습니다.');
+      } else if (r.diff > 0) {
+        setAlert(dAlert, 'ok', '목표일이 남았습니다', nf.format(r.absDiff) + '일 뒤입니다. 영업일 기준으로는 ' + nf.format(r.workDays) + '일 남았습니다.');
+      } else if (r.diff === 0) {
+        setAlert(dAlert, 'ok', '오늘', '목표일이 오늘입니다.');
+      } else {
+        setAlert(dAlert, 'info', '지난 날짜', '목표일이 ' + nf.format(r.absDiff) + '일 지났습니다.');
+      }
+
+      dOut.value.textContent = r.label;
+      dOut.sub.textContent = dateWithWeekday(dTarget.value) + (r.diff > 0 ? ' · ' + nf.format(r.absDiff) + '일 남음' : (r.diff === 0 ? ' · 오늘' : ' · ' + nf.format(r.absDiff) + '일 지남'));
+      dOut.target.textContent = dateWithWeekday(dTarget.value);
+      dOut.today.textContent = dateWithWeekday(dToday.value);
+      dOut.diff.textContent = (r.diff > 0 ? '+' : (r.diff < 0 ? '−' : '')) + nf.format(r.absDiff) + '일';
+      dOut.weeks.textContent = Math.floor(r.absDiff / 7) + '주 ' + (r.absDiff % 7) + '일';
+      dOut.weekdays.textContent = nf.format(r.weekdays) + '일';
+      dOut.weekend.textContent = nf.format(r.weekend) + '일';
+      dOut.holidays.textContent = nf.format(r.holidayWeekday) + '일';
+      dOut.work.textContent = nf.format(r.workDays) + '일';
+      dOut.note.textContent = '기준일 ' + dToday.value + ' → 목표일 ' + dTarget.value + ' · 달력일 ' + (r.diff > 0 ? '남은 ' : (r.diff < 0 ? '지난 ' : '')) + nf.format(r.absDiff) + '일 · 평일 ' + nf.format(r.weekdays) + '일 중 평일 공휴일 ' + nf.format(r.holidayWeekday) + '일' + (dExcludeHolidays.checked ? ' → 영업일 ' + nf.format(r.workDays) + '일' : ' (공휴일 제외 꺼짐: 평일 ' + nf.format(r.weekdays) + '일)');
+    }
+
+    /* 이벤트 */
+    [pStart, pEnd].forEach(function (el) {
+      el.addEventListener('input', renderPeriod);
+      el.addEventListener('change', renderPeriod);
+    });
+    [pIncludeStart, pExcludeHolidays].forEach(function (el) { el.addEventListener('change', renderPeriod); });
+
+    aTodayBtn.addEventListener('click', function () { aBase.value = todayStr(); renderAdd(); });
+    [aBase, aN].forEach(function (el) {
+      el.addEventListener('input', renderAdd);
+      el.addEventListener('change', renderAdd);
+    });
+    aDirEls.concat(aUnitEls).forEach(function (el) { el.addEventListener('change', renderAdd); });
+    aExcludeHolidays.addEventListener('change', renderAdd);
+
+    dTodayBtn.addEventListener('click', function () { dToday.value = todayStr(); renderDday(); });
+    [dTarget, dToday].forEach(function (el) {
+      el.addEventListener('input', renderDday);
+      el.addEventListener('change', renderDday);
+    });
+    dExcludeHolidays.addEventListener('change', renderDday);
+
+    selectTab(0);
+    if (!dToday.value) dToday.value = todayStr();
+    renderPeriod();
+    renderAdd();
+    renderDday();
+  })();
+  </script>
+</body>
+</html>
