@@ -1,1 +1,849 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>월간 구독비·연결제 손익분기 &amp; 해지 점검표 | 실무 도구함</title>
+  <meta name="description" content="정기 구독을 월·연 환산으로 정리해 총액과 절약 가능액을 확인하고, 월결제와 연결제의 할인율·손익분기 개월 수를 계산하는 무료 도구입니다. 목록은 이 브라우저 localStorage에만 저장되며 JSON으로 내보내기·불러오기를 지원합니다.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chaengrrr.github.io/sub-check/">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="실무 도구함">
+  <meta property="og:title" content="월간 구독비·연결제 손익분기 &amp; 해지 점검표 | 실무 도구함">
+  <meta property="og:description" content="구독을 월·연 환산으로 정리하고 월결제 vs 연결제 손익분기를 계산하는 무료 점검표. 브라우저에만 저장됩니다.">
+  <meta property="og:url" content="https://chaengrrr.github.io/sub-check/">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="월간 구독비·연결제 손익분기 &amp; 해지 점검표">
+  <meta name="twitter:description" content="구독 정리, 월·연 환산 총액, 절약 가능액, 연결제 손익분기 계산">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f4ed8'/%3E%3Ctext x='50' y='72' font-size='58' font-weight='700' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif'%3ET%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/common.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "월간 구독비·연결제 손익분기 & 해지 점검표",
+    "url": "https://chaengrrr.github.io/sub-check/",
+    "description": "정기 구독을 월·연 환산으로 정리해 총액과 절약 가능액을 계산하고 월결제와 연결제의 손익분기를 계산하는 무료 도구",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "구독 목록은 어디에 저장되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "이용자의 웹 브라우저 localStorage에만 저장되며 서버로 전송되지 않습니다. 다른 기기나 다른 브라우저에서는 보이지 않고, 브라우저 데이터를 지우면 함께 사라지므로 JSON 내보내기로 백업할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "손익분기 개월 수는 어떻게 계산하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "연간 요금 ÷ 월간 요금으로 계산합니다. 예를 들어 월 9,900원, 연 99,000원이면 10개월이며, 10개월을 넘겨 사용하면 연간 결제가 이득입니다. 할인율은 (월간 요금 × 12 − 연간 요금) ÷ (월간 요금 × 12) × 100으로 계산합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "샘플 항목이 자동으로 들어가 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아니요. 처음에는 목록이 비어 있고, 이용자가 샘플 채우기 버튼을 눌렀을 때만 예시 구독 항목 6개가 채워집니다."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
 
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">🧰</span> 실무 도구함</a>
+      <a class="topbar-link" href="../index.html">← 도구함 홈으로</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="hero-badge">생활 관리 · 구독 점검 · 무료</p>
+      <h1>월간 구독비·연결제 손익분기 &amp; 해지 점검표</h1>
+      <p class="hero-lead">정기 구독을 월·연 환산으로 정리해 총액과 절약 가능액을 확인하고, 월결제와 연결제 중 어느 쪽이 유리한지 손익분기 개월 수로 계산합니다. 목록은 이 브라우저의 <code>localStorage</code>에만 저장되며 서버로 전송되지 않습니다.</p>
+      <ul class="hero-facts" aria-label="도구 요약">
+        <li><span>저장 위치</span><strong>이 브라우저에만</strong></li>
+        <li><span>백업</span><strong>JSON 내보내기·불러오기</strong></li>
+        <li><span>기본 목록</span><strong>비어 있음</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <main class="wrap" id="main">
+    <noscript>
+      <p class="alert alert-warn">이 점검표는 JavaScript를 사용합니다. 브라우저에서 JavaScript를 허용해 주세요. 계산 공식은 아래 설명 섹션에서 확인할 수 있습니다.</p>
+    </noscript>
+
+    <section class="card" aria-labelledby="summary-heading">
+      <h2 class="card-title" id="summary-heading">구독비 요약</h2>
+      <div class="stats">
+        <div class="stat">
+          <p class="stat-label">월 환산 총액</p>
+          <p class="stat-value" id="stat-monthly">0원</p>
+          <p class="stat-sub" id="stat-count">등록된 항목 0개</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">연 환산 총액</p>
+          <p class="stat-value" id="stat-annual">0원</p>
+          <p class="stat-sub">월 환산 총액 × 12</p>
+        </div>
+        <div class="stat stat-save">
+          <p class="stat-label">절약 가능액 (월)</p>
+          <p class="stat-value" id="stat-save-monthly">0원</p>
+          <p class="stat-sub">'검토' + '해지 예정' 합산</p>
+        </div>
+        <div class="stat stat-save">
+          <p class="stat-label">절약 가능액 (연)</p>
+          <p class="stat-value" id="stat-save-annual">0원</p>
+          <p class="stat-sub">월 절약 가능액 × 12</p>
+        </div>
+      </div>
+      <p class="status-text" id="save-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <div class="calc-layout">
+      <section class="card" aria-labelledby="form-heading">
+        <h2 class="card-title" id="form-heading">구독 항목 추가·수정</h2>
+        <form id="sub-form" novalidate>
+          <div class="form-grid">
+            <div class="field field-wide">
+              <label for="f-name">이름 <span class="muted small">(필수)</span></label>
+              <input class="input" id="f-name" name="name" type="text" maxlength="60" placeholder="예: 영상 스트리밍" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="f-amount">금액 <span class="muted small">(필수)</span></label>
+              <div class="input-wrap">
+                <input id="f-amount" name="amount" type="number" inputmode="numeric" min="1" step="1" placeholder="0" autocomplete="off">
+                <span class="unit" aria-hidden="true">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-cycle">주기</label>
+              <select class="select" id="f-cycle" name="cycle">
+                <option value="month" selected>매월 (월)</option>
+                <option value="year">매년 (연)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-paydate">결제일 <span class="muted small">(선택)</span></label>
+              <input class="input" id="f-paydate" name="payDate" type="date" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="f-priority">해지 우선순위</label>
+              <select class="select" id="f-priority" name="priority">
+                <option value="keep" selected>유지</option>
+                <option value="review">검토</option>
+                <option value="cancel">해지 예정</option>
+              </select>
+            </div>
+            <div class="field field-wide">
+              <label for="f-memo">메모 <span class="muted small">(선택)</span></label>
+              <input class="input" id="f-memo" name="memo" type="text" maxlength="120" placeholder="예: 최근 2개월 미사용" autocomplete="off">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn" id="submit-btn">항목 추가</button>
+            <button type="button" class="btn btn-secondary" id="cancel-edit" hidden>수정 취소</button>
+            <span class="status-text" id="form-status" role="status" aria-live="polite" style="margin: 0;"></span>
+          </div>
+        </form>
+        <p class="calc-note small">입력한 항목은 추가·수정·삭제할 때마다 이 브라우저의 localStorage에 저장됩니다. 서버로 전송되지 않습니다.</p>
+      </section>
+
+      <section class="card" aria-labelledby="toolbar-heading">
+        <h2 class="card-title" id="toolbar-heading">목록 관리·백업</h2>
+        <div class="chips" role="group" aria-label="목록 관리">
+          <button type="button" class="chip" id="fill-sample-btn">샘플 채우기</button>
+          <button type="button" class="chip" id="export-btn">JSON 내보내기</button>
+          <label class="chip" for="import-file" role="button" tabindex="0" id="import-label">JSON 불러오기</label>
+          <input class="sr-only" id="import-file" type="file" accept=".json,application/json">
+          <button type="button" class="chip" id="clear-all-btn">전체 지우기</button>
+        </div>
+        <p class="chip-hint">처음에는 목록이 비어 있습니다. <strong>샘플 채우기</strong>를 누르면 예시 항목 6개가 채워지고, <strong>JSON 불러오기</strong>는 기존 목록을 불러온 항목으로 바꿉니다.</p>
+
+        <details>
+          <summary>JSON 직접 붙여넣기로 불러오기 · 내보낸 내용 보기</summary>
+          <label class="sr-only" for="json-text">JSON 텍스트</label>
+          <textarea class="textarea" id="json-text" rows="7" spellcheck="false" placeholder='{"items": [ ... ]} 형식의 JSON을 붙여넣으세요.'></textarea>
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="copy-json-btn">JSON 복사</button>
+            <button type="button" class="btn btn-sm" id="load-json-text-btn">이 텍스트로 불러오기</button>
+          </div>
+          <p class="status-text" id="json-status" role="status" aria-live="polite"></p>
+        </details>
+        <p class="calc-note small">내보낸 JSON 파일에는 구독 이름·금액·주기·결제일·우선순위·메모만 들어 있습니다. 이 파일은 이용자의 기기에만 저장되며 어디로도 전송되지 않습니다.</p>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="list-heading" style="margin-top: 16px;">
+      <h2 class="card-title" id="list-heading">구독 목록</h2>
+      <ul class="sub-list" id="sub-list" aria-live="polite"></ul>
+      <p class="empty-state" id="list-empty">등록된 구독이 없습니다. 위에서 항목을 추가하거나 <strong>샘플 채우기</strong>를 눌러 예시로 시작해 보세요.</p>
+    </section>
+
+    <section class="card" aria-labelledby="break-even-heading">
+      <h2 class="card-title" id="break-even-heading">월결제 vs 연결제 손익분기 계산기</h2>
+      <p class="card-lead">같은 서비스의 월간 요금과 연간 요금을 입력하면 연결제 할인율과 손익분기 개월 수를 계산합니다.</p>
+
+      <div class="calc-layout">
+        <div>
+          <div class="fields">
+            <div class="field">
+              <label for="be-monthly">월간 요금</label>
+              <div class="input-wrap">
+                <input id="be-monthly" type="number" inputmode="numeric" min="0" step="1" value="9900" autocomplete="off">
+                <span class="unit" aria-hidden="true">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="be-annual">연간 요금</label>
+              <div class="input-wrap">
+                <input id="be-annual" type="number" inputmode="numeric" min="0" step="1" value="99000" autocomplete="off">
+                <span class="unit" aria-hidden="true">원</span>
+              </div>
+            </div>
+          </div>
+          <p class="calc-note small">예: 월 9,900원 · 연 99,000원 → 10개월분과 같아 10개월을 넘겨 쓰면 연간 결제가 이득입니다.</p>
+        </div>
+
+        <div>
+          <div id="be-alert" class="alert" role="status" aria-live="polite"></div>
+          <div class="hero-number">
+            <p class="hero-label">손익분기 개월 수</p>
+            <p class="hero-value" id="be-months">10개월</p>
+            <p class="hero-sub" id="be-note">연간 요금이 월간 요금 10개월분과 같습니다.</p>
+          </div>
+          <dl class="rows">
+            <div class="row"><dt>월간 요금 × 12개월</dt><dd id="be-normal">118,800원</dd></div>
+            <div class="row"><dt>연간 요금</dt><dd id="be-annual-out">99,000원</dd></div>
+            <div class="row"><dt>연간 할인율</dt><dd id="be-discount">16.7%</dd></div>
+            <div class="row row-strong"><dt>12개월 사용 시 절약액</dt><dd id="be-saving">19,800원</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="card prose" aria-labelledby="formula-heading" style="margin-top: 16px;">
+      <h2 id="formula-heading">계산 공식</h2>
+      <ol class="steps">
+        <li><strong>월 환산액</strong> = 월간 구독은 금액 그대로, 연간 구독은 금액 ÷ 12</li>
+        <li><strong>월 환산 총액</strong> = 모든 항목의 월 환산액 합계 · <strong>연 환산 총액</strong> = 월 환산 총액 × 12</li>
+        <li><strong>절약 가능액</strong> = 우선순위가 '검토' 또는 '해지 예정'인 항목의 월 환산액 합계(월), × 12(연)</li>
+        <li><strong>연간 할인율</strong> = (월간 요금 × 12 − 연간 요금) ÷ (월간 요금 × 12) × 100</li>
+        <li><strong>손익분기 개월 수</strong> = 연간 요금 ÷ 월간 요금 → 이 개월 수를 넘겨 사용하면 연간 결제가 이득</li>
+      </ol>
+      <ul class="fine">
+        <li>금액은 모두 부가세 포함 여부와 관계없이 입력한 값을 그대로 계산합니다.</li>
+        <li>손익분기 개월 수가 12보다 크면 연간 요금이 월간 요금 12개월분보다 비싸다는 뜻입니다.</li>
+        <li>표시 금액은 원 단위 반올림, 할인율과 개월 수는 소수 첫째 자리까지 표시합니다.</li>
+      </ul>
+    </section>
+
+    <section class="card prose" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">자주 묻는 질문</h2>
+      <details>
+        <summary>구독 목록은 어디에 저장되나요?</summary>
+        <p>이용자의 웹 브라우저 <code>localStorage</code>에만 저장되며 서버로 전송되지 않습니다. 다른 기기나 다른 브라우저에서는 보이지 않고, 브라우저 데이터를 지우면 함께 사라지므로 <strong>JSON 내보내기</strong>로 백업해 두세요.</p>
+      </details>
+      <details>
+        <summary>손익분기 개월 수는 어떻게 계산하나요?</summary>
+        <p><strong>연간 요금 ÷ 월간 요금</strong>으로 계산합니다. 예를 들어 월 9,900원, 연 99,000원이면 10개월이며, 10개월을 넘겨 사용하면 연간 결제가 이득입니다. 할인율은 (월간 요금 × 12 − 연간 요금) ÷ (월간 요금 × 12) × 100으로 계산합니다.</p>
+      </details>
+      <details>
+        <summary>샘플 항목이 자동으로 들어가 있나요?</summary>
+        <p>아니요. 처음에는 목록이 비어 있고, 이용자가 <strong>샘플 채우기</strong> 버튼을 눌렀을 때만 예시 구독 항목 6개가 채워집니다.</p>
+      </details>
+      <details>
+        <summary>다른 기기로 목록을 옮기려면 어떻게 하나요?</summary>
+        <p>JSON 내보내기로 파일을 저장하거나 JSON 텍스트를 복사한 뒤, 다른 기기에서 JSON 불러오기 또는 붙여넣기로 불러오면 됩니다. 불러오면 기존 목록은 불러온 목록으로 바뀝니다.</p>
+      </details>
+    </section>
+
+    <section class="card prose" aria-labelledby="related-heading">
+      <h2 id="related-heading">실무 도구함의 다른 도구</h2>
+      <ul class="links">
+        <li><a href="../fee-calc/index.html">플랫폼 판매 수수료·실수령 역산 계산기</a> — 판매가 정산과 목표 실수령액 역산</li>
+        <li><a href="../wage/index.html">2027 최저임금 계산기</a> — 시급·주휴수당·월 예상 급여·3.3% 실수령액</li>
+        <li><a href="../severance-calc/index.html">퇴직금·미사용 연차수당 간이 계산기</a> — 퇴직금과 연차수당 간이 추정</li>
+      </ul>
+      <p class="muted small">월간 구독비·연결제 손익분기 &amp; 해지 점검표 · 최종 확인: 2026년 12월 27일 · <a href="../index.html">도구함 전체 보기 →</a></p>
+    </section>
+
+    <p class="disclaimer" style="margin-bottom: 16px;"><strong>참고:</strong> 이 점검표는 이용자가 입력한 값으로 계산하는 참고용 도구이며, 실제 결제·해지·환불 조건은 각 서비스의 약관을 확인해 주세요. 목록은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-links"><a href="../index.html">도구함 홈</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../sitemap.xml">sitemap.xml</a></p>
+      <p class="small">실무 도구함 · 구독 목록은 이 브라우저의 localStorage에만 저장되며 서버로 전송되지 않습니다.</p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var STORAGE_KEY = 'hub.sub-check.v1';
+    var MAX_AMOUNT = 1000000000000;
+    var PRIORITY_LABELS = { keep: '유지', review: '검토', cancel: '해지 예정' };
+    var CYCLE_LABELS = { month: '월', year: '년' };
+    var SAMPLE_ITEMS = [
+      { name: '영상 스트리밍', amount: 13900, cycle: 'month', payDate: '2027-01-15', priority: 'keep', memo: '샘플 항목' },
+      { name: '음악 스트리밍', amount: 10900, cycle: 'month', payDate: '2027-01-03', priority: 'review', memo: '샘플 항목 · 최근 2개월 미사용' },
+      { name: '클라우드 저장소', amount: 120000, cycle: 'year', payDate: '2027-01-10', priority: 'keep', memo: '샘플 항목' },
+      { name: '디자인 툴', amount: 24000, cycle: 'month', payDate: '2027-01-20', priority: 'cancel', memo: '샘플 항목 · 무료 대안 있음' },
+      { name: '온라인 강의', amount: 180000, cycle: 'year', payDate: '2027-03-02', priority: 'review', memo: '샘플 항목 · 수강률 낮음' },
+      { name: '배송 멤버십', amount: 4900, cycle: 'month', payDate: '2027-01-08', priority: 'cancel', memo: '샘플 항목' }
+    ];
+
+    var nf = new Intl.NumberFormat('ko-KR');
+    var form = document.getElementById('sub-form');
+    var nameEl = document.getElementById('f-name');
+    var amountEl = document.getElementById('f-amount');
+    var cycleEl = document.getElementById('f-cycle');
+    var payDateEl = document.getElementById('f-paydate');
+    var priorityEl = document.getElementById('f-priority');
+    var memoEl = document.getElementById('f-memo');
+    var submitBtn = document.getElementById('submit-btn');
+    var cancelEditBtn = document.getElementById('cancel-edit');
+    var formStatus = document.getElementById('form-status');
+    var saveStatus = document.getElementById('save-status');
+    var listEl = document.getElementById('sub-list');
+    var listEmpty = document.getElementById('list-empty');
+    var sampleBtn = document.getElementById('fill-sample-btn');
+    var exportBtn = document.getElementById('export-btn');
+    var importFile = document.getElementById('import-file');
+    var importLabel = document.getElementById('import-label');
+    var clearAllBtn = document.getElementById('clear-all-btn');
+    var jsonText = document.getElementById('json-text');
+    var copyJsonBtn = document.getElementById('copy-json-btn');
+    var loadJsonTextBtn = document.getElementById('load-json-text-btn');
+    var jsonStatus = document.getElementById('json-status');
+    var beMonthly = document.getElementById('be-monthly');
+    var beAnnual = document.getElementById('be-annual');
+    var beAlert = document.getElementById('be-alert');
+
+    var stat = {
+      monthly: document.getElementById('stat-monthly'),
+      annual: document.getElementById('stat-annual'),
+      saveMonthly: document.getElementById('stat-save-monthly'),
+      saveAnnual: document.getElementById('stat-save-annual'),
+      count: document.getElementById('stat-count')
+    };
+    var beOut = {
+      months: document.getElementById('be-months'),
+      note: document.getElementById('be-note'),
+      normal: document.getElementById('be-normal'),
+      annual: document.getElementById('be-annual-out'),
+      discount: document.getElementById('be-discount'),
+      saving: document.getElementById('be-saving')
+    };
+
+    var items = [];
+    var editingId = null;
+    var timer = null;
+
+    /* ---------- 계산 함수 ---------- */
+    function toMonthly(item) {
+      return item.cycle === 'year' ? item.amount / 12 : item.amount;
+    }
+    function summarize(list) {
+      var monthly = 0;
+      var saveMonthly = 0;
+      var counts = { keep: 0, review: 0, cancel: 0 };
+      list.forEach(function (it) {
+        var m = toMonthly(it);
+        monthly += m;
+        if (counts.hasOwnProperty(it.priority)) counts[it.priority] += 1;
+        if (it.priority === 'review' || it.priority === 'cancel') saveMonthly += m;
+      });
+      return {
+        count: list.length,
+        monthly: monthly,
+        annual: monthly * 12,
+        saveMonthly: saveMonthly,
+        saveAnnual: saveMonthly * 12,
+        counts: counts
+      };
+    }
+    function computeBreakEven(monthlyFee, annualFee) {
+      var normal = monthlyFee * 12;
+      var saving = normal - annualFee;
+      var discountRate = normal > 0 ? saving / normal * 100 : 0;
+      var months = monthlyFee > 0 ? annualFee / monthlyFee : NaN;
+      return {
+        monthlyFee: monthlyFee,
+        annualFee: annualFee,
+        annualNormal: normal,
+        saving12: saving,
+        discountRate: discountRate,
+        breakEvenMonths: months,
+        beneficial: saving > 0
+      };
+    }
+
+    function jsRound(x) { return Math.floor(x + 0.5); }
+    function won(n) { return nf.format(Math.round(n)) + '원'; }
+    function fmtNum1(x) { return (Math.round(x * 10) / 10).toLocaleString('ko-KR', { maximumFractionDigits: 1 }); }
+    function fmtPct1(x) { return fmtNum1(x) + '%'; }
+
+    /* ---------- 저장·불러오기 ---------- */
+    function newId() {
+      return 'it-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+    }
+    function makeItem(o) {
+      if (!o || typeof o !== 'object') return null;
+      var name = typeof o.name === 'string' ? o.name.trim() : '';
+      var amount = Number(o.amount);
+      if (!name || !Number.isFinite(amount) || amount <= 0 || amount > MAX_AMOUNT) return null;
+      var cycle = o.cycle === 'year' ? 'year' : 'month';
+      var priority = (o.priority === 'review' || o.priority === 'cancel') ? o.priority : 'keep';
+      var payDate = (typeof o.payDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o.payDate)) ? o.payDate : '';
+      var memo = typeof o.memo === 'string' ? o.memo.trim().slice(0, 120) : '';
+      var id = (typeof o.id === 'string' && o.id) ? o.id : newId();
+      return { id: id, name: name.slice(0, 60), amount: amount, cycle: cycle, payDate: payDate, priority: priority, memo: memo };
+    }
+    function sanitizeList(arr) {
+      if (!Array.isArray(arr)) return [];
+      var out = [];
+      var seen = {};
+      arr.forEach(function (o) {
+        var it = makeItem(o);
+        if (!it) return;
+        if (seen[it.id]) it.id = newId();
+        seen[it.id] = true;
+        out.push(it);
+      });
+      return out;
+    }
+
+    function loadItems() {
+      try {
+        var raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { list: [], available: true };
+        return { list: sanitizeList(JSON.parse(raw)), available: true };
+      } catch (e) {
+        return { list: [], available: false };
+      }
+    }
+    function saveItems() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        if (timer) clearTimeout(timer);
+        saveStatus.textContent = '이 브라우저에 저장되었습니다. (서버 전송 없음)';
+        timer = setTimeout(function () { saveStatus.textContent = ''; }, 3000);
+      } catch (e) {
+        saveStatus.textContent = '이 브라우저에서 저장소를 사용할 수 없어 새로고침하면 목록이 사라집니다.';
+      }
+    }
+
+    /* ---------- 렌더 ---------- */
+    function renderSummary() {
+      var s = summarize(items);
+      stat.monthly.textContent = won(s.monthly);
+      stat.annual.textContent = won(s.annual);
+      stat.saveMonthly.textContent = won(s.saveMonthly);
+      stat.saveAnnual.textContent = won(s.saveAnnual);
+      stat.count.textContent = '등록된 항목 ' + s.count + '개 · 유지 ' + s.counts.keep + ' · 검토 ' + s.counts.review + ' · 해지 예정 ' + s.counts.cancel;
+    }
+
+    function renderList() {
+      listEl.textContent = '';
+      listEmpty.hidden = items.length !== 0;
+
+      items.forEach(function (it) {
+        var li = document.createElement('li');
+        li.className = 'sub-item';
+
+        var head = document.createElement('div');
+        head.className = 'sub-head';
+        var nameP = document.createElement('p');
+        nameP.className = 'sub-name';
+        nameP.textContent = it.name;
+        var amountP = document.createElement('p');
+        amountP.className = 'sub-amount';
+        amountP.textContent = won(it.amount) + '/' + CYCLE_LABELS[it.cycle];
+        head.appendChild(nameP);
+        head.appendChild(amountP);
+        li.appendChild(head);
+
+        var meta = document.createElement('p');
+        meta.className = 'sub-meta';
+        var badge = document.createElement('span');
+        badge.className = 'badge badge-' + it.priority;
+        badge.textContent = PRIORITY_LABELS[it.priority];
+        meta.appendChild(badge);
+        var monthlySpan = document.createElement('span');
+        monthlySpan.textContent = '월 환산 ' + won(toMonthly(it));
+        meta.appendChild(monthlySpan);
+        var periodicSpan = document.createElement('span');
+        periodicSpan.textContent = '연 환산 ' + won(toMonthly(it) * 12);
+        meta.appendChild(periodicSpan);
+        if (it.payDate) {
+          var dateSpan = document.createElement('span');
+          dateSpan.textContent = '결제일 ' + it.payDate;
+          meta.appendChild(dateSpan);
+        }
+        li.appendChild(meta);
+
+        if (it.memo) {
+          var memoP = document.createElement('p');
+          memoP.className = 'sub-memo';
+          memoP.textContent = it.memo;
+          li.appendChild(memoP);
+        }
+
+        var actions = document.createElement('div');
+        actions.className = 'sub-actions';
+        var editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'btn btn-secondary btn-sm';
+        editBtn.textContent = '수정';
+        editBtn.setAttribute('data-action', 'edit');
+        editBtn.setAttribute('data-id', it.id);
+        var delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn btn-danger btn-sm';
+        delBtn.textContent = '삭제';
+        delBtn.setAttribute('data-action', 'delete');
+        delBtn.setAttribute('data-id', it.id);
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+        li.appendChild(actions);
+
+        listEl.appendChild(li);
+      });
+    }
+
+    function renderAll() {
+      renderSummary();
+      renderList();
+    }
+
+    /* ---------- 폼 ---------- */
+    function setFormStatus(msg) { formStatus.textContent = msg; }
+    function resetForm() {
+      editingId = null;
+      form.reset();
+      cycleEl.value = 'month';
+      priorityEl.value = 'keep';
+      submitBtn.textContent = '항목 추가';
+      cancelEditBtn.hidden = true;
+    }
+    function startEdit(id) {
+      var target = null;
+      items.forEach(function (it) { if (it.id === id) target = it; });
+      if (!target) return;
+      editingId = id;
+      nameEl.value = target.name;
+      amountEl.value = String(target.amount);
+      cycleEl.value = target.cycle;
+      payDateEl.value = target.payDate;
+      priorityEl.value = target.priority;
+      memoEl.value = target.memo;
+      submitBtn.textContent = '수정 저장';
+      cancelEditBtn.hidden = false;
+      setFormStatus('"' + target.name + '" 항목을 수정하고 있습니다.');
+      if (form.scrollIntoView) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      nameEl.focus();
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = nameEl.value.trim();
+      var amount = Number(amountEl.value);
+      if (!name) {
+        setFormStatus('이름을 입력해 주세요.');
+        nameEl.focus();
+        return;
+      }
+      if (!Number.isFinite(amount) || amount <= 0 || amount > MAX_AMOUNT) {
+        setFormStatus('금액은 0원 초과로 입력해 주세요.');
+        amountEl.focus();
+        return;
+      }
+      var data = {
+        name: name,
+        amount: amount,
+        cycle: cycleEl.value === 'year' ? 'year' : 'month',
+        payDate: payDateEl.value || '',
+        priority: (priorityEl.value === 'review' || priorityEl.value === 'cancel') ? priorityEl.value : 'keep',
+        memo: memoEl.value.trim()
+      };
+
+      if (editingId) {
+        items = items.map(function (it) {
+          if (it.id !== editingId) return it;
+          var updated = makeItem({
+            id: it.id, name: data.name, amount: data.amount, cycle: data.cycle,
+            payDate: data.payDate, priority: data.priority, memo: data.memo
+          });
+          return updated || it;
+        });
+        setFormStatus('"' + data.name + '" 항목을 수정했습니다.');
+      } else {
+        var created = makeItem(data);
+        if (created) items.push(created);
+        setFormStatus('"' + data.name + '" 항목을 추가했습니다.');
+      }
+      resetForm();
+      saveItems();
+      renderAll();
+    });
+
+    cancelEditBtn.addEventListener('click', function () {
+      resetForm();
+      setFormStatus('수정을 취소했습니다.');
+    });
+
+    listEl.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('button[data-action]') : null;
+      if (!btn) return;
+      var id = btn.getAttribute('data-id');
+      var action = btn.getAttribute('data-action');
+      if (action === 'edit') {
+        startEdit(id);
+      } else if (action === 'delete') {
+        var target = null;
+        items.forEach(function (it) { if (it.id === id) target = it; });
+        if (!target) return;
+        if (!window.confirm('"' + target.name + '" 항목을 삭제할까요?')) return;
+        items = items.filter(function (it) { return it.id !== id; });
+        if (editingId === id) resetForm();
+        saveItems();
+        renderAll();
+        setFormStatus('"' + target.name + '" 항목을 삭제했습니다.');
+      }
+    });
+
+    /* ---------- 샘플·전체 삭제 ---------- */
+    sampleBtn.addEventListener('click', function () {
+      if (items.length && !window.confirm('기존 ' + items.length + '개 항목을 샘플 항목 6개로 바꿀까요?')) return;
+      items = sanitizeList(SAMPLE_ITEMS);
+      resetForm();
+      saveItems();
+      renderAll();
+      setFormStatus('샘플 항목 6개를 채웠습니다. 필요 없으면 수정하거나 삭제하세요.');
+    });
+
+    clearAllBtn.addEventListener('click', function () {
+      if (!items.length) {
+        setFormStatus('지울 항목이 없습니다.');
+        return;
+      }
+      if (!window.confirm('저장된 구독 항목 ' + items.length + '개를 모두 지울까요?')) return;
+      items = [];
+      resetForm();
+      saveItems();
+      renderAll();
+      setFormStatus('모든 항목을 지웠습니다.');
+    });
+
+    /* ---------- JSON 내보내기·불러오기 ---------- */
+    function buildExportJson() {
+      return JSON.stringify({
+        app: '실무 도구함 구독 점검표',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        items: items
+      }, null, 2);
+    }
+    function dateStamp() {
+      var d = new Date();
+      var mm = String(d.getMonth() + 1);
+      var dd = String(d.getDate());
+      if (mm.length < 2) mm = '0' + mm;
+      if (dd.length < 2) dd = '0' + dd;
+      return d.getFullYear() + mm + dd;
+    }
+    exportBtn.addEventListener('click', function () {
+      var json = buildExportJson();
+      jsonText.value = json;
+      var ok = false;
+      try {
+        var blob = new Blob([json], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'subscriptions-' + dateStamp() + '.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        ok = true;
+      } catch (e) {
+        ok = false;
+      }
+      setJsonStatus(ok
+        ? 'JSON 파일을 내려받았습니다. 파일이 저장되지 않으면 아래 텍스트를 복사해 보관하세요. (항목 ' + items.length + '개)'
+        : '파일 내려받기가 지원되지 않아 아래 텍스트 영역에 JSON을 채웠습니다. 복사해서 보관하세요.');
+    });
+
+    function setJsonStatus(msg) { jsonStatus.textContent = msg; }
+
+    function loadFromJsonText(text) {
+      var parsed;
+      try {
+        parsed = JSON.parse(text);
+      } catch (e) {
+        setJsonStatus('JSON 형식이 올바르지 않습니다. 다시 확인해 주세요.');
+        return false;
+      }
+      var arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.items) ? parsed.items : null);
+      if (!arr) {
+        setJsonStatus('items 배열을 찾을 수 없습니다. 내보내기 형식의 JSON인지 확인해 주세요.');
+        return false;
+      }
+      var list = sanitizeList(arr);
+      if (arr.length > 0 && list.length === 0) {
+        setJsonStatus('불러올 수 있는 항목이 없습니다. 이름과 0보다 큰 금액이 있는지 확인해 주세요.');
+        return false;
+      }
+      if (items.length && !window.confirm('기존 ' + items.length + '개 항목을 불러온 ' + list.length + '개 항목으로 바꿀까요?')) {
+        return false;
+      }
+      items = list;
+      resetForm();
+      saveItems();
+      renderAll();
+      setJsonStatus(list.length + '개 항목을 불러왔습니다. (기존 목록 대체)');
+      setFormStatus(list.length + '개 항목을 불러왔습니다.');
+      return true;
+    }
+
+    importLabel.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        importFile.click();
+      }
+    });
+    importFile.addEventListener('change', function () {
+      var file = importFile.files && importFile.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        loadFromJsonText(String(reader.result));
+        importFile.value = '';
+      };
+      reader.onerror = function () {
+        setJsonStatus('파일을 읽지 못했습니다.');
+        importFile.value = '';
+      };
+      reader.readAsText(file, 'utf-8');
+    });
+
+    copyJsonBtn.addEventListener('click', function () {
+      var text = jsonText.value || buildExportJson();
+      jsonText.value = text;
+      var done = function (ok) { setJsonStatus(ok ? 'JSON 텍스트를 복사했습니다.' : '복사가 차단되었습니다. 텍스트를 직접 선택해 복사해 주세요.'); };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(jsonText)); });
+      } else {
+        done(fallbackCopy(jsonText));
+      }
+    });
+
+    loadJsonTextBtn.addEventListener('click', function () {
+      var text = jsonText.value.trim();
+      if (!text) {
+        setJsonStatus('먼저 JSON 텍스트를 붙여넣어 주세요.');
+        return;
+      }
+      loadFromJsonText(text);
+    });
+
+    function fallbackCopy(el) {
+      try {
+        el.focus();
+        el.select();
+        var ok = document.execCommand('copy');
+        return !!ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    /* ---------- 손익분기 ---------- */
+    function setBeAlert(kind, title, text) {
+      beAlert.className = 'alert alert-' + kind;
+      beAlert.textContent = '';
+      var strong = document.createElement('strong');
+      strong.textContent = title + ' ';
+      beAlert.appendChild(strong);
+      beAlert.appendChild(document.createTextNode(text));
+    }
+    function clearBeAlert() {
+      beAlert.className = 'alert';
+      beAlert.textContent = '';
+    }
+    function renderBreakEven() {
+      var m = Number(beMonthly.value);
+      var a = Number(beAnnual.value);
+      if (!Number.isFinite(m) || m <= 0 || !Number.isFinite(a) || a < 0) {
+        setBeAlert('warn', '입력값 확인', '월간 요금은 0원 초과, 연간 요금은 0원 이상으로 입력해 주세요.');
+        beOut.months.textContent = '—';
+        beOut.note.textContent = '입력값을 확인해 주세요.';
+        beOut.normal.textContent = '—';
+        beOut.annual.textContent = '—';
+        beOut.discount.textContent = '—';
+        beOut.saving.textContent = '—';
+        return;
+      }
+      clearBeAlert();
+      var r = computeBreakEven(m, a);
+      beOut.months.textContent = fmtNum1(r.breakEvenMonths) + '개월';
+      if (r.saving12 > 0) {
+        beOut.note.textContent = '연간 요금이 월간 요금 ' + fmtNum1(r.breakEvenMonths) + '개월분과 같습니다. ' + fmtNum1(r.breakEvenMonths) + '개월을 넘겨 사용하면 연간 결제가 이득입니다.';
+      } else if (r.saving12 === 0) {
+        beOut.note.textContent = '연간 요금이 월간 요금 12개월분과 같아 연간 결제로 아끼는 금액이 없습니다.';
+      } else {
+        beOut.note.textContent = '연간 요금이 월간 요금 12개월분보다 ' + won(-r.saving12) + ' 비쌉니다. 연간 결제가 오히려 손해입니다.';
+      }
+      beOut.normal.textContent = won(r.annualNormal);
+      beOut.annual.textContent = won(r.annualFee);
+      if (r.discountRate >= 0) {
+        beOut.discount.textContent = fmtPct1(r.discountRate) + ' 할인';
+      } else {
+        beOut.discount.textContent = fmtPct1(-r.discountRate) + ' 더 비쌈';
+      }
+      beOut.saving.textContent = r.saving12 >= 0 ? won(r.saving12) : '-' + won(-r.saving12);
+    }
+
+    [beMonthly, beAnnual].forEach(function (el) {
+      el.addEventListener('input', renderBreakEven);
+      el.addEventListener('change', renderBreakEven);
+    });
+
+    /* ---------- 초기화 ---------- */
+    var loaded = loadItems();
+    items = loaded.list;
+    if (!loaded.available) {
+      saveStatus.textContent = '이 브라우저에서 localStorage를 사용할 수 없어 저장이 제한될 수 있습니다.';
+    }
+    renderAll();
+    renderBreakEven();
+  })();
+  </script>
+</body>
+</html>
