@@ -1,1 +1,761 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>퇴직금·미사용 연차수당 간이 계산기 | 실무 도구함</title>
+  <meta name="description" content="입사일·퇴사일과 최근 3개월 임금으로 퇴직금을 간이 추정하고, 월 통상임금 또는 시급·1일 소정근로시간으로 미사용 연차수당을 계산하는 무료 계산기입니다. 세금·수당 제외 참고용 추정치입니다.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chaengrrr.github.io/severance-calc/">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="실무 도구함">
+  <meta property="og:title" content="퇴직금·미사용 연차수당 간이 계산기 | 실무 도구함">
+  <meta property="og:description" content="재직일수와 최근 3개월 임금으로 퇴직금을, 통상임금으로 미사용 연차수당을 간이 추정하는 무료 계산기.">
+  <meta property="og:url" content="https://chaengrrr.github.io/severance-calc/">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="퇴직금·미사용 연차수당 간이 계산기">
+  <meta name="twitter:description" content="퇴직금과 미사용 연차수당을 간이 추정하는 무료 계산기">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f4ed8'/%3E%3Ctext x='50' y='72' font-size='58' font-weight='700' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif'%3ET%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/common.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "퇴직금·미사용 연차수당 간이 계산기",
+    "url": "https://chaengrrr.github.io/severance-calc/",
+    "description": "입사일·퇴사일과 최근 3개월 임금으로 퇴직금을 간이 추정하고 월 통상임금 또는 시급으로 미사용 연차수당을 계산하는 무료 참고용 계산기",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "퇴직금 지급 대상은 누구인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "근로자퇴직급여 보장법에 따라 1년 이상 계속근로한 근로자(4주를 평균하여 1주 소정근로시간이 15시간 미만인 근로자 제외)가 퇴직금 지급 대상입니다. 이 계산기는 재직일수가 365일 미만이면 지급 대상이 아니라고 안내합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "1일 평균임금은 어떻게 계산하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "근로기준법 제2조 제1항 제6호에 따라 퇴직일 이전 3개월 동안 지급된 임금 총액을 그 기간의 총일수로 나눈 금액입니다. 이 계산기는 퇴사일 기준 직전 3개월의 달력 일수(보통 89~92일)를 분모로 사용합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "미사용 연차수당은 어떻게 계산하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1일 통상임금 × 미사용 연차 일수로 계산합니다. 월 통상임금을 입력하면 시간급 통상임금 = 월 통상임금 ÷ 209시간(주 40시간·주휴 8시간 기준), 1일 통상임금 = 시간급 × 8시간으로 환산하며, 시급을 입력하면 1일 통상임금 = 시급 × 1일 소정근로시간으로 계산합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "계산 결과가 실제 수령액과 같은가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아니요. 이 계산기는 세금과 각종 수당, 상여금·연차수당 포함 여부 등을 반영하지 않은 참고용 간이 추정치입니다. 실제 퇴직금·연차수당은 회사의 임금 구성과 근로계약, 취업규칙에 따라 달라질 수 있습니다."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
 
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">🧰</span> 실무 도구함</a>
+      <a class="topbar-link" href="../index.html">← 도구함 홈으로</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="hero-badge">급여·정산 · 퇴직·연차 · 무료</p>
+      <h1>퇴직금·미사용 연차수당 간이 계산기</h1>
+      <p class="hero-lead">입사일·퇴사일과 최근 3개월 임금으로 퇴직금을 간이 추정하고, 월 통상임금 또는 시급으로 미사용 연차수당을 계산합니다. 입력값은 브라우저에서만 계산되며 서버로 전송되지 않습니다.</p>
+      <ul class="hero-facts" aria-label="계산기 요약">
+        <li><span>탭 구성</span><strong>퇴직금 · 연차수당</strong></li>
+        <li><span>퇴직금 기준</span><strong>재직 365일 이상</strong></li>
+        <li><span>결과 성격</span><strong>참고용 간이 추정</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <main class="wrap" id="main">
+    <noscript>
+      <p class="alert alert-warn">이 계산기는 JavaScript를 사용합니다. 브라우저에서 JavaScript를 허용해 주세요. 계산 공식과 법적 근거는 아래 설명 섹션에서 확인할 수 있습니다.</p>
+    </noscript>
+
+    <div class="tabs" role="tablist" aria-label="계산 종류">
+      <button type="button" class="tab is-active" id="tab-sev" role="tab" aria-selected="true" aria-controls="panel-sev">① 퇴직금 간이 계산</button>
+      <button type="button" class="tab" id="tab-leave" role="tab" aria-selected="false" aria-controls="panel-leave" tabindex="-1">② 미사용 연차수당 간이 계산</button>
+    </div>
+
+    <!-- ① 퇴직금 -->
+    <div class="calc-layout" id="panel-sev" role="tabpanel" aria-labelledby="tab-sev">
+      <section class="card" aria-labelledby="sev-input-heading">
+        <h2 class="card-title" id="sev-input-heading">퇴직금 조건 입력</h2>
+
+        <div class="fields">
+          <div class="field">
+            <label for="hire-date">입사일</label>
+            <div class="input-wrap">
+              <input id="hire-date" name="hireDate" type="date" value="2025-01-01" autocomplete="off">
+            </div>
+          </div>
+          <div class="field">
+            <label for="leave-date">퇴사일</label>
+            <div class="input-wrap">
+              <input id="leave-date" name="leaveDate" type="date" value="2026-12-27" autocomplete="off">
+            </div>
+            <button type="button" class="inline-btn" id="today-leave">오늘 날짜로</button>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <p class="field-label" style="margin: 0 0 8px;">임금 입력 방식</p>
+          <div class="radio-row" role="radiogroup" aria-label="임금 입력 방식">
+            <label class="radio-pill">
+              <input type="radio" name="sevMode" value="monthly" checked>
+              <span>월 급여 입력</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="sevMode" value="three">
+              <span>최근 3개월 임금 총액 입력</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="fields" style="margin-top: 12px;">
+          <div class="field field-wide" id="field-sev-monthly">
+            <label for="sev-monthly">월 급여 (세전, 원)</label>
+            <div class="input-wrap">
+              <input id="sev-monthly" name="sevMonthly" type="number" inputmode="numeric" min="0" max="1000000000000" step="1" value="2500000" autocomplete="off">
+              <span class="unit" aria-hidden="true">원</span>
+            </div>
+            <p class="field-hint">3개월 임금 총액 = 월 급여 × 3으로 간주합니다.</p>
+          </div>
+          <div class="field field-wide" id="field-sev-three" hidden>
+            <label for="sev-three">최근 3개월 임금 총액 (세전, 원)</label>
+            <div class="input-wrap">
+              <input id="sev-three" name="sevThree" type="number" inputmode="numeric" min="0" max="1000000000000" step="1" value="7500000" autocomplete="off">
+              <span class="unit" aria-hidden="true">원</span>
+            </div>
+            <p class="field-hint">퇴사일 이전 3개월 동안 지급된 임금(기본급·각종 수당 등)의 총액을 입력합니다.</p>
+          </div>
+        </div>
+
+        <p class="calc-note small" style="margin-top: 14px;">예시 값이 미리 채워져 있습니다. 본인 조건으로 바꿔 보세요. 재직일수는 퇴사일에서 입사일을 뺀 날짜 차이(일수)로 계산합니다.</p>
+      </section>
+
+      <section class="card result" aria-labelledby="sev-result-heading">
+        <h2 class="card-title" id="sev-result-heading">퇴직금 간이 추정 결과</h2>
+
+        <div id="sev-alert" class="alert" role="status" aria-live="polite"></div>
+
+        <div class="hero-number">
+          <p class="hero-label">예상 퇴직금 (간이 추정)</p>
+          <p class="hero-value" id="sev-hero-value">—</p>
+          <p class="hero-sub" id="sev-hero-sub">—</p>
+        </div>
+
+        <dl class="rows">
+          <div class="row"><dt>재직일수</dt><dd id="sev-days">—</dd></div>
+          <div class="row"><dt>재직기간 (년 환산)</dt><dd id="sev-years">—</dd></div>
+          <div class="row"><dt>최근 3개월 임금 총액</dt><dd id="sev-total">—</dd></div>
+          <div class="row"><dt>최근 3개월 총일수</dt><dd id="sev-period">—</dd></div>
+          <div class="row"><dt>1일 평균임금</dt><dd id="sev-daily">—</dd></div>
+          <div class="row row-strong"><dt>예상 퇴직금</dt><dd id="sev-result">—</dd></div>
+        </dl>
+
+        <p class="calc-note" id="sev-note"></p>
+        <p class="calc-note small">세금·수당을 제외한 참고용 간이 추정치입니다. 실제 퇴직금은 임금 구성(상여금·연차수당 포함 여부 등)과 근로계약·취업규칙에 따라 달라질 수 있습니다.</p>
+      </section>
+    </div>
+
+    <!-- ② 연차수당 -->
+    <div class="calc-layout" id="panel-leave" role="tabpanel" aria-labelledby="tab-leave" hidden>
+      <section class="card" aria-labelledby="leave-input-heading">
+        <h2 class="card-title" id="leave-input-heading">연차수당 조건 입력</h2>
+
+        <p class="field-label" style="margin: 0 0 8px;">임금 입력 방식</p>
+        <div class="radio-row" role="radiogroup" aria-label="통상임금 입력 방식">
+          <label class="radio-pill">
+            <input type="radio" name="leaveMode" value="monthly" checked>
+            <span>월 통상임금 입력</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="leaveMode" value="hourly">
+            <span>시급 입력</span>
+          </label>
+        </div>
+
+        <div class="fields" style="margin-top: 12px;">
+          <div class="field field-wide" id="field-leave-monthly">
+            <label for="leave-monthly">월 통상임금 (세전, 원)</label>
+            <div class="input-wrap">
+              <input id="leave-monthly" name="leaveMonthly" type="number" inputmode="numeric" min="0" max="1000000000000" step="1" value="2500000" autocomplete="off">
+              <span class="unit" aria-hidden="true">원</span>
+            </div>
+            <p class="field-hint">주 40시간·1일 8시간 기준 209시간으로 환산합니다. (시간급 = 월 통상임금 ÷ 209, 1일 = 시간급 × 8)</p>
+          </div>
+          <div class="field" id="field-leave-hourly" hidden>
+            <label for="leave-hourly">시급 (통상임금)</label>
+            <div class="input-wrap">
+              <input id="leave-hourly" name="leaveHourly" type="number" inputmode="numeric" min="0" max="10000000" step="1" value="10700" autocomplete="off">
+              <span class="unit" aria-hidden="true">원</span>
+            </div>
+          </div>
+          <div class="field" id="field-leave-daily-hours" hidden>
+            <label for="leave-daily-hours">1일 소정근로시간</label>
+            <div class="input-wrap">
+              <input id="leave-daily-hours" name="leaveDailyHours" type="number" inputmode="decimal" min="0.5" max="24" step="0.5" value="8" autocomplete="off">
+              <span class="unit" aria-hidden="true">시간</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="leave-unused">미사용 연차 일수</label>
+            <div class="input-wrap">
+              <input id="leave-unused" name="leaveUnused" type="number" inputmode="decimal" min="0" max="365" step="0.5" value="5" autocomplete="off">
+              <span class="unit" aria-hidden="true">일</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="calc-note small" style="margin-top: 14px;">예시 값이 미리 채워져 있습니다. 반차 등으로 0.5일 단위가 필요하면 소수점으로 입력하세요.</p>
+      </section>
+
+      <section class="card result" aria-labelledby="leave-result-heading">
+        <h2 class="card-title" id="leave-result-heading">연차수당 간이 추정 결과</h2>
+
+        <div id="leave-alert" class="alert" role="status" aria-live="polite"></div>
+
+        <div class="hero-number">
+          <p class="hero-label">예상 미사용 연차수당 (간이 추정)</p>
+          <p class="hero-value" id="leave-hero-value">—</p>
+          <p class="hero-sub" id="leave-hero-sub">—</p>
+        </div>
+
+        <dl class="rows">
+          <div class="row"><dt>시간급 통상임금</dt><dd id="leave-hourly-out">—</dd></div>
+          <div class="row"><dt>1일 통상임금</dt><dd id="leave-daily-out">—</dd></div>
+          <div class="row"><dt>미사용 연차 일수</dt><dd id="leave-unused-out">—</dd></div>
+          <div class="row row-strong"><dt>예상 연차수당</dt><dd id="leave-result">—</dd></div>
+        </dl>
+
+        <p class="calc-note" id="leave-note"></p>
+        <p class="calc-note small">세금을 제외한 참고용 간이 추정치입니다. 미사용 연차수당은 회사의 취업규칙, 연차 사용촉진제도, 발생일 기준 사용기한에 따라 달라질 수 있습니다.</p>
+      </section>
+    </div>
+
+    <section class="card prose" aria-labelledby="formula-heading" style="margin-top: 16px;">
+      <h2 id="formula-heading">계산 공식과 간이 가정</h2>
+      <h3>① 퇴직금 간이 계산</h3>
+      <ol class="steps">
+        <li><strong>재직일수</strong> = 퇴사일 − 입사일 (날짜 차이, 일수)</li>
+        <li><strong>지급 대상</strong> = 재직일수 365일 이상(1년 이상 계속근로). 365일 미만이면 지급 대상이 아니라고 안내합니다.</li>
+        <li><strong>1일 평균임금</strong> = 최근 3개월 임금 총액 ÷ 최근 3개월 총일수 <span class="muted">(퇴사일 기준 직전 3개월의 달력 일수, 보통 89~92일)</span></li>
+        <li><strong>예상 퇴직금</strong> = 1일 평균임금 × 30일 × 재직일수 ÷ 365 <span class="muted">(원 단위 반올림)</span></li>
+      </ol>
+      <ul class="fine">
+        <li>월 급여로 입력하면 최근 3개월 임금 총액을 <strong>월 급여 × 3</strong>으로 간주합니다.</li>
+        <li>최근 3개월 평균임금에는 기본급뿐 아니라 정기적으로 지급된 각종 수당·상여금 등이 포함될 수 있습니다. 이 계산기는 입력한 금액만 반영합니다.</li>
+        <li>4주를 평균하여 1주 소정근로시간이 15시간 미만인 근로자는 퇴직금 지급 대상에서 제외되지만, 이 계산기는 근로시간을 따로 입력받지 않아 1년 이상 재직만으로 지급 대상을 판정합니다.</li>
+      </ul>
+
+      <h3>② 미사용 연차수당 간이 계산</h3>
+      <ol class="steps">
+        <li><strong>월 통상임금 입력 시:</strong> 시간급 통상임금 = 월 통상임금 ÷ 209시간, 1일 통상임금 = 시간급 통상임금 × 8시간</li>
+        <li><strong>시급 입력 시:</strong> 1일 통상임금 = 시급 × 1일 소정근로시간</li>
+        <li><strong>예상 연차수당</strong> = 1일 통상임금 × 미사용 연차 일수 <span class="muted">(원 단위 반올림)</span></li>
+      </ol>
+      <ul class="fine">
+        <li>209시간은 주 40시간·1일 8시간 근로자의 월 환산 기준시간(주당 유급주휴 8시간 포함)입니다.</li>
+        <li>통상임금에 어떤 수당이 포함되는지는 회사·판례에 따라 다를 수 있습니다. 이 계산기는 입력한 금액을 1일 통상임금으로 환산한 참고용 추정치입니다.</li>
+      </ul>
+    </section>
+
+    <section class="card prose" aria-labelledby="examples-heading">
+      <h2 id="examples-heading">계산 예시</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">퇴직금·연차수당 계산 예시</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">입력</th><th scope="col">결과</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">퇴직금 (1년)</th>
+              <td>입사 2025-01-01 · 퇴사 2026-01-01(365일) · 월 급여 2,500,000원</td>
+              <td>3개월 92일 · 1일 평균임금 약 81,522원 · <strong>예상 퇴직금 2,445,652원</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">퇴직금 (1년 미만)</th>
+              <td>입사 2026-01-01 · 퇴사 2026-06-30(180일) · 월 급여 2,500,000원</td>
+              <td>재직일수 180일(365일 미만) → <strong>지급 대상 아님</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">연차수당 (월 통상임금)</th>
+              <td>월 통상임금 2,236,300원 · 미사용 5일</td>
+              <td>시간급 10,700원 · 1일 85,600원 · <strong>예상 연차수당 428,000원</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">연차수당 (시급)</th>
+              <td>시급 10,000원 · 1일 8시간 · 미사용 3.5일</td>
+              <td>1일 80,000원 · <strong>예상 연차수당 280,000원</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">예시는 위 공식에 따른 참고용 계산 결과입니다.</p>
+    </section>
+
+    <section class="card prose" aria-labelledby="legal-heading">
+      <h2 id="legal-heading">법적 근거 요약</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">퇴직금·연차수당 관련 법적 근거 요약</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">법령·조문</th><th scope="col">내용 요약</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">퇴직급여 제도</th>
+              <td>근로자퇴직급여 보장법 제4조</td>
+              <td>사업주는 1년 이상 계속근로한 근로자(4주 평균 1주 소정근로시간 15시간 미만 제외)에게 퇴직급여 제도를 설정해야 합니다.</td>
+            </tr>
+            <tr>
+              <th scope="row">퇴직금 수준</th>
+              <td>근로자퇴직급여 보장법 제8조</td>
+              <td>퇴직금은 계속근로기간 1년에 대하여 30일분 이상의 평균임금으로 합니다.</td>
+            </tr>
+            <tr>
+              <th scope="row">퇴직금 지급 기한</th>
+              <td>근로자퇴직급여 보장법 제9조</td>
+              <td>퇴직금은 근로자가 퇴직한 날부터 14일 이내에 지급하는 것이 원칙입니다(특별한 사정이 있으면 당사자 합의로 연장 가능).</td>
+            </tr>
+            <tr>
+              <th scope="row">평균임금 정의</th>
+              <td>근로기준법 제2조 제1항 제6호</td>
+              <td>평균임금은 산정 사유가 발생한 날 이전 3개월 동안 지급된 임금의 총액을 그 기간의 총일수로 나눈 금액입니다.</td>
+            </tr>
+            <tr>
+              <th scope="row">연차 유급휴가</th>
+              <td>근로기준법 제60조</td>
+              <td>1년간 80% 이상 출근한 근로자에게 15일 이상의 유급휴가를 주어야 하는 등 연차 유급휴가 발생 기준을 정하고 있습니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-line">법령 원문은 <a href="https://www.law.go.kr/" target="_blank" rel="noopener noreferrer">국가법령정보센터</a>에서 확인할 수 있고, 노동 관련 상담·안내는 <a href="https://www.moel.go.kr/" target="_blank" rel="noopener noreferrer">고용노동부</a>에서 확인할 수 있습니다.</p>
+      <p class="muted small">위 요약은 이해를 돕기 위한 일반적인 정리이며 법률 자문이 아닙니다. 개별 사안은 전문가나 고용노동부에 확인해 주세요. 최종 확인: 2026년 12월 27일.</p>
+    </section>
+
+    <section class="card prose" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">자주 묻는 질문</h2>
+      <details>
+        <summary>퇴직금 지급 대상은 누구인가요?</summary>
+        <p>근로자퇴직급여 보장법에 따라 <strong>1년 이상 계속근로한 근로자</strong>(4주를 평균하여 1주 소정근로시간이 15시간 미만인 근로자 제외)가 퇴직금 지급 대상입니다. 이 계산기는 재직일수가 365일 미만이면 지급 대상이 아니라고 안내합니다.</p>
+      </details>
+      <details>
+        <summary>1일 평균임금은 어떻게 계산하나요?</summary>
+        <p>근로기준법 제2조 제1항 제6호에 따라 퇴직일 이전 3개월 동안 지급된 임금 총액을 그 기간의 총일수로 나눈 금액입니다. 이 계산기는 퇴사일 기준 직전 3개월의 달력 일수(보통 89~92일)를 분모로 사용합니다.</p>
+      </details>
+      <details>
+        <summary>미사용 연차수당은 어떻게 계산하나요?</summary>
+        <p><strong>1일 통상임금 × 미사용 연차 일수</strong>로 계산합니다. 월 통상임금을 입력하면 시간급 통상임금 = 월 통상임금 ÷ 209시간(주 40시간·주휴 8시간 기준), 1일 통상임금 = 시간급 × 8시간으로 환산하며, 시급을 입력하면 1일 통상임금 = 시급 × 1일 소정근로시간으로 계산합니다.</p>
+      </details>
+      <details>
+        <summary>재직일수는 어떻게 세나요?</summary>
+        <p>이 계산기는 퇴사일에서 입사일을 뺀 날짜 차이(일수)를 재직일수로 셉니다. 예를 들어 2025-01-01 입사, 2026-01-01 퇴사이면 365일입니다. 실제 계속근로기간 산정은 입퇴사 시각·휴직 기간 등에 따라 달라질 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>계산 결과가 실제 수령액과 같은가요?</summary>
+        <p>아니요. 이 계산기는 세금과 각종 수당, 상여금·연차수당 포함 여부 등을 반영하지 않은 <strong>참고용 간이 추정치</strong>입니다. 실제 퇴직금·연차수당은 회사의 임금 구성과 근로계약, 취업규칙에 따라 달라질 수 있으므로 사업주·노무 전문가·고용노동부를 통해 확인해 주세요.</p>
+      </details>
+    </section>
+
+    <section class="card prose" aria-labelledby="related-heading">
+      <h2 id="related-heading">실무 도구함의 다른 도구</h2>
+      <ul class="links">
+        <li><a href="../wage/index.html">2027 최저임금 계산기</a> — 시급·주휴수당·월 예상 급여와 3.3% 원천징수 실수령액 계산</li>
+        <li><a href="../fee-calc/index.html">플랫폼 판매 수수료·실수령 역산 계산기</a> — 판매가 정산과 목표 실수령액 역산</li>
+        <li><a href="../text-checker/index.html">글자수·바이트·크몽/블로그 문구 점검기</a> — 글자수·바이트 측정과 문구 점검</li>
+      </ul>
+      <p class="muted small"><a href="../index.html">도구함 전체 보기 →</a></p>
+    </section>
+
+    <p class="disclaimer" style="margin-bottom: 16px;"><strong>면책 안내:</strong> 이 계산기의 결과는 세금·수당을 제외한 <strong>참고용 간이 추정치</strong>이며 법률·세무·노무 자문이 아닙니다. 실제 퇴직금·연차수당은 근로계약, 임금 구성, 취업규칙 등에 따라 달라질 수 있습니다.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-links"><a href="../index.html">도구함 홈</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../sitemap.xml">sitemap.xml</a></p>
+      <p class="small">실무 도구함 · 입력값은 브라우저에서만 계산되며 서버로 전송되지 않습니다.</p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var MIN_SERVICE_DAYS = 365;
+    var MONTHLY_HOURS = 209;
+    var DAILY_HOURS_FOR_MONTHLY = 8;
+    var MAX_WAGE = 1000000000000;
+
+    var nf = new Intl.NumberFormat('ko-KR');
+
+    function parseNum(v) {
+      if (v === null || v === undefined) return NaN;
+      var s = String(v).trim();
+      if (s === '') return NaN;
+      var n = Number(s);
+      return Number.isFinite(n) ? n : NaN;
+    }
+    function jsRound(x) { return Math.floor(x + 0.5); }
+    function won(n) { return nf.format(Math.round(n)) + '원'; }
+    function won2(n) { return nf.format(Math.round(n * 100) / 100) + '원'; }
+    function fmt2(x) { return (Math.round(x * 100) / 100).toLocaleString('ko-KR', { maximumFractionDigits: 2 }); }
+
+    /* 날짜는 UTC 기준 '일(day)' 단위 정수로 다뤄 시간대·서머타임 영향을 없앱니다. */
+    function parseDateUTC(str) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str || '');
+      if (!m) return null;
+      var y = Number(m[1]);
+      var mo = Number(m[2]);
+      var d = Number(m[3]);
+      var t = Date.UTC(y, mo - 1, d);
+      var dt = new Date(t);
+      if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+      return t;
+    }
+    function dayNum(t) { return Math.round(t / 86400000); }
+    function addMonthsClamped(t, months) {
+      var dt = new Date(t);
+      var totalMonths = dt.getUTCFullYear() * 12 + dt.getUTCMonth() + months;
+      var y = Math.floor(totalMonths / 12);
+      var m = totalMonths - y * 12;
+      var lastDay = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+      var d = Math.min(dt.getUTCDate(), lastDay);
+      return Date.UTC(y, m, d);
+    }
+    function todayStr() {
+      var d = new Date();
+      var mm = String(d.getMonth() + 1);
+      var dd = String(d.getDate());
+      if (mm.length < 2) mm = '0' + mm;
+      if (dd.length < 2) dd = '0' + dd;
+      return d.getFullYear() + '-' + mm + '-' + dd;
+    }
+
+    function computeSeverance(hireStr, leaveStr, mode, monthlyWage, threeMonthTotal) {
+      var tHire = parseDateUTC(hireStr);
+      var tLeave = parseDateUTC(leaveStr);
+      if (tHire === null || tLeave === null) return { error: 'date' };
+      var serviceDays = dayNum(tLeave) - dayNum(tHire);
+      if (serviceDays <= 0) return { error: 'order', serviceDays: serviceDays };
+      var start = addMonthsClamped(tLeave, -3);
+      var periodDays = dayNum(tLeave) - dayNum(start);
+      var total = mode === 'monthly' ? monthlyWage * 3 : threeMonthTotal;
+      var dailyAvg = total / periodDays;
+      var eligible = serviceDays >= MIN_SERVICE_DAYS;
+      var severance = eligible ? jsRound(dailyAvg * 30 * serviceDays / 365) : 0;
+      return {
+        serviceDays: serviceDays,
+        periodDays: periodDays,
+        threeMonthTotal: total,
+        dailyAvg: dailyAvg,
+        eligible: eligible,
+        severance: severance,
+        years: serviceDays / 365,
+        periodStart: new Date(start).toISOString().slice(0, 10)
+      };
+    }
+
+    function computeLeave(mode, monthlyWage, hourlyWage, dailyHours, unusedDays) {
+      var hourly;
+      var daily;
+      if (mode === 'monthly') {
+        hourly = monthlyWage / MONTHLY_HOURS;
+        daily = hourly * DAILY_HOURS_FOR_MONTHLY;
+      } else {
+        hourly = hourlyWage;
+        daily = hourlyWage * dailyHours;
+      }
+      return {
+        hourly: hourly,
+        daily: daily,
+        unusedDays: unusedDays,
+        pay: jsRound(daily * unusedDays)
+      };
+    }
+
+    /* ---------- 탭 ---------- */
+    var tabSev = document.getElementById('tab-sev');
+    var tabLeave = document.getElementById('tab-leave');
+    var panelSev = document.getElementById('panel-sev');
+    var panelLeave = document.getElementById('panel-leave');
+
+    function selectTab(name) {
+      var isSev = name === 'sev';
+      tabSev.classList.toggle('is-active', isSev);
+      tabSev.setAttribute('aria-selected', isSev ? 'true' : 'false');
+      tabSev.setAttribute('tabindex', isSev ? '0' : '-1');
+      tabLeave.classList.toggle('is-active', !isSev);
+      tabLeave.setAttribute('aria-selected', isSev ? 'false' : 'true');
+      tabLeave.setAttribute('tabindex', isSev ? '-1' : '0');
+      panelSev.hidden = !isSev;
+      panelLeave.hidden = isSev;
+    }
+    tabSev.addEventListener('click', function () { selectTab('sev'); });
+    tabLeave.addEventListener('click', function () { selectTab('leave'); });
+    [tabSev, tabLeave].forEach(function (tab) {
+      tab.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          var target = tab === tabSev ? tabLeave : tabSev;
+          selectTab(target === tabSev ? 'sev' : 'leave');
+          target.focus();
+        }
+      });
+    });
+
+    /* ---------- ① 퇴직금 ---------- */
+    var hireEl = document.getElementById('hire-date');
+    var leaveEl = document.getElementById('leave-date');
+    var todayBtn = document.getElementById('today-leave');
+    var sevMonthlyEl = document.getElementById('sev-monthly');
+    var sevThreeEl = document.getElementById('sev-three');
+    var fieldSevMonthly = document.getElementById('field-sev-monthly');
+    var fieldSevThree = document.getElementById('field-sev-three');
+    var sevModeEls = Array.prototype.slice.call(document.querySelectorAll('input[name="sevMode"]'));
+    var sevAlert = document.getElementById('sev-alert');
+
+    var sevOut = {
+      heroValue: document.getElementById('sev-hero-value'),
+      heroSub: document.getElementById('sev-hero-sub'),
+      days: document.getElementById('sev-days'),
+      years: document.getElementById('sev-years'),
+      total: document.getElementById('sev-total'),
+      period: document.getElementById('sev-period'),
+      daily: document.getElementById('sev-daily'),
+      result: document.getElementById('sev-result'),
+      note: document.getElementById('sev-note')
+    };
+
+    function sevMode() {
+      for (var i = 0; i < sevModeEls.length; i += 1) {
+        if (sevModeEls[i].checked) return sevModeEls[i].value;
+      }
+      return 'monthly';
+    }
+
+    function setSevAlert(kind, title, text) {
+      sevAlert.className = 'alert alert-' + kind;
+      sevAlert.textContent = '';
+      var strong = document.createElement('strong');
+      strong.textContent = title + ' ';
+      sevAlert.appendChild(strong);
+      sevAlert.appendChild(document.createTextNode(text));
+    }
+    function clearSevAlert() {
+      sevAlert.className = 'alert';
+      sevAlert.textContent = '';
+    }
+    function setSevDash() {
+      sevOut.heroValue.textContent = '—';
+      sevOut.heroSub.textContent = '입력값을 확인해 주세요.';
+      ['days', 'years', 'total', 'period', 'daily', 'result'].forEach(function (k) {
+        sevOut[k].textContent = '—';
+      });
+      sevOut.note.textContent = '';
+    }
+
+    function renderSev() {
+      var mode = sevMode();
+      fieldSevMonthly.hidden = mode !== 'monthly';
+      fieldSevThree.hidden = mode !== 'three';
+
+      var wageOk;
+      var wage = mode === 'monthly' ? parseNum(sevMonthlyEl.value) : parseNum(sevThreeEl.value);
+      wageOk = Number.isFinite(wage) && wage > 0 && wage <= MAX_WAGE;
+      if (!wageOk) {
+        setSevAlert('warn', '입력값 확인', mode === 'monthly' ? '월 급여는 0원 초과로 입력해 주세요.' : '최근 3개월 임금 총액은 0원 초과로 입력해 주세요.');
+        setSevDash();
+        return;
+      }
+
+      var r = computeSeverance(hireEl.value, leaveEl.value, mode, parseNum(sevMonthlyEl.value), parseNum(sevThreeEl.value));
+      if (r.error === 'date') {
+        setSevAlert('warn', '날짜 확인', '입사일과 퇴사일을 모두 선택해 주세요.');
+        setSevDash();
+        return;
+      }
+      if (r.error === 'order') {
+        setSevAlert('warn', '날짜 확인', '퇴사일은 입사일보다 뒤여야 합니다.');
+        setSevDash();
+        return;
+      }
+
+      sevOut.days.textContent = nf.format(r.serviceDays) + '일';
+      sevOut.years.textContent = fmt2(r.years) + '년';
+      sevOut.total.textContent = won(r.threeMonthTotal);
+      sevOut.period.textContent = nf.format(r.periodDays) + '일 (' + r.periodStart + ' ~ ' + leaveEl.value + ')';
+      sevOut.daily.textContent = won2(r.dailyAvg);
+
+      if (r.eligible) {
+        setSevAlert('ok', '지급 대상 요건 충족', '재직일수 ' + nf.format(r.serviceDays) + '일(1년 이상)로 간이 계산한 결과입니다.');
+        sevOut.heroValue.textContent = won(r.severance);
+        sevOut.heroSub.textContent = '1일 평균임금 ' + won2(r.dailyAvg) + ' × 30일 × ' + nf.format(r.serviceDays) + '일 ÷ 365';
+        sevOut.result.textContent = won(r.severance);
+        sevOut.note.textContent = '1일 평균임금 = ' + won(r.threeMonthTotal) + ' ÷ ' + nf.format(r.periodDays) + '일 = ' + won2(r.dailyAvg) + ' · 예상 퇴직금 = ' + won2(r.dailyAvg) + ' × 30 × ' + nf.format(r.serviceDays) + ' ÷ 365 = ' + won(r.severance);
+      } else {
+        setSevAlert('danger', '지급 대상 아님', '재직일수 ' + nf.format(r.serviceDays) + '일로 1년(365일) 미만입니다. 퇴직금은 1년 이상 계속근로한 근로자에게 지급됩니다.');
+        sevOut.heroValue.textContent = '지급 대상 아님';
+        sevOut.heroSub.textContent = '재직일수 ' + nf.format(r.serviceDays) + '일 (365일 미만) · 1년 이상 계속근로 시 지급 대상';
+        sevOut.result.textContent = '0원 (지급 대상 아님)';
+        sevOut.note.textContent = '참고용 1일 평균임금 = ' + won(r.threeMonthTotal) + ' ÷ ' + nf.format(r.periodDays) + '일 = ' + won2(r.dailyAvg) + ' (지급 대상이 아니어서 퇴직금은 0원으로 표시)';
+      }
+    }
+
+    todayBtn.addEventListener('click', function () {
+      leaveEl.value = todayStr();
+      renderSev();
+    });
+    [hireEl, leaveEl, sevMonthlyEl, sevThreeEl].forEach(function (el) {
+      el.addEventListener('input', renderSev);
+      el.addEventListener('change', renderSev);
+    });
+    sevModeEls.forEach(function (el) { el.addEventListener('change', renderSev); });
+
+    /* ---------- ② 연차수당 ---------- */
+    var leaveMonthlyEl = document.getElementById('leave-monthly');
+    var leaveHourlyEl = document.getElementById('leave-hourly');
+    var leaveDailyHoursEl = document.getElementById('leave-daily-hours');
+    var leaveUnusedEl = document.getElementById('leave-unused');
+    var fieldLeaveMonthly = document.getElementById('field-leave-monthly');
+    var fieldLeaveHourly = document.getElementById('field-leave-hourly');
+    var fieldLeaveDailyHours = document.getElementById('field-leave-daily-hours');
+    var leaveModeEls = Array.prototype.slice.call(document.querySelectorAll('input[name="leaveMode"]'));
+    var leaveAlert = document.getElementById('leave-alert');
+
+    var leaveOut = {
+      heroValue: document.getElementById('leave-hero-value'),
+      heroSub: document.getElementById('leave-hero-sub'),
+      hourly: document.getElementById('leave-hourly-out'),
+      daily: document.getElementById('leave-daily-out'),
+      unused: document.getElementById('leave-unused-out'),
+      result: document.getElementById('leave-result'),
+      note: document.getElementById('leave-note')
+    };
+
+    function leaveMode() {
+      for (var i = 0; i < leaveModeEls.length; i += 1) {
+        if (leaveModeEls[i].checked) return leaveModeEls[i].value;
+      }
+      return 'monthly';
+    }
+    function setLeaveAlert(kind, title, text) {
+      leaveAlert.className = 'alert alert-' + kind;
+      leaveAlert.textContent = '';
+      var strong = document.createElement('strong');
+      strong.textContent = title + ' ';
+      leaveAlert.appendChild(strong);
+      leaveAlert.appendChild(document.createTextNode(text));
+    }
+    function clearLeaveAlert() {
+      leaveAlert.className = 'alert';
+      leaveAlert.textContent = '';
+    }
+    function setLeaveDash() {
+      leaveOut.heroValue.textContent = '—';
+      leaveOut.heroSub.textContent = '입력값을 확인해 주세요.';
+      ['hourly', 'daily', 'unused', 'result'].forEach(function (k) { leaveOut[k].textContent = '—'; });
+      leaveOut.note.textContent = '';
+    }
+
+    function renderLeave() {
+      var mode = leaveMode();
+      fieldLeaveMonthly.hidden = mode !== 'monthly';
+      fieldLeaveHourly.hidden = mode !== 'hourly';
+      fieldLeaveDailyHours.hidden = mode !== 'hourly';
+
+      var unused = parseNum(leaveUnusedEl.value);
+      if (!Number.isFinite(unused) || unused < 0 || unused > 365) {
+        setLeaveAlert('warn', '입력값 확인', '미사용 연차 일수는 0일 이상 365일 이하로 입력해 주세요.');
+        setLeaveDash();
+        return;
+      }
+
+      var monthly = parseNum(leaveMonthlyEl.value);
+      var hourly = parseNum(leaveHourlyEl.value);
+      var dailyHours = parseNum(leaveDailyHoursEl.value);
+
+      if (mode === 'monthly') {
+        if (!Number.isFinite(monthly) || monthly <= 0 || monthly > MAX_WAGE) {
+          setLeaveAlert('warn', '입력값 확인', '월 통상임금은 0원 초과로 입력해 주세요.');
+          setLeaveDash();
+          return;
+        }
+      } else {
+        if (!Number.isFinite(hourly) || hourly <= 0 || hourly > 10000000) {
+          setLeaveAlert('warn', '입력값 확인', '시급은 0원 초과 10,000,000원 이하로 입력해 주세요.');
+          setLeaveDash();
+          return;
+        }
+        if (!Number.isFinite(dailyHours) || dailyHours <= 0 || dailyHours > 24) {
+          setLeaveAlert('warn', '입력값 확인', '1일 소정근로시간은 0시간 초과 24시간 이하로 입력해 주세요.');
+          setLeaveDash();
+          return;
+        }
+      }
+
+      var r = computeLeave(mode, monthly, hourly, dailyHours, unused);
+      clearLeaveAlert();
+
+      leaveOut.hourly.textContent = won2(r.hourly);
+      leaveOut.daily.textContent = won2(r.daily);
+      leaveOut.unused.textContent = fmt2(r.unusedDays) + '일';
+      leaveOut.result.textContent = won(r.pay);
+      leaveOut.heroValue.textContent = won(r.pay);
+
+      if (mode === 'monthly') {
+        leaveOut.heroSub.textContent = '1일 통상임금 ' + won2(r.daily) + ' × ' + fmt2(r.unusedDays) + '일';
+        leaveOut.note.textContent = '시간급 = ' + won(monthly) + ' ÷ 209시간 = ' + won2(r.hourly) + ' · 1일 통상임금 = ' + won2(r.hourly) + ' × 8시간 = ' + won2(r.daily) + ' · 연차수당 = ' + won2(r.daily) + ' × ' + fmt2(r.unusedDays) + '일 = ' + won(r.pay);
+      } else {
+        leaveOut.heroSub.textContent = '1일 통상임금 ' + won2(r.daily) + ' × ' + fmt2(r.unusedDays) + '일';
+        leaveOut.note.textContent = '1일 통상임금 = 시급 ' + won(hourly) + ' × ' + fmt2(dailyHours) + '시간 = ' + won2(r.daily) + ' · 연차수당 = ' + won2(r.daily) + ' × ' + fmt2(r.unusedDays) + '일 = ' + won(r.pay);
+      }
+    }
+
+    [leaveMonthlyEl, leaveHourlyEl, leaveDailyHoursEl, leaveUnusedEl].forEach(function (el) {
+      el.addEventListener('input', renderLeave);
+      el.addEventListener('change', renderLeave);
+    });
+    leaveModeEls.forEach(function (el) { el.addEventListener('change', renderLeave); });
+
+    selectTab('sev');
+    renderSev();
+    renderLeave();
+  })();
+  </script>
+</body>
+</html>
