@@ -1,1 +1,648 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>플랫폼 판매 수수료·실수령 역산 계산기 | 실무 도구함</title>
+  <meta name="description" content="등록 판매가에서 플랫폼 수수료와 결제수수료를 뺀 예상 실수령액을 계산하고, 목표 실수령액에서 필요한 등록 판매가를 역산합니다. 수수료율은 직접 수정할 수 있는 참고용 예시입니다.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chaengrrr.github.io/fee-calc/">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="실무 도구함">
+  <meta property="og:title" content="플랫폼 판매 수수료·실수령 역산 계산기 | 실무 도구함">
+  <meta property="og:description" content="등록 판매가로 예상 실수령액을 계산하고, 목표 실수령액으로 필요한 등록가를 역산하는 무료 계산기. 수수료율은 직접 수정할 수 있습니다.">
+  <meta property="og:url" content="https://chaengrrr.github.io/fee-calc/">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="플랫폼 판매 수수료·실수령 역산 계산기">
+  <meta name="twitter:description" content="등록 판매가 → 예상 실수령액, 목표 실수령액 → 필요 등록가 역산 무료 계산기">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f4ed8'/%3E%3Ctext x='50' y='72' font-size='58' font-weight='700' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif'%3ET%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/common.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "플랫폼 판매 수수료·실수령 역산 계산기",
+    "url": "https://chaengrrr.github.io/fee-calc/",
+    "description": "등록 판매가에서 수수료를 뺀 예상 실수령액을 계산하고 목표 실수령액에서 필요한 등록가를 역산하는 무료 참고용 계산기",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "수수료율은 어떻게 입력하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "판매 중인 플랫폼의 최신 수수료 정책을 확인해 수수료율 칸에 직접 입력하세요. 화면의 프리셋(크몽 일반 구간 예시 21.67%, 결제수수료 3.3% 예시, 수수료 10% 예시)은 참고용 예시이며 실제 요율은 시기·등급·구매자 수수료·부가세 등에 따라 달라질 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "실수령액은 실제 입금액과 같나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아니요. 이 계산기는 판매가에서 입력한 수수료율만 뺀 참고용 추정치입니다. 부가세, 소득세, 기타 비용과 플랫폼의 실제 정산 규칙은 반영하지 않으므로 실제 입금액과 차이가 있을 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "목표 실수령액에서 등록가를 역산하는 방법은 무엇인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "수수료율 합계가 q%일 때 필요 등록가 = 목표 실수령액 ÷ (1 − q ÷ 100)으로 계산하고, 원 단위에서 가장 작은 금액이 되도록 반올림 결과를 보정합니다. 예를 들어 목표 실수령액 790,000원, 수수료율 21.67%이면 필요 등록가는 1,008,553원입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "결제수수료 3.3%는 실제 수수료인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아니요. 결제수수료 3.3%는 계산 예시로 넣어 둔 참고용 값입니다. 결제수수료는 플랫폼·결제대행사·결제 수단에 따라 다르므로 본인에게 적용되는 요율을 직접 입력해 주세요."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
 
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">🧰</span> 실무 도구함</a>
+      <a class="topbar-link" href="../index.html">← 도구함 홈으로</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="hero-badge">글쓰기·판매 · 판매 정산 · 무료</p>
+      <h1>플랫폼 판매 수수료·실수령 역산 계산기</h1>
+      <p class="hero-lead">등록 판매가에서 수수료를 뺀 예상 실수령액을 계산하고, 목표 실수령액을 받으려면 등록가를 얼마로 정해야 하는지 역산합니다. 입력값은 브라우저에서만 계산되며 서버로 전송되지 않습니다.</p>
+      <ul class="hero-facts" aria-label="계산기 요약">
+        <li><span>모드</span><strong>정산 · 역산 2가지</strong></li>
+        <li><span>수수료율</span><strong>직접 수정 가능</strong></li>
+        <li><span>결과 공유</span><strong>URL 쿼리 지원</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <main class="wrap" id="main">
+    <noscript>
+      <p class="alert alert-warn">이 계산기는 JavaScript를 사용합니다. 브라우저에서 JavaScript를 허용해 주세요. 계산 공식은 아래 설명 섹션에서 확인할 수 있습니다.</p>
+    </noscript>
+
+    <div class="calc-layout">
+      <section class="card" id="calculator" aria-labelledby="calc-heading">
+        <h2 class="card-title" id="calc-heading">조건 입력</h2>
+
+        <div class="chips" role="group" aria-label="계산 모드" id="mode-chips">
+          <button type="button" class="chip is-active" data-mode="sell" aria-pressed="true">① 판매가 → 실수령액</button>
+          <button type="button" class="chip" data-mode="target" aria-pressed="false">② 목표 실수령액 → 등록가 역산</button>
+        </div>
+        <p class="chip-hint" id="mode-hint">등록할 판매가를 입력하면 수수료를 뺀 예상 실수령액을 계산합니다.</p>
+
+        <div class="fields">
+          <div class="field field-wide" id="field-price">
+            <label for="price">판매가 (등록가)</label>
+            <div class="input-wrap">
+              <input id="price" name="price" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="100000" autocomplete="off">
+              <span class="unit" aria-hidden="true">원</span>
+            </div>
+          </div>
+          <div class="field field-wide" id="field-target" hidden>
+            <label for="target">목표 실수령액</label>
+            <div class="input-wrap">
+              <input id="target" name="target" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="790000" autocomplete="off">
+              <span class="unit" aria-hidden="true">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fee-rate">수수료율 (플랫폼)</label>
+            <div class="input-wrap">
+              <input id="fee-rate" name="fee" type="number" inputmode="decimal" min="0" max="99.99" step="0.01" value="10" autocomplete="off">
+              <span class="unit" aria-hidden="true">%</span>
+            </div>
+            <p class="field-hint">플랫폼이 판매자에게 부과하는 수수료율</p>
+          </div>
+          <div class="field">
+            <label for="pay-rate">결제수수료율</label>
+            <div class="input-wrap">
+              <input id="pay-rate" name="pay" type="number" inputmode="decimal" min="0" max="99.99" step="0.01" value="0" autocomplete="off">
+              <span class="unit" aria-hidden="true">%</span>
+            </div>
+            <p class="field-hint">결제(PG) 수수료가 따로 있다면 입력</p>
+          </div>
+        </div>
+
+        <h3 class="field-label" style="margin: 18px 0 8px;">수수료율 프리셋 <span class="muted small">(참고용 예시)</span></h3>
+        <div class="chips" role="group" aria-label="수수료율 프리셋">
+          <button type="button" class="chip is-active" data-preset="custom" aria-pressed="true">직접 입력</button>
+          <button type="button" class="chip" data-preset="kmong" aria-pressed="false">크몽 일반 구간 예시 21.67%</button>
+          <button type="button" class="chip" data-preset="pay" aria-pressed="false">결제수수료 3.3% 예시</button>
+          <button type="button" class="chip" data-preset="ten" aria-pressed="false">수수료 10% 예시</button>
+        </div>
+        <p class="chip-hint">프리셋은 <strong>참고용 예시이며 직접 수정 가능</strong>합니다. 실제 플랫폼 수수료는 시기·판매자 등급·구매자 수수료·부가세 등에 따라 달라질 수 있으므로, 판매 전 해당 플랫폼의 최신 수수료 정책을 확인하고 수수료율 칸에 직접 입력해 주세요.</p>
+      </section>
+
+      <section class="card result" id="result" aria-labelledby="result-heading">
+        <h2 class="card-title" id="result-heading">계산 결과</h2>
+
+        <div id="fee-alert" class="alert" role="status" aria-live="polite"></div>
+
+        <div class="hero-number">
+          <p class="hero-label" id="hero-label">예상 실수령액</p>
+          <p class="hero-value" id="hero-value">90,000원</p>
+          <p class="hero-sub" id="hero-sub">판매가 100,000원 − 총 수수료 10,000원</p>
+        </div>
+
+        <dl class="rows">
+          <div class="row"><dt>판매가 (등록가)</dt><dd id="out-price">100,000원</dd></div>
+          <div class="row"><dt>플랫폼 수수료</dt><dd id="out-platform">10,000원 (10%)</dd></div>
+          <div class="row"><dt>결제수수료</dt><dd id="out-payment">0원 (0%)</dd></div>
+          <div class="row"><dt>총 수수료</dt><dd id="out-total">10,000원</dd></div>
+          <div class="row"><dt>실효 수수료율</dt><dd id="out-effective">10%</dd></div>
+          <div class="row row-strong"><dt>예상 실수령액</dt><dd id="out-net">90,000원</dd></div>
+          <div class="row" id="row-diff" hidden><dt>목표 실수령액 대비</dt><dd id="out-diff">0원</dd></div>
+        </dl>
+
+        <p class="calc-note" id="fee-note"></p>
+        <p class="calc-note small">수수료는 플랫폼 수수료·결제수수료를 각각 원 단위 반올림해 계산합니다. 부가세·소득세·기타 비용은 반영하지 않은 참고용 추정치입니다.</p>
+
+        <div class="share">
+          <button type="button" class="btn" id="copy-link">결과 링크 복사</button>
+          <span class="share-status" id="copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <p class="calc-note small">공유 링크에는 입력한 판매가·목표 실수령액·수수료율이 주소(쿼리)에 담깁니다. 서버로 전송되지는 않습니다.</p>
+      </section>
+    </div>
+
+    <section class="card prose" aria-labelledby="howto-heading" style="margin-top: 16px;">
+      <h2 id="howto-heading">사용 방법</h2>
+      <ol class="steps">
+        <li><strong>모드 선택:</strong> ① 판매가를 입력해 실수령액을 알고 싶으면 <em>판매가 → 실수령액</em>, ② 손에 쥐고 싶은 금액이 정해져 있으면 <em>목표 실수령액 → 등록가 역산</em>을 고릅니다.</li>
+        <li><strong>수수료율 입력:</strong> 플랫폼 수수료율과(있으면) 결제수수료율을 직접 입력하거나 참고용 프리셋을 눌러 채웁니다.</li>
+        <li><strong>결과 확인:</strong> 판매가, 수수료 내역, 실효 수수료율, 예상 실수령액(또는 필요 등록가)을 확인합니다.</li>
+        <li><strong>공유:</strong> <em>결과 링크 복사</em>로 같은 조건의 계산을 다른 사람에게 보낼 수 있습니다.</li>
+      </ol>
+    </section>
+
+    <section class="card prose" aria-labelledby="formula-heading">
+      <h2 id="formula-heading">계산 공식</h2>
+      <h3>① 판매가 → 예상 실수령액</h3>
+      <ol class="steps">
+        <li><strong>플랫폼 수수료</strong> = 반올림(판매가 × 수수료율 ÷ 100)</li>
+        <li><strong>결제수수료</strong> = 반올림(판매가 × 결제수수료율 ÷ 100)</li>
+        <li><strong>총 수수료</strong> = 플랫폼 수수료 + 결제수수료</li>
+        <li><strong>예상 실수령액</strong> = 판매가 − 총 수수료</li>
+        <li><strong>실효 수수료율</strong> = 총 수수료 ÷ 판매가 × 100 (%)</li>
+      </ol>
+      <h3>② 목표 실수령액 → 필요 등록가 역산</h3>
+      <ol class="steps">
+        <li><strong>수수료율 합계</strong> q = 수수료율 + 결제수수료율 (%)</li>
+        <li><strong>후보 등록가</strong> = 올림(목표 실수령액 ÷ (1 − q ÷ 100))</li>
+        <li>후보 등록가에서 시작해, <strong>예상 실수령액 ≥ 목표 실수령액</strong>을 만족하는 <strong>가장 작은 원 단위 금액</strong>이 될 때까지 1원 단위로 보정합니다.</li>
+        <li>이후 ①과 같은 방법으로 수수료와 예상 실수령액을 다시 계산해 보여줍니다.</li>
+      </ol>
+      <ul class="fine">
+        <li>수수료율 합계가 100% 이상이면 등록가를 아무리 올려도 목표 실수령액에 닿을 수 없어 계산하지 않습니다.</li>
+        <li>판매가·목표 실수령액은 0원 초과 10억 원 이하, 각 수수료율은 0% 이상 합계 100% 미만으로 입력해 주세요.</li>
+        <li>플랫폼에 따라 구매자 결제금액에 별도 수수료가 붙거나 부가세가 수수료에 더해질 수 있습니다. 실제 정산은 해당 플랫폼의 정산 내역을 기준으로 확인해 주세요.</li>
+      </ul>
+    </section>
+
+    <section class="card prose" aria-labelledby="examples-heading">
+      <h2 id="examples-heading">계산 예시</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">수수료 계산 예시</caption>
+          <thead>
+            <tr><th scope="col">모드</th><th scope="col">입력</th><th scope="col">결과</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">① 판매가 → 실수령액</th>
+              <td>판매가 9,000원 · 수수료율 21.67% (참고용 예시)</td>
+              <td>수수료 1,950원 · <strong>실수령 7,050원</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">① 판매가 → 실수령액</th>
+              <td>판매가 100,000원 · 수수료율 10%</td>
+              <td>수수료 10,000원 · <strong>실수령 90,000원</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">② 목표 실수령액 → 등록가</th>
+              <td>목표 실수령액 790,000원 · 수수료율 21.67% (참고용 예시)</td>
+              <td>필요 등록가 <strong>1,008,553원</strong> · 수수료 218,553원 · 실수령 790,000원</td>
+            </tr>
+            <tr>
+              <th scope="row">② 목표 실수령액 → 등록가</th>
+              <td>목표 실수령액 100,000원 · 수수료율 21.67% + 결제수수료율 3.3%</td>
+              <td>필요 등록가 <strong>133,280원</strong> · 총 수수료 33,280원 · 실수령 100,000원</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card prose" aria-labelledby="presets-heading">
+      <h2 id="presets-heading">수수료율 프리셋 안내 <span class="muted small">(참고용 예시)</span></h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">수수료율 프리셋 예시</caption>
+          <thead>
+            <tr><th scope="col">프리셋</th><th scope="col">적용되는 값</th><th scope="col">성격</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">직접 입력</th><td>현재 입력한 수수료율을 그대로 사용</td><td>기본 상태 · 자유롭게 수정</td></tr>
+            <tr><th scope="row">크몽 일반 구간 예시 21.67%</th><td>플랫폼 수수료율 21.67% · 결제수수료율 0%</td><td>70만 원 이하 구간을 참고한 <strong>예시값</strong></td></tr>
+            <tr><th scope="row">결제수수료 3.3% 예시</th><td>플랫폼 수수료율 0% · 결제수수료율 3.3%</td><td>결제수수료만 따로 볼 때 쓰는 <strong>예시값</strong></td></tr>
+            <tr><th scope="row">수수료 10% 예시</th><td>플랫폼 수수료율 10% · 결제수수료율 0%</td><td>일반적인 계산 연습용 <strong>예시값</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="disclaimer"><strong>주의:</strong> 위 프리셋은 특정 시점의 공개 정보를 참고해 넣어 둔 예시일 뿐이며, 실제 수수료율을 보장하지 않습니다. 플랫폼 수수료는 시기, 판매자 등급, 구매자 결제 수수료, 카테고리, 부가세 포함 여부 등에 따라 달라질 수 있습니다. 판매 전 해당 플랫폼의 공식 수수료 정책을 직접 확인해 주세요.</p>
+    </section>
+
+    <section class="card prose" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">자주 묻는 질문</h2>
+      <details>
+        <summary>수수료율은 어떻게 입력하나요?</summary>
+        <p>판매 중인 플랫폼의 최신 수수료 정책을 확인해 수수료율 칸에 직접 입력하세요. 프리셋은 계산을 빠르게 해 보기 위한 <strong>참고용 예시</strong>이며 실제 요율이 아닙니다.</p>
+      </details>
+      <details>
+        <summary>실수령액은 실제 입금액과 같나요?</summary>
+        <p>아니요. 이 계산기는 판매가에서 입력한 수수료율만 뺀 참고용 추정치입니다. 부가세, 소득세, 기타 비용과 플랫폼의 실제 정산 규칙은 반영하지 않으므로 실제 입금액과 차이가 있을 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>목표 실수령액에서 등록가를 역산하는 방법은 무엇인가요?</summary>
+        <p>수수료율 합계가 q%일 때 <strong>필요 등록가 = 목표 실수령액 ÷ (1 − q ÷ 100)</strong>으로 계산하고, 원 단위에서 가장 작은 금액이 되도록 반올림 결과를 보정합니다. 예를 들어 목표 실수령액 790,000원, 수수료율 21.67%이면 필요 등록가는 1,008,553원입니다.</p>
+      </details>
+      <details>
+        <summary>결제수수료 3.3%는 실제 수수료인가요?</summary>
+        <p>아니요. 결제수수료 3.3%는 계산 예시로 넣어 둔 참고용 값입니다. 결제수수료는 플랫폼·결제대행사·결제 수단에 따라 다르므로 본인에게 적용되는 요율을 직접 입력해 주세요.</p>
+      </details>
+      <details>
+        <summary>수수료율 합계가 100% 이상이면 어떻게 되나요?</summary>
+        <p>판매가를 아무리 올려도 목표 실수령액에 닿을 수 없기 때문에 계산을 멈추고 입력값을 확인하라는 안내를 보여줍니다. 수수료율 합계를 100% 미만으로 입력해 주세요.</p>
+      </details>
+    </section>
+
+    <section class="card prose" aria-labelledby="related-heading">
+      <h2 id="related-heading">실무 도구함의 다른 도구</h2>
+      <ul class="links">
+        <li><a href="../wage/index.html">2027 최저임금 계산기</a> — 시급·주휴수당·월 예상 급여와 3.3% 원천징수 실수령액 계산</li>
+        <li><a href="../severance-calc/index.html">퇴직금·미사용 연차수당 간이 계산기</a> — 퇴직금과 미사용 연차수당 간이 추정</li>
+        <li><a href="../text-checker/index.html">글자수·바이트·크몽/블로그 문구 점검기</a> — 판매 글의 제목·설명 문구 점검과 글자수 측정</li>
+      </ul>
+      <p class="muted small">플랫폼 판매 수수료·실수령 역산 계산기 · 최종 확인: 2026년 12월 27일 · <a href="../index.html">도구함 전체 보기 →</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-links"><a href="../index.html">도구함 홈</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../sitemap.xml">sitemap.xml</a></p>
+      <p class="small">실무 도구함 · 입력값은 브라우저에서만 계산되며 서버로 전송되지 않습니다. 결과는 참고용 추정치입니다.</p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var MAX_AMOUNT = 1000000000;
+    var PRESETS = {
+      kmong: { fee: 21.67, pay: 0 },
+      pay: { fee: 0, pay: 3.3 },
+      ten: { fee: 10, pay: 0 }
+    };
+
+    var nf = new Intl.NumberFormat('ko-KR');
+    var priceEl = document.getElementById('price');
+    var targetEl = document.getElementById('target');
+    var feeEl = document.getElementById('fee-rate');
+    var payEl = document.getElementById('pay-rate');
+    var alertEl = document.getElementById('fee-alert');
+    var fieldPrice = document.getElementById('field-price');
+    var fieldTarget = document.getElementById('field-target');
+    var modeHint = document.getElementById('mode-hint');
+    var modeButtons = Array.prototype.slice.call(document.querySelectorAll('[data-mode]'));
+    var presetButtons = Array.prototype.slice.call(document.querySelectorAll('[data-preset]'));
+    var copyBtn = document.getElementById('copy-link');
+    var copyStatus = document.getElementById('copy-status');
+    var copyTimer = null;
+    var mode = 'sell';
+
+    var out = {
+      heroLabel: document.getElementById('hero-label'),
+      heroValue: document.getElementById('hero-value'),
+      heroSub: document.getElementById('hero-sub'),
+      price: document.getElementById('out-price'),
+      platform: document.getElementById('out-platform'),
+      payment: document.getElementById('out-payment'),
+      total: document.getElementById('out-total'),
+      effective: document.getElementById('out-effective'),
+      net: document.getElementById('out-net'),
+      rowDiff: document.getElementById('row-diff'),
+      diff: document.getElementById('out-diff'),
+      note: document.getElementById('fee-note')
+    };
+
+    function parseNum(v) {
+      if (v === null || v === undefined) return NaN;
+      var s = String(v).trim();
+      if (s === '') return NaN;
+      var n = Number(s);
+      return Number.isFinite(n) ? n : NaN;
+    }
+    function trimNum(n) { return String(Number(Number(n).toFixed(4))); }
+    function won(n) { return nf.format(Math.round(n)) + '원'; }
+    function jsRound(x) { return Math.floor(x + 0.5); }
+    function fmtRate(x) {
+      var r = Math.round(x * 100) / 100;
+      return r.toLocaleString('ko-KR', { maximumFractionDigits: 2 });
+    }
+
+    function readInputs() {
+      return {
+        price: parseNum(priceEl.value),
+        target: parseNum(targetEl.value),
+        fee: parseNum(feeEl.value),
+        pay: parseNum(payEl.value)
+      };
+    }
+
+    function ratesValid(fee, pay) {
+      return Number.isFinite(fee) && Number.isFinite(pay) &&
+        fee >= 0 && fee <= 99.99 && pay >= 0 && pay <= 99.99 && (fee + pay) < 100;
+    }
+
+    function computeSell(price, feeRate, payRate) {
+      var platformFee = jsRound(price * feeRate / 100);
+      var paymentFee = jsRound(price * payRate / 100);
+      var totalFee = platformFee + paymentFee;
+      var net = price - totalFee;
+      var effectiveRate = price > 0 ? totalFee / price * 100 : 0;
+      return {
+        price: price,
+        platformFee: platformFee,
+        paymentFee: paymentFee,
+        totalFee: totalFee,
+        net: net,
+        effectiveRate: effectiveRate
+      };
+    }
+
+    function computeTarget(targetNet, feeRate, payRate) {
+      var q = feeRate + payRate;
+      var factor = 1 - q / 100;
+      var raw = targetNet / factor;
+      var price = Math.max(1, Math.ceil(raw - 1e-9));
+      var i;
+
+      for (i = 0; i < 4; i += 1) {
+        if (price - 1 >= 1 && computeSell(price - 1, feeRate, payRate).net >= targetNet) {
+          price -= 1;
+        } else {
+          break;
+        }
+      }
+      for (i = 0; i < 8; i += 1) {
+        if (computeSell(price, feeRate, payRate).net < targetNet) {
+          price += 1;
+        } else {
+          break;
+        }
+      }
+
+      var r = computeSell(price, feeRate, payRate);
+      r.targetNet = targetNet;
+      r.diff = r.net - targetNet;
+      return r;
+    }
+
+    function setAlert(kind, title, text) {
+      alertEl.className = 'alert alert-' + kind;
+      alertEl.textContent = '';
+      var strong = document.createElement('strong');
+      strong.textContent = title + ' ';
+      alertEl.appendChild(strong);
+      alertEl.appendChild(document.createTextNode(text));
+    }
+    function clearAlert() {
+      alertEl.className = 'alert';
+      alertEl.textContent = '';
+    }
+
+    function setDash() {
+      out.heroValue.textContent = '—';
+      out.heroSub.textContent = '입력값을 확인해 주세요.';
+      ['price', 'platform', 'payment', 'total', 'effective', 'net', 'diff'].forEach(function (k) {
+        out[k].textContent = '—';
+      });
+      out.note.textContent = '';
+    }
+
+    function render() {
+      var inp = readInputs();
+      var rateOk = ratesValid(inp.fee, inp.pay);
+      var amount = mode === 'sell' ? inp.price : inp.target;
+      var amountLabel = mode === 'sell' ? '판매가(등록가)' : '목표 실수령액';
+      var amountOk = Number.isFinite(amount) && amount > 0 && amount <= MAX_AMOUNT;
+
+      out.rowDiff.hidden = mode !== 'target';
+
+      if (!rateOk) {
+        setAlert('warn', '수수료율 확인', '수수료율과 결제수수료율은 각각 0% 이상, 합계 100% 미만으로 입력해 주세요.');
+        setDash();
+        return;
+      }
+      if (!amountOk) {
+        setAlert('warn', '입력값 확인', amountLabel + '은 0원 초과 10억 원 이하로 입력해 주세요.');
+        setDash();
+        return;
+      }
+
+      if (inp.fee + inp.pay >= 50) {
+        setAlert('warn', '수수료율이 높습니다', '수수료율 합계가 ' + fmtRate(inp.fee + inp.pay) + '%입니다. 입력값을 한 번 더 확인해 주세요.');
+      } else {
+        clearAlert();
+      }
+
+      if (mode === 'sell') {
+        var rs = computeSell(inp.price, inp.fee, inp.pay);
+        out.heroLabel.textContent = '예상 실수령액';
+        out.heroValue.textContent = won(rs.net);
+        out.heroSub.textContent = '판매가 ' + won(rs.price) + ' − 총 수수료 ' + won(rs.totalFee);
+        out.price.textContent = won(rs.price);
+        out.platform.textContent = won(rs.platformFee) + ' (' + fmtRate(inp.fee) + '%)';
+        out.payment.textContent = won(rs.paymentFee) + ' (' + fmtRate(inp.pay) + '%)';
+        out.total.textContent = won(rs.totalFee);
+        out.effective.textContent = fmtRate(rs.effectiveRate) + '%';
+        out.net.textContent = won(rs.net);
+        out.note.textContent = '플랫폼 수수료 ' + won(rs.platformFee) + ' + 결제수수료 ' + won(rs.paymentFee) + ' = 총 수수료 ' + won(rs.totalFee) + ' · 실수령 = ' + won(rs.price) + ' − ' + won(rs.totalFee) + ' = ' + won(rs.net);
+      } else {
+        var rt = computeTarget(inp.target, inp.fee, inp.pay);
+        out.heroLabel.textContent = '필요 등록가 (최소)';
+        out.heroValue.textContent = won(rt.price);
+        out.heroSub.textContent = '목표 실수령액 ' + won(inp.target) + ' 이상을 받으려면 등록가 ' + won(rt.price) + ' 이상';
+        out.price.textContent = won(rt.price);
+        out.platform.textContent = won(rt.platformFee) + ' (' + fmtRate(inp.fee) + '%)';
+        out.payment.textContent = won(rt.paymentFee) + ' (' + fmtRate(inp.pay) + '%)';
+        out.total.textContent = won(rt.totalFee);
+        out.effective.textContent = fmtRate(rt.effectiveRate) + '%';
+        out.net.textContent = won(rt.net);
+        out.diff.textContent = rt.diff > 0 ? '+' + won(rt.diff) : '0원';
+        out.note.textContent = '목표 실수령액 ' + won(inp.target) + ' → 후보 등록가 ' + won(Math.ceil(inp.target / (1 - (inp.fee + inp.pay) / 100))) + '에서 1원 단위로 보정 → 최소 등록가 ' + won(rt.price) + ' · 총 수수료 ' + won(rt.totalFee) + ' · 예상 실수령액 ' + won(rt.net);
+      }
+
+      syncUrl();
+    }
+
+    function renderMode() {
+      modeButtons.forEach(function (btn) {
+        var on = btn.getAttribute('data-mode') === mode;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      fieldPrice.hidden = mode !== 'sell';
+      fieldTarget.hidden = mode !== 'target';
+      modeHint.textContent = mode === 'sell'
+        ? '등록할 판매가를 입력하면 수수료를 뺀 예상 실수령액을 계산합니다.'
+        : '받고 싶은 실수령액을 입력하면 그 금액 이상이 되는 가장 작은 등록가를 역산합니다.';
+    }
+
+    var activePreset = 'custom';
+
+    function renderPresetState() {
+      presetButtons.forEach(function (btn) {
+        var on = btn.getAttribute('data-preset') === activePreset;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    function buildShareUrl() {
+      var cur = readInputs();
+      var url = new URL(location.href);
+      url.hash = '';
+      var p = new URLSearchParams();
+      p.set('mode', mode);
+      p.set('price', Number.isFinite(cur.price) ? trimNum(cur.price) : '');
+      p.set('target', Number.isFinite(cur.target) ? trimNum(cur.target) : '');
+      p.set('fee', Number.isFinite(cur.fee) ? trimNum(cur.fee) : '');
+      p.set('pay', Number.isFinite(cur.pay) ? trimNum(cur.pay) : '');
+      url.search = p.toString();
+      return url.toString();
+    }
+
+    function syncUrl() {
+      try {
+        history.replaceState(null, '', buildShareUrl());
+      } catch (e) { /* file:// 등에서 주소 갱신이 막히면 무시 */ }
+    }
+
+    function applyQuery() {
+      var p = new URLSearchParams(location.search);
+      var raw;
+      var v;
+      raw = p.get('mode');
+      if (raw === 'sell' || raw === 'target') mode = raw;
+      raw = p.get('price');
+      if (raw !== null && raw !== '') { v = Number(raw); if (Number.isFinite(v) && v >= 0 && v <= MAX_AMOUNT) priceEl.value = trimNum(v); }
+      raw = p.get('target');
+      if (raw !== null && raw !== '') { v = Number(raw); if (Number.isFinite(v) && v >= 0 && v <= MAX_AMOUNT) targetEl.value = trimNum(v); }
+      raw = p.get('fee');
+      if (raw !== null && raw !== '') { v = Number(raw); if (Number.isFinite(v) && v >= 0 && v <= 99.99) feeEl.value = trimNum(v); }
+      raw = p.get('pay');
+      if (raw !== null && raw !== '') { v = Number(raw); if (Number.isFinite(v) && v >= 0 && v <= 99.99) payEl.value = trimNum(v); }
+    }
+
+    modeButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        mode = btn.getAttribute('data-mode');
+        renderMode();
+        render();
+      });
+    });
+
+    presetButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-preset');
+        if (PRESETS[key]) {
+          feeEl.value = String(PRESETS[key].fee);
+          payEl.value = String(PRESETS[key].pay);
+        } else {
+          feeEl.focus();
+        }
+        activePreset = key;
+        renderPresetState();
+        render();
+      });
+    });
+
+    [priceEl, targetEl, feeEl, payEl].forEach(function (el) {
+      el.addEventListener('input', function () {
+        if (el === feeEl || el === payEl) activePreset = 'custom';
+        renderPresetState();
+        render();
+      });
+      el.addEventListener('change', function () {
+        if (el === feeEl || el === payEl) activePreset = 'custom';
+        renderPresetState();
+        render();
+      });
+    });
+
+    copyBtn.addEventListener('click', function () {
+      var text = buildShareUrl();
+      var done = function (ok) {
+        copyStatus.textContent = ok ? '결과 링크를 복사했습니다.' : '복사가 차단되었습니다. 주소창의 URL을 복사해 주세요.';
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () { copyStatus.textContent = ''; }, 4000);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+      } else {
+        done(fallbackCopy(text));
+      }
+    });
+
+    function fallbackCopy(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '0';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return !!ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    applyQuery();
+    renderMode();
+    renderPresetState();
+    render();
+  })();
+  </script>
+</body>
+</html>
