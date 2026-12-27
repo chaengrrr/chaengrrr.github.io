@@ -1,1 +1,732 @@
-placeholder
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2027 4대보험·월급 실수령액 간이 계산기 | 실무 도구함</title>
+  <meta name="description" content="2027년 1월부터 적용되는 대한민국 4대보험 요율(국민연금 10%·건강보험 7.19%·장기요양 0.9994%·고용보험 실업급여 1.8%)로 월 세전 급여의 4대보험 공제액과 예상 실수령액을 계산하는 무료 간이 계산기입니다. 소득세는 직접 입력하며 요율 수정과 결과 링크 공유를 지원합니다.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chaengrrr.github.io/net-pay/">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1120" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="실무 도구함">
+  <meta property="og:title" content="2027 4대보험·월급 실수령액 간이 계산기 | 실무 도구함">
+  <meta property="og:description" content="2027년 1월부터 적용되는 4대보험 요율로 월급에서 빠지는 4대보험료와 예상 실수령액을 계산하는 무료 간이 계산기.">
+  <meta property="og:url" content="https://chaengrrr.github.io/net-pay/">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="2027 4대보험·월급 실수령액 간이 계산기">
+  <meta name="twitter:description" content="2027년 4대보험 요율로 월급 4대보험 공제액과 예상 실수령액을 계산하는 무료 간이 계산기">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f4ed8'/%3E%3Ctext x='50' y='72' font-size='58' font-weight='700' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif'%3ET%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/common.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 4대보험·월급 실수령액 간이 계산기",
+    "url": "https://chaengrrr.github.io/net-pay/",
+    "description": "2027년 1월부터 적용되는 대한민국 4대보험 요율로 월 세전 급여의 4대보험 공제액과 예상 실수령액을 계산하는 무료 참고용 간이 계산기",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "2027년 4대보험 근로자 부담률은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2027년 1월부터 국민연금은 전체 10%(근로자 5.0%), 건강보험은 7.19% 동결(근로자 3.595%), 장기요양보험은 소득 대비 0.9994%로 건강보험료의 13.90%입니다(근로자는 건강보험료 본인 부담분의 13.90%). 고용보험 실업급여는 현행 1.8%(근로자 0.9%)가 그대로 적용되며, 2.0% 인상안은 2026년 12월 28일 기준 입법예고 단계로 확정되지 않았습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "소득세는 왜 자동으로 계산되지 않나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "근로소득 간이세액표는 급여 수준·공제대상 가족 수·지급 시기 등에 따라 세부 구간이 달라지는데, 이 도구는 그 세부 구간을 공식 자료로 확인하지 않아 임의로 추정하지 않습니다. 대신 급여명세서에 찍힌 소득세를 직접 입력하면 지방소득세(소득세의 10%)와 함께 실수령액에 반영됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "국민연금 보험료는 월급의 5%가 항상 맞나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아니요. 국민연금은 비과세 소득을 뺀 금액에서 천원 미만을 버린 기준소득월액에 요율을 곱합니다. 2026년 7월부터 2027년 6월까지 적용되는 기준소득월액 하한은 41만 원, 상한은 659만 원이라 월급이 상한을 넘으면 보험료는 659만 원 기준(근로자 329,500원)으로 계산됩니다. 이 계산기는 이 상·하한을 반영합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "장기요양보험료는 어떻게 계산하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "장기요양보험료는 급여가 아니라 건강보험료에 비율을 곱해 납부합니다. 2027년에는 건강보험료의 13.90%(소득 대비 0.9994%)이며, 직장가입자는 근로자와 사업주가 절반씩 부담하므로 근로자 본인 부담은 건강보험료 본인 부담분 × 13.90%로 계산합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "계산 결과가 실제 급여명세서와 같은가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아니요. 이 계산기는 공식 요율로 4대보험 근로자 부담분을 간이 추정하는 참고용 도구입니다. 소득세, 회사별 비과세 항목, 상여·정산, 두루누리 감면, 10원 미만 단수 처리 등은 반영하지 않아 실제 급여명세서와 몇 원에서 수만 원까지 차이가 날 수 있습니다. 실제 공제액은 급여명세서와 국민연금공단·국민건강보험공단·근로복지공단 고지 내역으로 확인해 주세요."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">🧰</span> 실무 도구함</a>
+      <a class="topbar-link" href="../index.html">← 도구함 홈으로</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="hero-badge">급여·정산 · 2027 4대보험 · 무료</p>
+      <h1>2027 4대보험·월급 실수령액 간이 계산기</h1>
+      <p class="hero-lead">월 세전 급여와 비과세액을 입력하면 2027년 1월부터 적용되는 국민연금·건강보험·장기요양·고용보험의 근로자 부담금과 예상 월 실수령액을 계산합니다. 소득세는 간이세액표를 확인하지 않아 직접 입력하며, 요율은 직접 수정할 수 있습니다. 입력값은 브라우저에서만 계산되며 서버로 전송되지 않습니다.</p>
+      <ul class="hero-facts" aria-label="계산기 요약">
+        <li><span>기준 요율</span><strong>2027년 1월부터</strong></li>
+        <li><span>소득세</span><strong>직접 입력</strong></li>
+        <li><span>결과 공유</span><strong>URL 쿼리 지원</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <main class="wrap" id="main">
+    <noscript>
+      <p class="alert alert-warn">이 계산기는 JavaScript를 사용합니다. 브라우저에서 JavaScript를 허용해 주세요. 2027년 요율과 계산 공식은 아래 설명 섹션에서 확인할 수 있습니다.</p>
+    </noscript>
+
+    <div class="calc-layout">
+      <section class="card" id="calculator" aria-labelledby="calc-heading">
+        <h2 class="card-title" id="calc-heading">급여 조건 입력</h2>
+
+        <div class="fields">
+          <div class="field">
+            <label for="pay">월 세전 급여</label>
+            <div class="input-wrap">
+              <input id="pay" name="pay" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="3000000" autocomplete="off">
+              <span class="unit" aria-hidden="true">원</span>
+            </div>
+            <p class="field-hint">비과세액을 받기 전 세전 월 급여입니다.</p>
+          </div>
+          <div class="field">
+            <label for="taxfree">월 비과세액</label>
+            <div class="input-wrap">
+              <input id="taxfree" name="taxfree" type="number" inputmode="numeric" min="0" max="1000000000" step="10000" value="200000" autocomplete="off">
+              <span class="unit" aria-hidden="true">원</span>
+            </div>
+            <p class="field-hint">식대 등 비과세 수당. 식대 비과세 한도는 월 20만 원(소득세법 제12조 제3호 러목)입니다.</p>
+          </div>
+          <div class="field field-wide">
+            <label for="income-tax">월 소득세 (근로소득세, 직접 입력)</label>
+            <div class="input-wrap">
+              <input id="income-tax" name="incomeTax" type="number" inputmode="numeric" min="0" max="1000000000" step="10" value="0" autocomplete="off">
+              <span class="unit" aria-hidden="true">원</span>
+            </div>
+            <p class="field-hint">근로소득 간이세액표 세부 구간은 이 도구에서 확인하지 않아 자동 계산하지 않습니다(미반영). 급여명세서의 소득세를 입력하면 실수령액에 반영되고, 지방소득세는 소득세의 10%로 자동 계산됩니다.</p>
+          </div>
+        </div>
+
+        <div class="toggles">
+          <label class="toggle" for="edit-rates">
+            <span class="toggle-copy">
+              <strong>요율 직접 수정</strong>
+              <small>2027년 기준 요율 대신 다른 요율로 계산합니다. 변경한 값은 결과 링크에도 담깁니다.</small>
+            </span>
+            <span class="switch">
+              <input id="edit-rates" type="checkbox" role="switch" aria-controls="rate-fields">
+              <span class="slider" aria-hidden="true"></span>
+            </span>
+          </label>
+        </div>
+
+        <div id="rate-fields" hidden style="margin-top: 14px;">
+          <div class="fields">
+            <div class="field">
+              <label for="rate-pension">국민연금 (근로자)</label>
+              <div class="input-wrap">
+                <input id="rate-pension" name="ratePension" type="number" inputmode="decimal" min="0" max="50" step="0.001" value="5" autocomplete="off">
+                <span class="unit" aria-hidden="true">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="rate-health">건강보험 (근로자)</label>
+              <div class="input-wrap">
+                <input id="rate-health" name="rateHealth" type="number" inputmode="decimal" min="0" max="50" step="0.001" value="3.595" autocomplete="off">
+                <span class="unit" aria-hidden="true">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="rate-ltc">장기요양 (건강보험료 대비)</label>
+              <div class="input-wrap">
+                <input id="rate-ltc" name="rateLtc" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="13.90" autocomplete="off">
+                <span class="unit" aria-hidden="true">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="rate-emp">고용보험 실업급여 (근로자)</label>
+              <div class="input-wrap">
+                <input id="rate-emp" name="rateEmp" type="number" inputmode="decimal" min="0" max="50" step="0.01" value="0.9" autocomplete="off">
+                <span class="unit" aria-hidden="true">%</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="reset-rates">2027년 기준 요율로 되돌리기</button>
+          </div>
+        </div>
+
+        <p class="calc-note small" style="margin-top: 14px;">예시 값이 미리 채워져 있습니다. 본인 급여 조건으로 바꿔 보세요. 국민연금은 비과세액을 뺀 금액에서 천원 미만을 버린 기준소득월액에 하한 41만 원·상한 659만 원(2026년 7월~2027년 6월)을 적용합니다.</p>
+      </section>
+
+      <section class="card result" aria-labelledby="result-heading">
+        <h2 class="card-title" id="result-heading">예상 실수령액</h2>
+
+        <div id="result-alert" class="alert" role="status" aria-live="polite"></div>
+
+        <div class="hero-number">
+          <p class="hero-label">예상 월 실수령액 (간이 추정)</p>
+          <p class="hero-value" id="net-value">—</p>
+          <p class="hero-sub" id="net-sub">—</p>
+        </div>
+
+        <dl class="rows">
+          <div class="row"><dt>월 세전 급여</dt><dd id="out-pay">—</dd></div>
+          <div class="row"><dt>비과세액</dt><dd id="out-taxfree">—</dd></div>
+          <div class="row"><dt>국민연금 <span class="tag" id="tag-pension">5.000%</span></dt><dd id="out-pension">—</dd></div>
+          <div class="row"><dt>건강보험 <span class="tag" id="tag-health">3.595%</span></dt><dd id="out-health">—</dd></div>
+          <div class="row"><dt>장기요양보험 <span class="tag" id="tag-ltc">건보료의 13.90%</span></dt><dd id="out-ltc">—</dd></div>
+          <div class="row"><dt>고용보험(실업급여) <span class="tag" id="tag-emp">0.900%</span></dt><dd id="out-emp">—</dd></div>
+          <div class="row"><dt>4대보험 합계</dt><dd id="out-ins-total">—</dd></div>
+          <div class="row"><dt>소득세 (직접 입력)</dt><dd id="out-income-tax">—</dd></div>
+          <div class="row"><dt>지방소득세 (소득세의 10%)</dt><dd id="out-local-tax">—</dd></div>
+          <div class="row"><dt>공제 합계</dt><dd id="out-total-ded">—</dd></div>
+          <div class="row row-strong"><dt>예상 월 실수령액</dt><dd id="out-net">—</dd></div>
+        </dl>
+
+        <p class="calc-note" id="calc-note"></p>
+        <p class="calc-note small" id="calc-note-small">소득세를 제외한 4대보험 근로자 부담분은 공식 요율로 계산한 참고용 추정치입니다. 실제 고지액은 단수 처리(10원 미만 절사 등)·회사별 비과세 항목·정산에 따라 달라질 수 있습니다.</p>
+
+        <div class="share">
+          <button type="button" class="btn" id="copy-link">결과 링크 복사</button>
+          <span class="share-status" id="copy-status" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+    </div>
+
+    <section class="card prose" aria-labelledby="rates-heading" style="margin-top: 16px;">
+      <h2 id="rates-heading">2027년 1월부터 적용되는 4대보험 요율</h2>
+      <p class="muted small">요율은 2026년 12월 28일 기준으로 공식 발표 자료를 확인한 값입니다. 「확인한 것」은 공식 기관의 법령·고시·의결 자료로 확인했고, 「미확인」 항목은 공식 자료를 확인하지 못해 계산에 임의로 넣지 않았습니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">2026년과 2027년 4대보험 요율 비교</caption>
+          <thead>
+            <tr><th scope="col">보험</th><th scope="col">2026년 (참고)</th><th scope="col">2027년 1월부터</th><th scope="col">근로자 부담 (2027년)</th><th scope="col">근거·시행일</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">국민연금</th>
+              <td>9.5%</td>
+              <td><strong>10.0%</strong> (근로자·사업주 각 5.0%)</td>
+              <td>기준소득월액 × 5.0%</td>
+              <td>국민연금법 부칙(법률 제20903호) 제4조 · 2027.1.1. 시행(2026년부터 매년 0.5%p씩 올라 2033년 13%)</td>
+            </tr>
+            <tr>
+              <th scope="row">건강보험</th>
+              <td>7.19%</td>
+              <td><strong>7.19%</strong> (동결, 근로자·사업주 각 3.595%)</td>
+              <td>보수월액 × 3.595%</td>
+              <td>건강보험정책심의위원회 2026.9.8. 의결 · 2027.1.1. 시행</td>
+            </tr>
+            <tr>
+              <th scope="row">장기요양보험</th>
+              <td>0.9448% (건강보험료의 13.14%)</td>
+              <td><strong>0.9994%</strong> (건강보험료의 13.90%)</td>
+              <td>건강보험료 본인 부담분 × 13.90%</td>
+              <td>장기요양위원회 2026.10.30. 의결, 시행령 개정안 2026.12.22. 국무회의 의결 · 2027.1.1. 시행</td>
+            </tr>
+            <tr>
+              <th scope="row">고용보험 (실업급여)</th>
+              <td>1.8% (근로자 0.9%)</td>
+              <td><strong>1.8%</strong> (현행 유지, 근로자 0.9%) — 2.0% 인상안은 <strong>미확정</strong></td>
+              <td>보수 × 0.9%</td>
+              <td>고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령 제12조제1항제2호(1천분의 18). 2.0% 개정안은 2026.9.22. 입법예고(고용노동부공고 제2026-450호) 단계로 2026.12.28. 기준 공포 미확인</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-line">공식 출처: <a href="https://www.nps.or.kr/pnsinfo/databbs/getOHAF0275M1Detail.do?hmpgBbsCd=BS20240144&menuId=MN24001492&pstId=LA202500000000030589" target="_blank" rel="noopener noreferrer">국민연금공단 — 국민연금법 일부개정법률 공포 및 시행 안내</a> · <a href="https://www.npsonair.kr/advantages/4062" target="_blank" rel="noopener noreferrer">국민연금 온에어 — 2027 달라지는 국민연금 제도</a> · <a href="https://www.mohw.go.kr/gallery.es?act=view&bid=0003&list_no=380402&mid=a10505000000" target="_blank" rel="noopener noreferrer">보건복지부 — 2026년 제15차 건강보험정책심의위원회(2027년 건강보험료율 7.19% 동결)</a> · <a href="https://www.mohw.go.kr/gallery.es?act=view&bid=0003&list_no=380579&mid=a10607030000" target="_blank" rel="noopener noreferrer">보건복지부 — 2026년 제5차 장기요양위원회(2027년 장기요양보험료율 0.9994%)</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98+%EB%B0%8F+%EC%82%B0%EC%97%85%EC%9E%AC%ED%95%B4%EB%B3%B4%EC%83%81%EB%B3%B4%ED%97%98%EC%9D%98+%EB%B3%B4%ED%97%98%EB%A3%8C%EC%A7%95%EC%88%98+%EB%93%B1%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0+%EC%8B%9C%ED%96%89%EB%A0%B9" target="_blank" rel="noopener noreferrer">국가법령정보센터 — 고용산재보험료징수법 시행령 제12조</a> · <a href="https://moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20260900688" target="_blank" rel="noopener noreferrer">고용노동부 — 고용산재보험료징수법 시행령 일부개정령안 입법예고(고용노동부공고 제2026-450호, 2026.9.22.)</a></p>
+    </section>
+
+    <section class="card prose" aria-labelledby="verified-heading">
+      <h2 id="verified-heading">확인한 것과 확인하지 못한 것</h2>
+      <h3>확인된 사실 (공식 자료 기준)</h3>
+      <ul class="fine">
+        <li>2027년 1월부터 국민연금 보험료율은 10%(근로자 5.0%)입니다. 국민연금법 부칙(법률 제20903호) 제4조에 따라 2026년 9.5%에서 매년 0.5%p씩 올라 2033년 13%가 됩니다.</li>
+        <li>2027년 건강보험료율은 7.19%로 동결되었고(2026.9.8. 건강보험정책심의위원회), 근로자 부담은 3.595%입니다.</li>
+        <li>2027년 장기요양보험료율은 소득 대비 0.9994%이며, 건강보험료에 곱하는 비율은 13.90%입니다(2026.10.30. 장기요양위원회 의결, 2026.12.22. 국무회의 의결).</li>
+        <li>고용보험 실업급여 보험료율은 현행 1.8%(근로자·사업주 각 0.9%)입니다. 2.0% 인상안은 2026.9.22. 입법예고되었으나 2026.12.28. 기준 시행령 공포가 확인되지 않아 현행 0.9%로 계산합니다.</li>
+        <li>국민연금 기준소득월액은 소득월액에서 천원 미만을 버린 금액이며, 2026년 7월~2027년 6월 적용 하한은 41만 원, 상한은 659만 원입니다(국민연금법 시행령 제5조, 국민연금공단 안내).</li>
+        <li>근로소득을 원천징수할 때 함께 떼는 개인지방소득세는 원천징수하는 소득세의 100분의 10입니다(지방세법 제103조의13).</li>
+        <li>식대 등 식사대의 비과세 한도는 월 20만 원입니다(소득세법 제12조 제3호 러목).</li>
+      </ul>
+      <h3>미확인·미반영 (추정하지 않은 항목)</h3>
+      <ul class="fine">
+        <li><strong>근로소득 간이세액표 세부 구간(소득세 자동 계산):</strong> 급여 수준·공제대상 가족 수·지급 시기별 간이세액표 구간을 공식 자료로 확인하지 않아 자동으로 계산하지 않습니다. 소득세 칸에 급여명세서의 소득세를 직접 입력해 주세요. 입력하지 않으면 소득세 0원으로 계산됩니다.</li>
+        <li><strong>고용보험 2027년 인상안(근로자 1.0%):</strong> 입법예고 단계로 확정되지 않아 반영하지 않았습니다. 시행령이 공포되면 「요율 직접 수정」에서 고용보험 실업급여 요율을 1.0으로 바꿔 계산할 수 있습니다.</li>
+        <li><strong>회사별 비과세 항목·상여·정산·두루누리 감면·건강보험 보수월액 상·하한:</strong> 반영하지 않았습니다. 비과세액 칸에는 실제 급여명세서의 비과세 합계를 직접 입력해 주세요.</li>
+        <li><strong>2027년 7월 이후 국민연금 기준소득월액 상·하한:</strong> 2026년 12월 28일 기준 2027년 7월 조정값을 확인하지 못했습니다(미확인). 2026년 7월~2027년 6월 기준(하한 41만 원·상한 659만 원)을 적용했으므로, 2027년 7월 이후 급여는 실제와 다를 수 있습니다.</li>
+        <li><strong>단수 처리:</strong> 이 계산기는 원 단위 반올림으로 추정합니다. 국민건강보험공단 고지액의 10원 미만 절사 등 실제 단수 처리와는 몇 원 차이가 날 수 있습니다.</li>
+      </ul>
+    </section>
+
+    <section class="card prose" aria-labelledby="formula-heading">
+      <h2 id="formula-heading">계산 공식과 간이 가정</h2>
+      <ol class="steps">
+        <li><strong>과세 대상 급여</strong> = 월 세전 급여 − 월 비과세액</li>
+        <li><strong>국민연금</strong> = 기준소득월액 × 근로자 요율. 기준소득월액 = 과세 대상 급여에서 천원 미만을 버린 금액을 41만 원~659만 원 범위로 맞춘 값(과세 대상 급여가 0원이면 0원)</li>
+        <li><strong>건강보험</strong> = 과세 대상 급여 × 3.595% <span class="muted">(원 단위 반올림)</span></li>
+        <li><strong>장기요양보험</strong> = 건강보험료(근로자 본인 부담분) × 13.90% <span class="muted">(원 단위 반올림)</span></li>
+        <li><strong>고용보험</strong> = 과세 대상 급여 × 0.9% <span class="muted">(원 단위 반올림)</span></li>
+        <li><strong>지방소득세</strong> = 직접 입력한 소득세 × 10% <span class="muted">(원 단위 반올림)</span></li>
+        <li><strong>예상 월 실수령액</strong> = 월 세전 급여 − (4대보험 합계 + 소득세 + 지방소득세)</li>
+      </ol>
+      <ul class="fine">
+        <li>이 계산기는 사업장가입자(직장인) 기준입니다. 지역가입자·사업주 부담분·산재보험은 계산하지 않습니다.</li>
+        <li>건강보험·고용보험·국민연금 모두 비과세 소득을 뺀 금액을 기준으로 계산하는 간이 가정을 사용합니다. 실제 기준소득월액·보수월액은 회사 신고 내역과 전년도 소득으로 정해질 수 있습니다.</li>
+        <li>요율 직접 수정에서 장기요양 요율은 「건강보험료 대비 비율」로 입력합니다. 소득 대비 0.9994%는 소득 대비로는 0.4997%(근로자 절반)에 해당합니다.</li>
+      </ul>
+    </section>
+
+    <section class="card prose" aria-labelledby="examples-heading">
+      <h2 id="examples-heading">계산 예시</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">2027년 4대보험·실수령액 계산 예시</caption>
+          <thead>
+            <tr><th scope="col">조건</th><th scope="col">4대보험 (근로자)</th><th scope="col">소득세 반영 후 실수령액</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">월 3,000,000원 · 비과세 200,000원 · 소득세 0원</th>
+              <td>국민연금 140,000 · 건강보험 100,660 · 장기요양 13,992 · 고용보험 25,200 = <strong>279,852원</strong></td>
+              <td><strong>2,720,148원</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">월 3,000,000원 · 비과세 0원 · 소득세 100,000원</th>
+              <td>국민연금 150,000 · 건강보험 107,850 · 장기요양 14,991 · 고용보험 27,000 = <strong>299,841원</strong></td>
+              <td><strong>2,590,159원</strong> (지방소득세 10,000원 포함)</td>
+            </tr>
+            <tr>
+              <th scope="row">월 7,000,000원 · 비과세 200,000원 · 소득세 0원</th>
+              <td>국민연금 329,500(상한 659만 원 적용) · 건강보험 244,460 · 장기요양 33,980 · 고용보험 61,200 = <strong>669,140원</strong></td>
+              <td><strong>6,330,860원</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">예시는 위 공식에 따른 참고용 계산 결과이며 소득세는 예시로 넣은 값입니다.</p>
+    </section>
+
+    <section class="card prose" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">자주 묻는 질문</h2>
+      <details>
+        <summary>2027년 4대보험 근로자 부담률은 얼마인가요?</summary>
+        <p>2027년 1월부터 국민연금은 전체 10%(근로자 5.0%), 건강보험은 7.19% 동결(근로자 3.595%), 장기요양보험은 소득 대비 0.9994%로 건강보험료의 13.90%입니다(근로자는 건강보험료 본인 부담분의 13.90%). 고용보험 실업급여는 현행 1.8%(근로자 0.9%)가 그대로 적용되며, 2.0% 인상안은 2026년 12월 28일 기준 입법예고 단계로 확정되지 않았습니다.</p>
+      </details>
+      <details>
+        <summary>소득세는 왜 자동으로 계산되지 않나요?</summary>
+        <p>근로소득 간이세액표는 급여 수준·공제대상 가족 수·지급 시기 등에 따라 세부 구간이 달라지는데, 이 도구는 그 세부 구간을 공식 자료로 확인하지 않아 임의로 추정하지 않습니다. 대신 급여명세서에 찍힌 소득세를 직접 입력하면 지방소득세(소득세의 10%)와 함께 실수령액에 반영됩니다.</p>
+      </details>
+      <details>
+        <summary>국민연금 보험료는 월급의 5%가 항상 맞나요?</summary>
+        <p>아니요. 국민연금은 비과세 소득을 뺀 금액에서 천원 미만을 버린 기준소득월액에 요율을 곱합니다. 2026년 7월부터 2027년 6월까지 적용되는 기준소득월액 하한은 41만 원, 상한은 659만 원이라 월급이 상한을 넘으면 보험료는 659만 원 기준(근로자 329,500원)으로 계산됩니다. 이 계산기는 이 상·하한을 반영합니다.</p>
+      </details>
+      <details>
+        <summary>장기요양보험료는 어떻게 계산하나요?</summary>
+        <p>장기요양보험료는 급여가 아니라 건강보험료에 비율을 곱해 납부합니다. 2027년에는 건강보험료의 13.90%(소득 대비 0.9994%)이며, 직장가입자는 근로자와 사업주가 절반씩 부담하므로 근로자 본인 부담은 건강보험료 본인 부담분 × 13.90%로 계산합니다.</p>
+      </details>
+      <details>
+        <summary>계산 결과가 실제 급여명세서와 같은가요?</summary>
+        <p>아니요. 이 계산기는 공식 요율로 4대보험 근로자 부담분을 간이 추정하는 참고용 도구입니다. 소득세, 회사별 비과세 항목, 상여·정산, 두루누리 감면, 10원 미만 단수 처리 등은 반영하지 않아 실제 급여명세서와 몇 원에서 수만 원까지 차이가 날 수 있습니다. 실제 공제액은 급여명세서와 국민연금공단·국민건강보험공단·근로복지공단 고지 내역으로 확인해 주세요.</p>
+      </details>
+    </section>
+
+    <section class="card prose" aria-labelledby="related-heading">
+      <h2 id="related-heading">실무 도구함의 다른 도구</h2>
+      <ul class="links">
+        <li><a href="../annual-leave/index.html">입사일 기준 연차 발생일수 계산기</a> — 근로기준법 제60조 기준 연차 발생일수·다음 발생 예정일·연도별 표</li>
+        <li><a href="../wage/index.html">2027 최저임금 계산기</a> — 시급·주휴수당·월 예상 급여와 3.3% 원천징수 실수령액 계산</li>
+        <li><a href="../severance-calc/index.html">퇴직금·미사용 연차수당 간이 계산기</a> — 퇴직금 간이 추정과 미사용 연차수당 계산</li>
+        <li><a href="../workdays/index.html">날짜·D-day·실근무일수 계산기</a> — 기간별 평일·공휴일 제외 실근무일수, 날짜 ± N일, D-day</li>
+      </ul>
+      <p class="muted small"><a href="../index.html">도구함 전체 보기 →</a> · 최종 확인: 2026년 12월 28일</p>
+    </section>
+
+    <p class="disclaimer" style="margin-bottom: 16px;"><strong>면책 안내:</strong> 이 계산기의 결과는 공식 요율로 4대보험 근로자 부담분을 간이 추정한 <strong>참고용 값</strong>이며 법률·세무·노무 자문이 아닙니다. 소득세·회사별 비과세·감면·단수 처리는 반영하지 않았습니다. 실제 공제액은 급여명세서와 국민연금공단(1355)·국민건강보험공단(1577-1000)·근로복지공단·고용노동부(1350) 안내를 확인해 주세요.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-links"><a href="../index.html">도구함 홈</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../sitemap.xml">sitemap.xml</a></p>
+      <p class="small">실무 도구함 · 입력값은 브라우저에서만 계산되며 서버로 전송되지 않습니다.</p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ===== PURE LOGIC START ===== */
+    var DEFAULTS = {
+      pension: 5,      /* 국민연금 근로자 부담률 (%) — 2027년 전체 10%의 절반 */
+      health: 3.595,   /* 건강보험 근로자 부담률 (%) — 2027년 전체 7.19%의 절반 */
+      ltc: 13.90,      /* 장기요양보험료율 (건강보험료 대비 %) — 소득 대비 0.9994% */
+      emp: 0.9         /* 고용보험 실업급여 근로자 부담률 (%) — 현행 전체 1.8%의 절반 */
+    };
+    var PENSION_MIN_BASE = 410000;   /* 기준소득월액 하한 (2026.7~2027.6) */
+    var PENSION_MAX_BASE = 6590000;  /* 기준소득월액 상한 (2026.7~2027.6) */
+    var LOCAL_TAX_RATE = 0.10;       /* 지방소득세 = 소득세의 10% (지방세법 제103조의13) */
+    var MAX_AMOUNT = 1000000000;
+
+    function parseNum(v) {
+      if (v === null || v === undefined) return NaN;
+      var s = String(v).trim();
+      if (s === '') return NaN;
+      var n = Number(s);
+      return Number.isFinite(n) ? n : NaN;
+    }
+    function halfUp(x) { return Math.floor(x + 0.5); }
+
+    /**
+     * 4대보험 근로자 부담분과 예상 실수령액 계산.
+     * inp: { pay, taxfree, incomeTax, pension, health, ltc, emp }
+     * 반환: { error } 또는 계산 결과 객체
+     */
+    function computeNetPay(inp) {
+      var pay = inp.pay;
+      var taxfree = inp.taxfree;
+
+      if (!(Number.isFinite(pay) && pay > 0 && pay <= MAX_AMOUNT)) return { error: 'pay' };
+      if (!(Number.isFinite(taxfree) && taxfree >= 0)) return { error: 'taxfree' };
+      if (taxfree > pay) return { error: 'taxfree_over' };
+      if (!(Number.isFinite(inp.incomeTax) && inp.incomeTax >= 0 && inp.incomeTax <= MAX_AMOUNT)) return { error: 'incomeTax' };
+
+      var rates = [inp.pension, inp.health, inp.ltc, inp.emp];
+      var rateKeys = ['pension', 'health', 'ltc', 'emp'];
+      for (var i = 0; i < rates.length; i += 1) {
+        var limit = rateKeys[i] === 'ltc' ? 100 : 50;
+        if (!(Number.isFinite(rates[i]) && rates[i] >= 0 && rates[i] <= limit)) {
+          return { error: 'rate_' + rateKeys[i] };
+        }
+      }
+
+      var taxable = pay - taxfree;
+
+      /* 국민연금: 기준소득월액 = 천원 미만 절사 후 하한·상한 적용 */
+      var pensionBase = 0;
+      if (taxable > 0) {
+        pensionBase = Math.floor(taxable / 1000) * 1000;
+        if (pensionBase < PENSION_MIN_BASE) pensionBase = PENSION_MIN_BASE;
+        if (pensionBase > PENSION_MAX_BASE) pensionBase = PENSION_MAX_BASE;
+      }
+      var pension = halfUp(pensionBase * inp.pension / 100);
+
+      var health = halfUp(taxable * inp.health / 100);
+      var ltc = halfUp(health * inp.ltc / 100);
+      var emp = halfUp(taxable * inp.emp / 100);
+
+      var insuranceTotal = pension + health + ltc + emp;
+      var localTax = halfUp(inp.incomeTax * LOCAL_TAX_RATE);
+      var totalDeduction = insuranceTotal + inp.incomeTax + localTax;
+      var net = pay - totalDeduction;
+      var netRate = pay > 0 ? (net / pay * 100) : 0;
+
+      return {
+        pay: pay,
+        taxfree: taxfree,
+        taxable: taxable,
+        pensionBase: pensionBase,
+        pension: pension,
+        health: health,
+        ltc: ltc,
+        emp: emp,
+        insuranceTotal: insuranceTotal,
+        incomeTax: inp.incomeTax,
+        localTax: localTax,
+        totalDeduction: totalDeduction,
+        net: net,
+        netRate: netRate,
+        pensionCapped: taxable > 0 && Math.floor(taxable / 1000) * 1000 > PENSION_MAX_BASE,
+        pensionFloored: taxable > 0 && Math.floor(taxable / 1000) * 1000 < PENSION_MIN_BASE
+      };
+    }
+    /* ===== PURE LOGIC END ===== */
+
+    /* ---------- DOM ---------- */
+    var payEl = document.getElementById('pay');
+    var taxfreeEl = document.getElementById('taxfree');
+    var incomeTaxEl = document.getElementById('income-tax');
+    var editRatesEl = document.getElementById('edit-rates');
+    var rateFieldsEl = document.getElementById('rate-fields');
+    var ratePensionEl = document.getElementById('rate-pension');
+    var rateHealthEl = document.getElementById('rate-health');
+    var rateLtcEl = document.getElementById('rate-ltc');
+    var rateEmpEl = document.getElementById('rate-emp');
+    var resetBtn = document.getElementById('reset-rates');
+    var alertEl = document.getElementById('result-alert');
+    var copyBtn = document.getElementById('copy-link');
+    var copyStatus = document.getElementById('copy-status');
+
+    var out = {
+      netValue: document.getElementById('net-value'),
+      netSub: document.getElementById('net-sub'),
+      pay: document.getElementById('out-pay'),
+      taxfree: document.getElementById('out-taxfree'),
+      pension: document.getElementById('out-pension'),
+      health: document.getElementById('out-health'),
+      ltc: document.getElementById('out-ltc'),
+      emp: document.getElementById('out-emp'),
+      insTotal: document.getElementById('out-ins-total'),
+      incomeTax: document.getElementById('out-income-tax'),
+      localTax: document.getElementById('out-local-tax'),
+      totalDed: document.getElementById('out-total-ded'),
+      net: document.getElementById('out-net'),
+      note: document.getElementById('calc-note'),
+      tagPension: document.getElementById('tag-pension'),
+      tagHealth: document.getElementById('tag-health'),
+      tagLtc: document.getElementById('tag-ltc'),
+      tagEmp: document.getElementById('tag-emp')
+    };
+
+    var nf = new Intl.NumberFormat('ko-KR');
+    function won(n) { return nf.format(Math.round(n)) + '원'; }
+    function trimNum(n) { return String(Math.round(n * 1000000) / 1000000); }
+    function pct(n) { return (Math.round(n * 1000) / 1000).toLocaleString('ko-KR', { maximumFractionDigits: 3 }) + '%'; }
+
+    function setAlert(kind, title, text) {
+      alertEl.className = 'alert alert-' + kind;
+      alertEl.textContent = '';
+      var strong = document.createElement('strong');
+      strong.textContent = title + ' ';
+      alertEl.appendChild(strong);
+      alertEl.appendChild(document.createTextNode(text));
+    }
+    function clearAlert() {
+      alertEl.className = 'alert';
+      alertEl.textContent = '';
+    }
+    function setDash() {
+      out.netValue.textContent = '—';
+      out.netSub.textContent = '입력값을 확인해 주세요.';
+      ['pay', 'taxfree', 'pension', 'health', 'ltc', 'emp', 'insTotal', 'incomeTax', 'localTax', 'totalDed', 'net'].forEach(function (k) {
+        out[k].textContent = '—';
+      });
+      out.note.textContent = '';
+    }
+
+    function readRates() {
+      return {
+        pension: parseNum(ratePensionEl.value),
+        health: parseNum(rateHealthEl.value),
+        ltc: parseNum(rateLtcEl.value),
+        emp: parseNum(rateEmpEl.value)
+      };
+    }
+
+    function renderRateVisibility() {
+      rateFieldsEl.hidden = !editRatesEl.checked;
+    }
+
+    function render() {
+      renderRateVisibility();
+
+      var rates = readRates();
+      var inp = {
+        pay: parseNum(payEl.value),
+        taxfree: parseNum(taxfreeEl.value),
+        incomeTax: parseNum(incomeTaxEl.value),
+        pension: rates.pension,
+        health: rates.health,
+        ltc: rates.ltc,
+        emp: rates.emp
+      };
+
+      var r = computeNetPay(inp);
+      if (r.error) {
+        var message = '입력값을 확인해 주세요.';
+        if (r.error === 'pay') message = '월 세전 급여는 0원 초과 10억 원 이하로 입력해 주세요.';
+        else if (r.error === 'taxfree' || r.error === 'taxfree_over') message = '월 비과세액은 0원 이상이며 월 세전 급여를 넘을 수 없습니다.';
+        else if (r.error === 'incomeTax') message = '월 소득세는 0원 이상 10억 원 이하로 입력해 주세요.';
+        else if (r.error === 'rate_pension') message = '국민연금 요율은 0%~50%로 입력해 주세요.';
+        else if (r.error === 'rate_health') message = '건강보험 요율은 0%~50%로 입력해 주세요.';
+        else if (r.error === 'rate_ltc') message = '장기요양 요율은 0%~100%로 입력해 주세요.';
+        else if (r.error === 'rate_emp') message = '고용보험 요율은 0%~50%로 입력해 주세요.';
+        setAlert('warn', '입력값 확인', message);
+        setDash();
+        return;
+      }
+
+      if (editRatesEl.checked) {
+        setAlert('info', '요율 직접 수정 중', '입력한 요율로 계산했습니다. 2027년 기준 요율은 국민연금 5% · 건강보험 3.595% · 장기요양 13.90% · 고용보험 0.9%입니다.');
+      } else if (r.pensionCapped) {
+        setAlert('info', '국민연금 상한 적용', '과세 대상 급여가 기준소득월액 상한(659만 원)을 넘어 국민연금은 659만 원 기준으로 계산했습니다.');
+      } else if (r.pensionFloored) {
+        setAlert('info', '국민연금 하한 적용', '과세 대상 급여가 기준소득월액 하한(41만 원)보다 적어 국민연금은 41만 원 기준으로 계산했습니다.');
+      } else if (r.net < 0) {
+        setAlert('danger', '공제 합계가 급여를 초과합니다', '소득세 입력값을 확인해 주세요.');
+      } else {
+        setAlert('ok', '2027년 1월 기준 요율 적용', '국민연금 5% · 건강보험 3.595% · 장기요양 13.90% · 고용보험 0.9%' + (r.incomeTax > 0 ? ' · 입력한 소득세 반영' : ' · 소득세 0원(미입력)'));
+      }
+
+      out.tagPension.textContent = pct(inp.pension);
+      out.tagHealth.textContent = pct(inp.health);
+      out.tagLtc.textContent = '건보료의 ' + pct(inp.ltc);
+      out.tagEmp.textContent = pct(inp.emp);
+
+      out.pay.textContent = won(r.pay);
+      out.taxfree.textContent = won(r.taxfree);
+      out.pension.textContent = won(r.pension) + (r.pensionBase > 0 ? ' (기준 ' + won(r.pensionBase) + ')' : '');
+      out.health.textContent = won(r.health);
+      out.ltc.textContent = won(r.ltc);
+      out.emp.textContent = won(r.emp);
+      out.insTotal.textContent = won(r.insuranceTotal);
+      out.incomeTax.textContent = won(r.incomeTax);
+      out.localTax.textContent = won(r.localTax);
+      out.totalDed.textContent = won(r.totalDeduction);
+      out.net.textContent = won(r.net);
+
+      out.netValue.textContent = won(r.net);
+      out.netSub.textContent = '세전 ' + won(r.pay) + ' − 공제 합계 ' + won(r.totalDeduction) + ' (세전의 ' + (Math.round(r.netRate * 10) / 10).toLocaleString('ko-KR') + '% 수령)';
+
+      out.note.textContent = '과세 대상 급여 ' + won(r.taxable) + ' · 국민연금 ' + won(r.pensionBase) + ' × ' + pct(inp.pension) + ' = ' + won(r.pension) +
+        ' · 건강보험 = ' + won(r.health) +
+        ' · 장기요양 = ' + won(r.health) + ' × ' + pct(inp.ltc) + ' = ' + won(r.ltc) +
+        ' · 고용보험 = ' + won(r.emp) +
+        ' · 4대보험 합계 ' + won(r.insuranceTotal) +
+        ' · 소득세 ' + won(r.incomeTax) + ' + 지방소득세 ' + won(r.localTax) +
+        ' · 실수령 = ' + won(r.pay) + ' − ' + won(r.totalDeduction) + ' = ' + won(r.net);
+
+      syncUrl();
+    }
+
+    function buildShareUrl() {
+      var url = new URL(location.href);
+      url.hash = '';
+      var p = new URLSearchParams();
+      p.set('pay', trimNum(parseNum(payEl.value)));
+      p.set('free', trimNum(parseNum(taxfreeEl.value)));
+      p.set('itax', trimNum(parseNum(incomeTaxEl.value)));
+      var rates = readRates();
+      if (!(rates.pension === DEFAULTS.pension && rates.health === DEFAULTS.health && rates.ltc === DEFAULTS.ltc && rates.emp === DEFAULTS.emp)) {
+        p.set('pen', trimNum(rates.pension));
+        p.set('health', trimNum(rates.health));
+        p.set('ltc', trimNum(rates.ltc));
+        p.set('emp', trimNum(rates.emp));
+      }
+      url.search = p.toString();
+      return url.toString();
+    }
+
+    function syncUrl() {
+      try {
+        history.replaceState(null, '', buildShareUrl());
+      } catch (e) { /* file:// 등에서 주소 갱신이 막히면 무시 */ }
+    }
+
+    function applyQuery() {
+      var p = new URLSearchParams(location.search);
+      var raw;
+      var v;
+      raw = p.get('pay');
+      if (raw !== null && raw !== '') { v = Number(raw); if (Number.isFinite(v) && v >= 0 && v <= MAX_AMOUNT) payEl.value = trimNum(v); }
+      raw = p.get('free');
+      if (raw !== null && raw !== '') { v = Number(raw); if (Number.isFinite(v) && v >= 0 && v <= MAX_AMOUNT) taxfreeEl.value = trimNum(v); }
+      raw = p.get('itax');
+      if (raw !== null && raw !== '') { v = Number(raw); if (Number.isFinite(v) && v >= 0 && v <= MAX_AMOUNT) incomeTaxEl.value = trimNum(v); }
+
+      var edited = false;
+      raw = p.get('pen');
+      if (raw !== null && raw !== '') { v = Number(raw); if (Number.isFinite(v) && v >= 0 && v <= 50) { ratePensionEl.value = trimNum(v); edited = true; } }
+      raw = p.get('health');
+      if (raw !== null && raw !== '') { v = Number(raw); if (Number.isFinite(v) && v >= 0 && v <= 50) { rateHealthEl.value = trimNum(v); edited = true; } }
+      raw = p.get('ltc');
+      if (raw !== null && raw !== '') { v = Number(raw); if (Number.isFinite(v) && v >= 0 && v <= 100) { rateLtcEl.value = trimNum(v); edited = true; } }
+      raw = p.get('emp');
+      if (raw !== null && raw !== '') { v = Number(raw); if (Number.isFinite(v) && v >= 0 && v <= 50) { rateEmpEl.value = trimNum(v); edited = true; } }
+      if (edited) editRatesEl.checked = true;
+    }
+
+    function resetRates() {
+      ratePensionEl.value = String(DEFAULTS.pension);
+      rateHealthEl.value = String(DEFAULTS.health);
+      rateLtcEl.value = String(DEFAULTS.ltc);
+      rateEmpEl.value = String(DEFAULTS.emp);
+    }
+
+    resetBtn.addEventListener('click', function () {
+      resetRates();
+      render();
+    });
+
+    [payEl, taxfreeEl, incomeTaxEl, ratePensionEl, rateHealthEl, rateLtcEl, rateEmpEl].forEach(function (el) {
+      el.addEventListener('input', render);
+      el.addEventListener('change', render);
+    });
+    editRatesEl.addEventListener('change', render);
+
+    var copyTimer = null;
+    function fallbackCopy(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '0';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return !!ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    copyBtn.addEventListener('click', function () {
+      var text = buildShareUrl();
+      var done = function (ok) {
+        copyStatus.textContent = ok ? '결과 링크를 복사했습니다.' : '복사가 차단되었습니다. 주소창의 URL을 복사해 주세요.';
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () { copyStatus.textContent = ''; }, 4000);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+      } else {
+        done(fallbackCopy(text));
+      }
+    });
+
+    applyQuery();
+    render();
+  })();
+  </script>
+</body>
+</html>
